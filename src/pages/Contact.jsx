@@ -4,7 +4,7 @@ import Icon from '../components/ui/Icon'
 import { Breadcrumb, LineReveal, Reveal, Section, Seo } from '../components/ui/UI'
 import { DIVISIONS, divisionById } from '../data/divisions'
 import { CONTACT, HEARD_FROM } from '../data/site'
-import { mailLink, telLink, waLink } from '../lib/contact'
+import { mailLink, mapLink, telLink, waLink } from '../lib/contact'
 import { logContactClick, submitLead } from '../lib/leads'
 
 const STEPS = ['Choose a division', 'Your requirement', 'Your details']
@@ -193,7 +193,7 @@ const NEXT = [
 
 export default function Contact() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(CONTACT.mapQuery)}&output=embed`
-  const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.mapQuery)}`
+  const directions = mapLink()
   return (
     <>
       <Seo
