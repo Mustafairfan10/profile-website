@@ -1,53 +1,34 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { InkMark, Lockup } from '../components/brand/Brand'
 import { ArrowLink, Button, LineReveal, Photo, Quote, Reveal, Section, SectionHead, Seo, Stat } from '../components/ui/UI'
 import { OfferCard } from '../components/sections/Blocks'
 import Icon from '../components/ui/Icon'
-import HeroReel from '../components/sections/HeroReel'
+import Sketch from '../components/ui/Sketch'
+// The house cutaway hero, parked for now; swap it back in for HeroWall below.
+// import HeroHouse from '../components/sections/HeroHouse'
+import HeroWall from '../components/sections/HeroWall'
 import { HomeIntro } from '../components/sections/LogoIntro'
 import QuickEnquiry from '../components/forms/QuickEnquiry'
 import { CLIENT_STRIP, PROCESS, STATS, TESTIMONIAL, TIMELINE } from '../data/site'
 import { CASE_STUDIES } from '../data/catalogue'
 import { DIVISIONS, divisionById, divisionPath } from '../data/divisions'
 import { imageSrc, imageSrcSet } from '../lib/images'
-import { prefersReducedMotion } from '../lib/hooks'
 
-
-const REEL_MS = 6500
+const ROMAN = ['I', 'II', 'III', 'IV', 'V']
 
 /**
- * The hero: Profile as a parent company. The promise on the left, over a
- * reel of the five businesses at work; the index along the foot names
- * each one, shows which is on screen, and takes a visitor straight
- * in. Hovering or focusing a business holds the reel on its picture. With
- * reduced motion the reel stays still and changes only on hover or focus.
+ * The hero: Profile as a parent company, "everything under one roof". The
+ * promise on the left, with the five divisions listed as links under it; on
+ * the right a tilted wall of real work from every division, drifting
+ * (HeroWall.jsx).
+ *
+ * Parked: the house cutaway (HeroHouse.jsx), a room for each business. To
+ * bring it back, restore the import above and the commented lines below.
  */
 function Hero() {
-  const [reduced] = useState(prefersReducedMotion)
-  const [active, setActive] = useState(0)
-  const [holding, setHolding] = useState(false)
-  const [armed, setArmed] = useState(false)
-  const running = !reduced && !holding
-
-  useEffect(() => {
-    if (!running) return
-    const t = setTimeout(() => {
-      if (!document.hidden) setActive((a) => (a + 1) % DIVISIONS.length)
-    }, REEL_MS)
-    return () => clearTimeout(t)
-  }, [active, running])
-
-  const preview = (i) => {
-    setActive(i)
-    setHolding(true)
-  }
-
   return (
-    <section className={`hero${running ? ' is-running' : ''}`}>
-      <HeroReel divisions={DIVISIONS} active={active} armed={armed} onFirstLoad={() => setTimeout(() => setArmed(true), 600)} />
-      {/* A hairline frame set in from the edges, around the promise. */}
-      <span className="hero__frame" aria-hidden="true" />
+    <section className="hero">
       <div className="container hero__inner">
         <div className="hero__copy">
           <LineReveal
@@ -63,29 +44,35 @@ function Hero() {
             delay={100}
           />
           <Reveal as="p" delay={180} className="hero__sub">
-            Printing, interiors, facilities, merchandise and events. One team since 1988.
+            Business cards to boardrooms, uniforms to product launches. Five specialist teams,{' '}
+            <strong>one point of contact</strong>, trusted across Islamabad since 1988.
           </Reveal>
           <Reveal delay={260} className="hero__actions">
             <Button to="/products" variant="primary" icon="arrow">Explore products</Button>
+            <Button to="/contact" variant="outline">Talk to our team</Button>
+          </Reveal>
+          {/* House version: the pencilled note pointing into the house.
+          <Reveal as="p" delay={340} className="hero__hint">
+            Step inside: each room is one of our five businesses.
+            <svg viewBox="0 0 60 24" width="60" height="24" aria-hidden="true" focusable="false">
+              <path d="M2 16c14-12 30-14 50-4M44 6l8 6-9 5" />
+            </svg>
+          </Reveal> */}
+          <Reveal as="nav" delay={340} className="hero__rooms" aria-label="Our divisions">
+            {DIVISIONS.map((d, i) => (
+              <Link key={d.id} to={divisionPath(d)} className="hero__room">
+                <span className="hero__room-n" aria-hidden="true">{ROMAN[i]}</span>
+                {d.label}
+              </Link>
+            ))}
           </Reveal>
         </div>
-      </div>
-      {/* The index: the five businesses along the foot of the hero. */}
-      <div className="hero__dock" id="divisions">
-        <div className="container hero__foot">
-          <nav className="hero__bar" aria-label="Our divisions" onMouseLeave={() => setHolding(false)} onBlur={() => setHolding(false)}>
-            <ol className="hero__bar-list">
-              {DIVISIONS.map((d, i) => (
-                <li key={d.id} className={i === active ? 'is-on' : ''}>
-                  <Link to={divisionPath(d)} className="hero__bar-link" onMouseEnter={() => preview(i)} onFocus={() => preview(i)}>
-                    <span className="hero__bar-name">{d.label}</span>
-                    <Icon name="arrow" size={13} className="hero__bar-go" />
-                  </Link>
-                  {i === active && <span key={active} className="hero__bar-progress" aria-hidden="true" />}
-                </li>
-              ))}
-            </ol>
-          </nav>
+        {/* House version:
+        <Reveal delay={120} className="hero__house" id="divisions">
+          <HeroHouse />
+        </Reveal> */}
+        <div className="hero__wall" id="divisions">
+          <HeroWall />
         </div>
       </div>
     </section>
@@ -124,7 +111,10 @@ function LogoRow({ clients, dir }) {
 function Ticker() {
   const half = Math.ceil(CLIENT_STRIP.length / 2)
   return (
-    <section className="ticker" aria-label="Who we work with">
+    <section className="ticker" aria-labelledby="ticker-title">
+      <h2 id="ticker-title" className="ticker__title container">
+        Trusted by institutions across the capital
+      </h2>
       <LogoRow clients={CLIENT_STRIP.slice(0, half)} dir="right" />
       <LogoRow clients={CLIENT_STRIP.slice(half)} dir="left" />
     </section>
@@ -179,7 +169,7 @@ function Businesses() {
         {DIVISIONS.map((d, i) => (
           <Reveal as="li" key={d.id} delay={i * 60} className="biz__row">
             <Link to={divisionPath(d)} className="biz__link">
-              <span className="biz__num" aria-hidden="true"><Icon name={d.icon} size={28} /></span>
+              <span className="biz__num" aria-hidden="true"><Sketch name={d.icon} size={36} /></span>
               <span className="biz__media">
                 <img src={imageSrc(d.image)} srcSet={imageSrcSet(d.image)} sizes="(max-width: 760px) 92vw, 300px" alt="" width="720" height="480" loading="lazy" decoding="async" />
               </span>
@@ -246,7 +236,7 @@ function Explore() {
                 className={`finder__tab ${i === active ? 'is-on' : ''}`}
                 onClick={() => setActive(i)}
               >
-                <span className="finder__tab-num" aria-hidden="true"><Icon name={x.icon} size={22} /></span>
+                <span className="finder__tab-num" aria-hidden="true"><Sketch name={x.icon} size={28} /></span>
                 <span className="finder__tab-name">{x.label}</span>
                 <span className="finder__tab-count">{x.offers.length} services</span>
               </button>

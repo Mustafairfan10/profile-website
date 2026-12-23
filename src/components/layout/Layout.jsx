@@ -223,7 +223,8 @@ export default function Layout() {
         </PageBoundary>
       </main>
       <Footer />
-      <BackToTop />
+      {/* The home page is two screens: no need for a way back up. */}
+      {pathname !== '/' && <BackToTop />}
       <MobileBar />
       <CookieBanner />
     </PriceRequestProvider>

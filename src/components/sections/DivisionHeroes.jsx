@@ -7,6 +7,7 @@ import PipeWork from './PipeWork'
 import { imageSrc, imageSrcSet } from '../../lib/images'
 import { splitTitle } from '../../lib/text'
 import MerchClusters from './MerchClusters'
+import PressMachine from './PressMachine'
 
 /**
  * Each division opens in its own register, drawn from its trade: a press
@@ -15,7 +16,7 @@ import MerchClusters from './MerchClusters'
  * palette, type and sections below stay the parent company's.
  */
 
-/* ---------- Printing: the press sheet ---------- */
+/* ---------- Printing: the press at work ---------- */
 
 export function PressHero({ d, crumbs, children }) {
   return (
@@ -28,16 +29,8 @@ export function PressHero({ d, crumbs, children }) {
             <Reveal as="p" delay={140} className="press__sub">{d.heroText}</Reveal>
             <Reveal delay={220} className="dhero__actions">{children}</Reveal>
           </div>
-          <Reveal delay={80} className="press__sheet">
-            <span className="press__marks" aria-hidden="true"><i /><i /><i /><i /></span>
-            <Photo name={d.image} alt={d.heroPlate} ratio="1 / 1" priority sizes="(max-width: 900px) 100vw, 40vw" />
-            <div className="press__bar" aria-hidden="true">
-              <i /><i /><i /><i /><i /><i />
-              <svg viewBox="0 0 24 24" width="18" height="18" className="press__reg">
-                <circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" strokeWidth="1" />
-                <path d="M12 2v20M2 12h20" stroke="currentColor" strokeWidth="1" />
-              </svg>
-            </div>
+          <Reveal delay={80} className="press__machine">
+            <PressMachine />
           </Reveal>
         </div>
       </div>

@@ -2,14 +2,30 @@
 
 /* ---------- Header ---------- */
 
+/* At the top of the page the bar is navy, the logo and links in white; once
+   the page scrolls (or the phone menu opens over it) it turns to white paper
+   with the red logo and charcoal links. --bar-* carry the two states. */
 .site-header {
+  --bar-link: var(--text-on-dark);
+  --bar-link-on: var(--soft-white);
+  --bar-burger: var(--soft-white);
+  --bar-link-hover: var(--white);
   position: sticky;
   top: 0;
   z-index: 60;
-  background: var(--white);
+  background: var(--navy);
   transition:
     background-color 300ms var(--ease),
     box-shadow 300ms var(--ease);
+}
+
+.site-header.is-scrolled,
+.site-header.is-menu {
+  --bar-link: var(--charcoal);
+  --bar-link-on: var(--navy);
+  --bar-burger: var(--navy);
+  --bar-link-hover: var(--red);
+  background: var(--white);
 }
 
 /* The header rules (brief §6.3): a fine red line over a silver hairline. */
@@ -50,83 +66,30 @@
   }
 }
 
-/* ---------- Header: see-through over the home hero ---------- */
-
-/* Home, at the top of the page (Header.jsx, is-over): no white bar, the
-   white logo and links over the photograph. Scrolling brings the bar back. */
-.site-header::after {
-  transition: opacity 300ms var(--ease);
-}
-
 .site-header__mark {
   display: block;
   transition: opacity 300ms var(--ease);
 }
 
-.site-header__mark--light {
+/* The two logos share one place; only the one for the bar's colour shows. */
+.site-header__mark--color {
   position: absolute;
   inset: 0;
   opacity: 0;
 }
 
-.site-header.is-over {
-  background-color: transparent;
-}
-
-.site-header.is-over::after {
+.site-header:is(.is-scrolled, .is-menu) .site-header__mark--light {
   opacity: 0;
 }
 
-.site-header.is-over .site-header__mark {
-  opacity: 0;
-}
-
-.site-header.is-over .site-header__mark--light {
+.site-header:is(.is-scrolled, .is-menu) .site-header__mark--color {
   opacity: 1;
 }
 
-.site-header.is-over .nav__link {
-  color: var(--head-on-dark);
-}
-
-.site-header.is-over .nav__link:hover {
-  color: var(--silver);
-}
-
-.site-header.is-over .nav__rule {
-  --rule: var(--on-dark-edge);
-}
-
-.site-header.is-over .burger span {
-  background: var(--head-on-dark);
-}
-
-.site-header.is-over :focus-visible {
-  outline-color: var(--head-on-dark);
-}
-
-/* The hero starts under the header, so the photograph reaches the top. */
-.site-header.is-home ~ .site-main .hero {
-  margin-top: calc(-1 * var(--header-h));
-  padding-top: calc(48px + var(--header-h));
-  min-height: min(100svh, calc(820px + var(--header-h)));
-}
-
-/* A soft shade along the top of the hero keeps the white links legible. */
-.site-header.is-home ~ .site-main .hero::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1;
-  height: calc(var(--header-h) + 120px);
-  background: linear-gradient(180deg, var(--scrim) 0%, transparent 100%);
-  pointer-events: none;
-}
-
-/* Tablet and phone: the hero keeps its own height, as before. */
-@media (max-width: 900px) {
-  .site-header.is-home ~ .site-main .hero {
-    min-height: 0;
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header__mark {
+    transition: none;
   }
 }
 
@@ -158,38 +121,20 @@
   margin-right: -13px;
 }
 
-/* A hairline beside the logo, the same length on both sides, fading in from
-   the links and ending in the red thread's diamond. */
+/* A plain red rule beside the logo, the same length on both sides. */
 .nav__rule {
-  /* Red on the white bar, as the logo is; pale over the photograph. */
-  --rule: var(--red);
-  position: relative;
   flex: none;
-  width: clamp(36px, 9vw, 150px);
-  height: 1.5px;
-  margin: 0 4px 0 auto;
-  background: linear-gradient(90deg, transparent, var(--rule));
-}
-
-.nav__side--r .nav__rule {
-  margin: 0 auto 0 4px;
-  background: linear-gradient(270deg, transparent, var(--rule));
-}
-
-.nav__rule::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: -3.5px;
-  width: 6px;
-  height: 6px;
+  width: clamp(28px, 5vw, 84px);
+  height: 3px;
+  margin: 0 -10px 0 auto;
   background: var(--red);
-  transform: translateY(-50%) rotate(45deg);
 }
 
-.nav__side--r .nav__rule::after {
-  right: auto;
-  left: -3.5px;
+/* The logo's artwork leaves about 5px of air on its right (at its 114px
+   width), so the right rule sits that much closer: the two gaps to the ink
+   come out equal. */
+.nav__side--r .nav__rule {
+  margin: 0 auto 0 -15.4px;
 }
 
 .nav__link {
@@ -204,7 +149,7 @@
   font-weight: 400;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  color: var(--charcoal);
+  color: var(--bar-link, var(--charcoal));
   transition: color 200ms var(--ease);
 }
 
@@ -222,11 +167,17 @@
 }
 
 .nav__link:hover {
-  color: var(--red);
+  color: var(--bar-link-hover, var(--red));
+}
+
+/* On the navy bar, red type would sink: hover lights the link white and
+   draws the red underline instead. */
+.site-header:not(.is-scrolled, .is-menu) .nav__link:hover::after {
+  transform: scaleX(1);
 }
 
 .nav__link.is-active {
-  color: var(--navy);
+  color: var(--bar-link-on, var(--navy));
 }
 
 .nav__link.is-active::after {
@@ -356,7 +307,7 @@
 .burger span {
   display: block;
   height: 1.5px;
-  background: var(--navy);
+  background: var(--bar-burger, var(--navy));
   transition:
     transform 300ms var(--ease),
     opacity 200ms var(--ease);
@@ -733,9 +684,30 @@
   align-content: start;
 }
 
+.footer-brand__mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .footer-brand__logo {
+  flex: none;
   display: block;
   width: 136px;
+}
+
+/* Plain red rules either side, as in the header. The logo's artwork leaves
+   about 6px of air on its right at this width, so the right rule sits that
+   much closer: the two gaps to the ink match. */
+.footer-brand__rule {
+  flex: none;
+  width: 44px;
+  height: 3px;
+  background: var(--red);
+}
+
+.footer-brand__rule--r {
+  margin-left: -6.4px;
 }
 
 .footer-brand p {
@@ -827,14 +799,21 @@
 
 .footer-links--contact li {
   display: grid;
-  grid-template-columns: 15px minmax(0, 30ch);
+  grid-template-columns: 18px minmax(0, 30ch);
   column-gap: 12px;
   align-items: start;
 }
 
+/* Plain line icons in silver: red sinks into the navy, silver reads. */
 .footer-links--contact svg {
-  margin-top: 4px;
-  color: var(--red);
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: var(--silver);
+}
+
+.footer-links--contact svg * {
+  stroke-width: 1.9;
 }
 
 .footer-bottom {
@@ -872,6 +851,27 @@
 .footer-credit {
   margin: 0;
   color: var(--steel);
+}
+
+/* Copyright and credit read together on the left; the legal links sit on the
+   right, kept clear of the back-to-top button that floats in that corner. */
+@media (min-width: 761px) {
+  .footer-bottom {
+    padding-right: 76px;
+  }
+
+  .footer-copy {
+    order: 1;
+  }
+
+  .footer-credit {
+    order: 2;
+    margin-right: auto;
+  }
+
+  .footer-legal {
+    order: 3;
+  }
 }
 
 .footer-credit a {
@@ -1290,7 +1290,7 @@
 .hero + :is(.clientele, .ticker),
 .page-hero + .section,
 .dhero.press + .section,
-.ct-hero + .section,
+.ct-desk + .section,
 .dhero.shelf + .section,
 .section--navy + .section:not(.section--navy),
 .section--charcoal + .section:not(.section--charcoal),
@@ -1313,6 +1313,7 @@
 }
 
 /* Dark sheets tear on a different line from light ones. */
+.ct-desk + .section,
 .section:not(.section--navy, .section--charcoal) + .section--navy,
 .section:not(.section--navy, .section--charcoal) + .section--charcoal,
 .site-main + .site-footer {
@@ -1324,7 +1325,7 @@
 .hero + :is(.clientele, .ticker)::before,
 .page-hero + .section::before,
 .dhero.press + .section::before,
-.ct-hero + .section::before,
+.ct-desk + .section::before,
 .dhero.shelf + .section::before,
 .section--navy + .section:not(.section--navy)::before,
 .section--charcoal + .section:not(.section--charcoal)::before,
@@ -1349,12 +1350,8 @@
   .hero + :is(.clientele, .ticker),
   .page-hero + .section,
   .dhero.press + .section,
-  .ct-hero + .section,
-.ct-hero + .section,
+  .ct-desk + .section,
   .dhero.shelf + .section,
-.dhero.press + .section,
-.ct-hero + .section,
-.dhero.shelf + .section,
   .section--navy + .section:not(.section--navy),
   .section--charcoal + .section:not(.section--charcoal),
   .section:not(.section--navy, .section--charcoal) + .section--navy,

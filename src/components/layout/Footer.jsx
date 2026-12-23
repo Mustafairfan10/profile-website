@@ -31,9 +31,14 @@ export default function Footer() {
 
         <div className="footer-cols">
           <div className="footer-brand">
-            <Link to="/" aria-label="Profile, home" className="footer-brand__logo">
-              <Logo />
-            </Link>
+            {/* The logo between two red rules, as it sits in the header. */}
+            <div className="footer-brand__mark">
+              <span className="footer-brand__rule" aria-hidden="true" />
+              <Link to="/" aria-label="Profile, home" className="footer-brand__logo">
+                <Logo />
+              </Link>
+              <span className="footer-brand__rule footer-brand__rule--r" aria-hidden="true" />
+            </div>
             <p>{SITE.tagline}</p>
             <ul className="socials">
               {SOCIAL.map((s) => (
@@ -68,15 +73,15 @@ export default function Footer() {
             <h3 className="footer-h">Visit or call</h3>
             <ul className="footer-links footer-links--contact">
               <li>
-                <Icon name="pin" size={15} />{' '}
+                <Icon name="pin" size={18} />{' '}
                 <a href={mapLink()} target="_blank" rel="noopener noreferrer">
                   {CONTACT.addressLine}, {CONTACT.addressCity}
                   <span className="visually-hidden"> (opens Google Maps in a new tab)</span>
                 </a>
               </li>
-              <li><Icon name="phone" size={15} /> <a href={telLink()} onClick={() => logContactClick('call')}>{CONTACT.phoneDisplay}</a></li>
-              <li><Icon name="mail" size={15} /> <a href={mailLink()}>{CONTACT.email}</a></li>
-              <li><Icon name="clock" size={15} /> <span>{CONTACT.hours}</span></li>
+              <li><Icon name="phone" size={18} /> <a href={telLink()} onClick={() => logContactClick('call')}>{CONTACT.phoneDisplay}</a></li>
+              <li><Icon name="mail" size={18} /> <a href={mailLink()}>{CONTACT.email}</a></li>
+              <li><Icon name="clock" size={18} /> <span>{CONTACT.hours}</span></li>
             </ul>
           </div>
         </div>

@@ -78,10 +78,8 @@ function Intro({ version }) {
     const dy = b.top + b.height / 2 - (a.top + a.height / 2)
     const s = b.width / a.width
     const end = `translate(${dx}px, ${dy}px) scale(${s})`
-    // Over a photo the header shows the white logo; on the white bar, the red.
-    const onDark = !!target.closest('.site-header.is-over')
     const timing = { duration: T, fill: 'forwards' }
-    const { bg, thread, frame, ink, light } = parts.current
+    const { bg, thread, frame } = parts.current
     const runs = []
 
     if (version === 'land') {
@@ -134,19 +132,6 @@ function Intro({ version }) {
           timing,
         ),
       )
-      // Red ink on paper; white only if it lands over a photo.
-      if (onDark) {
-        runs.push(
-          ink.animate(
-            [{ opacity: 1 }, { offset: 0.56, opacity: 1 }, { offset: 0.78, opacity: 0 }, { opacity: 0 }],
-            timing,
-          ),
-          light.animate(
-            [{ opacity: 0 }, { offset: 0.56, opacity: 0 }, { offset: 0.78, opacity: 1 }, { opacity: 1 }],
-            timing,
-          ),
-        )
-      }
     }
 
     // The screen behind clears as the logo travels.
@@ -199,9 +184,6 @@ function Intro({ version }) {
             <span ref={keep('frame')} className="hi__frame" />
             <span ref={keep('ink')} className="hi__ink">
               <Logo />
-            </span>
-            <span ref={keep('light')} className="hi__light">
-              <Logo variant="light" />
             </span>
           </>
         )}

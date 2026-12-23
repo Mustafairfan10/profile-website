@@ -69,16 +69,41 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
   )
 }
 
-/** Heading whose lines rise out of a mask. Lines are passed as an array so breaks are set, not wrapped. */
+/**
+ * A heading with its text set in motion as it comes into view. Lines are
+ * passed as an array so breaks are set, not wrapped. A line of plain text
+ * rises word by word out of its line; a line that is markup (a pen
+ * underline, an italic) rises as one piece. The text is read whole
+ * (aria-label); the moving words are hidden from it.
+ */
 export function LineReveal({ as: Tag = 'h2', lines, className = '', delay = 0, label }) {
   const [ref, visible] = useInView()
+  // Where each line's words start in the heading's count, for their stagger.
+  const firstWord = lines.map((_, i) => lines.slice(0, i).reduce((n, l) => n + (typeof l === 'string' ? l.split(' ').length : 0), 0))
   return (
     <Tag ref={ref} className={`line-reveal ${visible ? 'is-visible' : ''} ${className}`} aria-label={label || lines.map(textOf).join(' ')}>
-      {lines.map((l, i) => (
-        <span className="line-reveal__mask" key={i} aria-hidden="true">
-          <span className="line-reveal__line" style={{ '--d': `${delay + i * 110}ms` }}>{l}</span>
-        </span>
-      ))}
+      {lines.map((l, i) => {
+        const d = delay + i * 110
+        const plain = typeof l === 'string'
+        return (
+          <span className="line-reveal__mask" key={i} aria-hidden="true">
+            {plain ? (
+              <span className="line-reveal__line line-reveal__line--words">
+                {l.split(' ').map((w, j) => (
+                  <span key={j}>
+                    {j > 0 && ' '}
+                    <span className="line-reveal__word" style={{ '--d': `${d + (firstWord[i] + j) * 45}ms` }}>
+                      {w}
+                    </span>
+                  </span>
+                ))}
+              </span>
+            ) : (
+              <span className="line-reveal__line" style={{ '--d': `${d}ms` }}>{l}</span>
+            )}
+          </span>
+        )
+      })}
     </Tag>
   )
 }

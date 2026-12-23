@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Field, FileField, Honeypot, PhoneField, ThankYou } from './Fields'
+import { Field, FileField, NameField, Honeypot, PhoneField, QUANTITY_PATTERN, ThankYou } from './Fields'
 import { Lockup } from '../brand/Brand'
 import Icon from '../ui/Icon'
 import { divisionById } from '../../data/divisions'
-import { submitLead } from '../../lib/leads'
+import { isBot, leadErrorText, submitLead } from '../../lib/leads'
+import { closeDrawer, onDrawerCancel } from '../../lib/drawer'
 import { PriceRequestContext as Ctx } from './priceContext'
 
 /**
@@ -34,6 +35,7 @@ export function PriceRequestProvider({ children }) {
   const dialog = useRef(null)
   const [item, setItem] = useState(null) // { product, division }
   const [state, setState] = useState('idle')
+  const [why, setWhy] = useState('')
 
   const open = useCallback((next) => {
     setItem(next)
@@ -44,7 +46,7 @@ export function PriceRequestProvider({ children }) {
     requestAnimationFrame(() => dialog.current?.querySelector('input[name="name"]')?.focus())
   }, [])
 
-  const close = () => dialog.current?.close()
+  const close = () => closeDrawer(dialog.current)
 
   useEffect(() => {
     const d = dialog.current
@@ -55,13 +57,21 @@ export function PriceRequestProvider({ children }) {
 
   const fields = fieldsFor(item?.division)
   const field = ([name, label, placeholder, inputMode]) => (
-    <Field key={name} label={label} name={name} placeholder={placeholder} inputMode={inputMode} />
+    <Field
+      key={name}
+      label={label}
+      name={name}
+      placeholder={placeholder}
+      inputMode={inputMode}
+      maxLength={name === 'quantity' ? 24 : 80}
+      {...(name === 'quantity' ? { pattern: QUANTITY_PATTERN, title: 'A number, e.g. 500' } : {})}
+    />
   )
 
   const onSubmit = async (e) => {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
-    if (data.get('website')) return
+    if (isBot(data)) return // spam traps: drop quietly
     setState('sending')
     try {
       await submitLead({
@@ -78,7 +88,8 @@ export function PriceRequestProvider({ children }) {
         file: data.get('file')?.size ? data.get('file') : null,
       })
       setState('done')
-    } catch {
+    } catch (err) {
+      setWhy(leadErrorText(err))
       setState('error')
     }
   }
@@ -92,6 +103,7 @@ export function PriceRequestProvider({ children }) {
         ref={dialog}
         className="price-dialog"
         aria-labelledby="price-title"
+        onCancel={onDrawerCancel}
         onClick={(e) => e.target === dialog.current && close()}
       >
         <div className="price-dialog__sheet">
@@ -109,17 +121,20 @@ export function PriceRequestProvider({ children }) {
               </header>
               <form className="form" onSubmit={onSubmit}>
                 <div className="form__row">
-                  <Field label="Full name" name="name" autoComplete="name" required />
+                  <NameField label="Full name" />
                   <PhoneField />
                 </div>
                 <div className="form__row form__row--3">{fields.slice(0, 3).map(field)}</div>
                 <div className="form__row">{fields.slice(3).map(field)}</div>
                 {item?.division !== 'facilities' && <FileField />}
-                <Honeypot />
-                {state === 'error' && <p className="form__error" role="alert">Something went wrong. Please try again.</p>}
-                <button type="submit" className="btn btn--primary btn--block" disabled={state === 'sending'}>
-                  <span className="btn__label">{state === 'sending' ? 'Sending…' : 'Request a price'}</span>
-                </button>
+                <Honeypot key={item?.product} />
+                {state === 'error' && <p className="form__error" role="alert">{why}</p>}
+                <div className="price-dialog__foot">
+                  <button type="submit" className="btn btn--primary" disabled={state === 'sending'}>
+                    <span className="btn__label">{state === 'sending' ? 'Sending…' : 'Request a price'}</span>
+                    <Icon name="arrow" size={16} className="btn__icon" />
+                  </button>
+                </div>
               </form>
             </>
           )}

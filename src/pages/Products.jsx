@@ -4,8 +4,11 @@ import Icon from '../components/ui/Icon'
 import { Button, Section, Seo } from '../components/ui/UI'
 import { CtaPanel, PageHero } from '../components/sections/Blocks'
 import ProductTile from '../components/sections/ProductTile'
+import ProductDeck from '../components/sections/ProductDeck'
 import { PRODUCTS, PRODUCT_CATEGORIES, categoryBySlug } from '../data/catalogue'
 import NotFound from './NotFound'
+import { cleanQuery, stripUnsafe } from '../lib/sanitize'
+import { makeSearch } from '../lib/fuzzy'
 
 /** The three divisions that sell products, with plain names for shoppers. */
 const SHELVES = [
@@ -19,11 +22,19 @@ const divisionOf = (p) => categoryBySlug(p.category).division
 const countIn = (shelf) => PRODUCTS.filter((p) => divisionOf(p) === shelf).length
 const countCat = (slug) => PRODUCTS.filter((p) => p.category === slug).length
 
+/* Products are found by their name first, then their spec, category, the
+   category's examples and the range they sit in, forgiving typos (lib/fuzzy.js). */
+const searchProducts = makeSearch(PRODUCTS, (p) => {
+  const c = categoryBySlug(p.category)
+  return [p.name, p.spec, c.name, c.examples, SHELVES.find((s) => s.id === c.division)?.label]
+})
+
 export default function Products() {
   const { category } = useParams()
   const [params] = useSearchParams()
   // The header search lands here as ?q=; a new search replaces the field.
-  const urlQ = (params.get('q') || '').slice(0, 60)
+  // Whatever arrives in the address is cleaned like anything typed.
+  const urlQ = cleanQuery(params.get('q'))
   const [query, setQuery] = useState(urlQ)
   const [seenQ, setSeenQ] = useState(urlQ)
   if (urlQ !== seenQ) {
@@ -35,20 +46,23 @@ export default function Products() {
   const activeCat = category ? categoryBySlug(category) : null
   const asked = params.get('d')
   const shelf = activeCat ? activeCat.division : SHELF_IDS.includes(asked) ? asked : 'all'
-  const q = deferred.trim().toLowerCase()
+  const q = cleanQuery(deferred).toLowerCase()
 
-  const list = useMemo(() => {
-    if (q) return PRODUCTS.filter((p) => `${p.name} ${p.spec} ${categoryBySlug(p.category).name}`.toLowerCase().includes(q))
-    if (activeCat) return PRODUCTS.filter((p) => p.category === activeCat.slug)
-    if (shelf !== 'all') return PRODUCTS.filter((p) => divisionOf(p) === shelf)
-    return PRODUCTS
+  const { list, guess } = useMemo(() => {
+    if (q) {
+      const { results, guess } = searchProducts(q)
+      return { list: results, guess }
+    }
+    if (activeCat) return { list: PRODUCTS.filter((p) => p.category === activeCat.slug), guess: '' }
+    if (shelf !== 'all') return { list: PRODUCTS.filter((p) => divisionOf(p) === shelf), guess: '' }
+    return { list: PRODUCTS, guess: '' }
   }, [q, activeCat, shelf])
 
   if (category && !activeCat) return <NotFound />
 
   const cats = PRODUCT_CATEGORIES.filter((c) => shelf === 'all' || c.division === shelf)
   const shelfLabel = SHELVES.find((s) => s.id === shelf)?.label
-  const heading = q ? `Results for “${deferred.trim()}”` : activeCat ? activeCat.name : shelfLabel || 'All products'
+  const heading = q ? `Results for “${cleanQuery(deferred)}”` : activeCat ? activeCat.name : shelfLabel || 'All products'
 
   return (
     <>
@@ -61,7 +75,8 @@ export default function Products() {
         breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Products', to: activeCat ? '/products' : undefined }, ...(activeCat ? [{ label: activeCat.name }] : [])]}
         lines={['Order what your brand needs.']}
         sub="Pick a category, choose a product and request a price. Our team replies within one working day."
-        className="page-hero--compact"
+        className="page-hero--compact page-hero--deck"
+        aside={<ProductDeck />}
       />
 
       <Section tone="white" className="shop">
@@ -79,7 +94,17 @@ export default function Products() {
           <label className="search">
             <Icon name="search" size={17} />
             <span className="visually-hidden">Search all products</span>
-            <input type="search" placeholder="Search products" value={query} maxLength={60} onChange={(e) => setQuery(e.target.value)} />
+            <input
+              type="search"
+              name="q"
+              placeholder="Search products"
+              value={query}
+              maxLength={60}
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="search"
+              onChange={(e) => setQuery(stripUnsafe(e.target.value))}
+            />
           </label>
         </div>
 
@@ -105,6 +130,16 @@ export default function Products() {
             {list.length} {list.length === 1 ? 'product' : 'products'}
           </p>
         </header>
+        {guess && list.length > 0 && (
+          <p className="shop__guess" role="status">
+            <span>
+              Showing the closest matches for <strong>{guess}</strong>
+            </span>
+            <button type="button" className="shop__guess-use" onClick={() => setQuery(guess)}>
+              Search for “{guess}”
+            </button>
+          </p>
+        )}
 
         {list.length === 0 ? (
           <div className="empty">

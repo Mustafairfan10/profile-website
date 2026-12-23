@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { DivisionChips, Field, FileField, Honeypot, PhoneField, ThankYou } from './Fields'
+import { DivisionChips, Field, FileField, NameField, Honeypot, PhoneField, ThankYou } from './Fields'
 import { Reveal, Section, LineReveal } from '../ui/UI'
 import Icon from '../ui/Icon'
 import { CONTACT } from '../../data/site'
 import { telLink, waLink } from '../../lib/contact'
-import { logContactClick, submitLead } from '../../lib/leads'
+import { isBot, leadErrorText, logContactClick, submitLead } from '../../lib/leads'
 
 /**
  * The standard lead form section (brief §7 "Lead form"), reused on Home,
@@ -22,12 +22,13 @@ export default function LeadForm({
 }) {
   const [divisions, setDivisions] = useState(preselect)
   const [state, setState] = useState('idle') // idle | sending | done | error
+  const [why, setWhy] = useState('')
 
   const onSubmit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
-    if (data.get('website')) return // honeypot
+    if (isBot(data)) return // spam traps: drop quietly
     setState('sending')
     try {
       await submitLead({
@@ -41,7 +42,8 @@ export default function LeadForm({
       })
       setState('done')
       form.reset()
-    } catch {
+    } catch (err) {
+      setWhy(leadErrorText(err))
       setState('error')
     }
   }
@@ -79,27 +81,46 @@ export default function LeadForm({
           </Reveal>
         </div>
 
-        <Reveal delay={120} className="lead__panel letter">
+        {/* One card, three short numbered steps: what, who, and (if they like) more. */}
+        <Reveal delay={120} className="lead__panel">
           {state === 'done' ? (
             <ThankYou onReset={() => setState('idle')} />
           ) : (
-            <form onSubmit={onSubmit} className="form">
-              <DivisionChips value={divisions} onChange={setDivisions} />
-              <div className="form__row">
-                <Field label="Full name" name="name" autoComplete="name" placeholder="Your name" required />
-                <PhoneField />
-              </div>
-              <Field label="Company" name="company" autoComplete="organization" placeholder="Company or organisation" />
-              <Field label="Tell us briefly" name="message" as="textarea" rows={3} placeholder="Quantity, deadline, location…" />
-              {upload && <FileField />}
+            <form onSubmit={onSubmit} className="form lead__form" aria-labelledby="lead-form-title">
+              <header className="lead__head">
+                <p id="lead-form-title" className="lead__head-title">Request a callback</p>
+                <p className="lead__head-note">We reply within one working day</p>
+              </header>
+
+              <DivisionChips value={divisions} onChange={setDivisions} short icons label="What do you need?" />
+
+              <fieldset className="lead__part">
+                <legend className="lead__legend">How can we reach you?</legend>
+                <div className="form__row">
+                  <NameField label="Your name" placeholder="Full name" />
+                  <PhoneField />
+                </div>
+              </fieldset>
+
+              <fieldset className="lead__part">
+                <legend className="lead__legend">
+                  Anything else? <span className="lead__optional">Optional</span>
+                </legend>
+                <div className="form__row">
+                  <Field label="Company" name="company" autoComplete="organization" placeholder="Company or organisation" />
+                  {upload ? <FileField /> : <span aria-hidden="true" />}
+                </div>
+                <Field label="A few words about the job" name="message" as="textarea" rows={2} placeholder="Quantity, deadline, location…" />
+              </fieldset>
+
               <Honeypot />
-              {state === 'error' && <p className="form__error" role="alert">Something went wrong. Please try again, or reach us on WhatsApp.</p>}
-              <div className="form__submit">
-                <button type="submit" className="btn btn--primary" disabled={state === 'sending'}>
+              {state === 'error' && <p className="form__error" role="alert">{why}</p>}
+              <div className="lead__send">
+                <button type="submit" className="btn btn--primary lead__submit" disabled={state === 'sending'}>
                   <span className="btn__label">{state === 'sending' ? 'Sending…' : 'Request a callback'}</span>
                   <Icon name="arrow" size={16} className="btn__icon" />
                 </button>
-                <p className="form__note">We reply within one working day. Your details stay with Profile.</p>
+                <p className="form__note">Only name and phone are needed. Your details stay with Profile.</p>
               </div>
             </form>
           )}

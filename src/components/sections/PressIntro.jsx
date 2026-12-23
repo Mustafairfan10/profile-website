@@ -26,7 +26,7 @@ import { introSeen, markIntroSeen } from '../../lib/intro'
  */
 
 /** The printing, start to finish, in milliseconds (every CSS part is a share of it). */
-export const INTRO_MS = 3000
+const INTRO_MS = 3000
 
 /** When the printed logo lifts off (the print is done and held by then), and how long it flies. */
 const FLY_AT = 2400

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { Logo } from '../brand/Brand'
 import Icon from '../ui/Icon'
+import Sketch from '../ui/Sketch'
 import { Button } from '../ui/UI'
 import { NAV, CONTACT } from '../../data/site'
 import { DIVISIONS, divisionPath } from '../../data/divisions'
@@ -57,7 +58,7 @@ function DivisionsMenu({ active }) {
           {DIVISIONS.map((d) => (
             <li key={d.id}>
               <NavLink to={divisionPath(d)} className="nav-dd__item" onClick={() => setOpen(false)}>
-                <Icon name={d.icon} size={18} className="nav-dd__icon" />
+                <Sketch name={d.icon} size={24} className="nav-dd__icon" />
                 <span className="nav-dd__name">{d.label}</span>
               </NavLink>
             </li>
@@ -74,9 +75,6 @@ export default function Header() {
   // The mobile menu is "open for a path": navigating anywhere closes it without an effect.
   const [menuPath, setMenuPath] = useState(null)
   const menu = menuPath === pathname
-  // Home, at the top: the header is see-through over the hero (white logo and
-  // links); it turns back into the white bar once the page scrolls.
-  const over = pathname === '/' && !scrolled && !menu
 
   useEffect(() => {
     document.documentElement.classList.toggle('menu-open', menu)
@@ -114,7 +112,7 @@ export default function Header() {
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menu ? 'is-menu' : ''} ${pathname === '/' ? 'is-home' : ''} ${over ? 'is-over' : ''}`}>
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menu ? 'is-menu' : ''}`}>
         <div className="site-header__inner container">
           {/* The logo in the centre, three links either side, each group drawn
               toward it by a hairline ending in the thread's red diamond. On
@@ -125,8 +123,9 @@ export default function Header() {
               <li className="nav__rule" aria-hidden="true" />
             </ul>
             <Link to="/" className="site-header__logo" aria-label="Profile, since 1988, home">
-              <Logo className="site-header__mark" />
+              {/* Navy bar: the white logo; white bar: the red one. They cross-fade. */}
               <Logo variant="light" className="site-header__mark site-header__mark--light" />
+              <Logo className="site-header__mark site-header__mark--color" />
             </Link>
             <ul className="nav__side nav__side--r">
               <li className="nav__rule" aria-hidden="true" />

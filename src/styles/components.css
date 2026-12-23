@@ -148,7 +148,6 @@
 }
 
 /* On dark grounds the outline turns light, its shadow red. */
-.hero .btn--outline,
 .page-hero .btn--outline,
 .section--navy .btn--outline,
 .section--charcoal .btn--outline,
@@ -160,7 +159,6 @@
   color: var(--soft-white);
 }
 
-.hero .btn--outline:hover,
 .page-hero .btn--outline:hover,
 .section--navy .btn--outline:hover,
 .section--charcoal .btn--outline:hover,
@@ -171,12 +169,10 @@
 }
 
 /* On navy, the red button's shadow turns silver so it still reads. */
-.hero .btn--primary,
 .page-hero .btn--primary,
 .section--navy .btn--primary,
 .section--charcoal .btn--primary,
 .stage .btn--primary,
-.ct-hero .btn--primary,
 .site-footer .btn--primary,
 .cta-panel--dark .btn--primary {
   --shade: var(--silver);
@@ -363,34 +359,6 @@ a:hover .arrow-link svg {
 }
 
 .ink-mark.is-drawn path {
-  stroke-dashoffset: 0;
-}
-
-/* Fountain-pen flourish. */
-.flourish {
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  color: var(--red);
-}
-
-.flourish svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.flourish path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.3;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1800ms cubic-bezier(0.55, 0.05, 0.25, 1) 200ms;
-}
-
-.flourish.is-drawn path {
   stroke-dashoffset: 0;
 }
 
@@ -1072,32 +1040,38 @@ a:hover .arrow-link svg {
   border-bottom: 1px solid var(--steel);
   border-radius: 0;
   background: transparent;
-  font-size: 17px;
-  color: var(--charcoal);
+  font-family: var(--serif);
+  font-size: 16.5px;
+  color: var(--ink);
+  caret-color: var(--red);
+  text-shadow: var(--ink-dry);
   transition:
     border-color 200ms var(--ease),
-    box-shadow 200ms var(--ease);
+    box-shadow 200ms var(--ease),
+    text-shadow 1600ms var(--ease);
 }
 
+/* The prompt stays in the plain face; only what the visitor writes is ink. */
 .field input::placeholder,
 .field textarea::placeholder,
 .search input::placeholder {
+  font-family: var(--sans);
+  font-size: 16px;
   color: var(--steel);
+  text-shadow: none;
 }
 
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
+  text-shadow: var(--ink-wet);
+  transition:
+    border-color 200ms var(--ease),
+    box-shadow 200ms var(--ease),
+    text-shadow 160ms var(--ease);
   outline: none;
   border-bottom-color: var(--navy);
   box-shadow: 0 1px 0 var(--navy);
-}
-
-.field input:user-invalid,
-.field select:user-invalid,
-.field textarea:user-invalid {
-  border-bottom-color: var(--red);
-  box-shadow: 0 1px 0 var(--red);
 }
 
 /* Ruled lines, like writing paper. */
@@ -1115,6 +1089,71 @@ a:hover .arrow-link svg {
   padding-right: 28px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314243A' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 4px center;
   cursor: pointer;
+}
+
+/* ---------- Floating labels ----------
+   The label rests inside the empty field, a little larger and in steel; on
+   focus, or once there is a value, it lifts into the band above the line and
+   takes its navy weight. Selects, dates and autofilled fields always show a
+   value, so their labels stay up. --field-h is the height of the box the
+   label rests in (the input's, or one ruled line of a textarea). */
+.field--float {
+  --float-h: 22px;
+  --field-h: 44px;
+  position: relative;
+  padding-top: var(--float-h);
+}
+
+.field--area {
+  --field-h: 32px;
+}
+
+.field--float > label {
+  position: absolute;
+  top: var(--float-h);
+  left: 2px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  max-width: calc((100% - 4px) / 1.1);
+  height: var(--field-h);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-weight: 500;
+  transform-origin: 0 50%;
+  scale: 1.1;
+  cursor: text;
+  transition:
+    translate 260ms var(--ease-out),
+    scale 260ms var(--ease-out),
+    color 200ms var(--ease);
+}
+
+.field--float:is(
+    :focus-within,
+    :has(:is(input, textarea):not(:placeholder-shown)),
+    :has(select, input[type='date'], input:autofill)
+  )
+  > label {
+  translate: 0 calc((var(--float-h) + var(--field-h)) / -2);
+  scale: 1;
+  max-width: 100%;
+  color: var(--navy);
+  font-weight: 600;
+  cursor: default;
+}
+
+/* The example text waits until the label has moved out of its way. */
+.field--float :is(input, textarea):not(:focus)::placeholder {
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field--float > label {
+    transition: none;
+  }
 }
 
 .field__hint {
@@ -1223,14 +1262,6 @@ a:hover .arrow-link svg {
   color: var(--red-hover);
 }
 
-.form__submit {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 22px;
-  margin-top: 4px;
-}
-
 .form__note {
   font-size: 13.5px;
   color: var(--muted);
@@ -1246,23 +1277,14 @@ a:hover .arrow-link svg {
 }
 
 .thanks {
-  padding: 48px 12px;
+  padding: 36px 12px 44px;
   text-align: center;
 }
 
-.thanks__seal {
-  display: inline-grid;
-  place-items: center;
-  width: 66px;
-  height: 66px;
-  border: 1.5px solid var(--red);
-  border-radius: 50%;
-  color: var(--red);
-}
-
 .thanks h3 {
-  margin-top: 20px;
+  margin-top: 6px;
   font-size: 30px;
+  color: var(--navy);
 }
 
 .thanks p {
@@ -1271,31 +1293,239 @@ a:hover .arrow-link svg {
   color: var(--muted);
 }
 
-/* ---------- Search ---------- */
+/* ---------- The success doodle (forms/Fields.jsx) ----------
+   Pen lines in navy, the tick and accents in red, the plane on white paper. */
+.ty {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
+.ty__ink {
+  stroke: var(--navy);
+  stroke-width: 2;
+}
+
+.ty__red {
+  stroke: var(--red);
+  stroke-width: 2;
+}
+
+.ty circle.ty__ink {
+  fill: var(--navy);
+  stroke: none;
+}
+
+.ty circle.ty__red {
+  fill: var(--red);
+  stroke: none;
+}
+
+.ty__soft {
+  stroke: var(--steel);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.ty__tick {
+  stroke: var(--red);
+  stroke-width: 4;
+}
+
+/* Dots: zero-length dashes with round caps. */
+.ty__dots {
+  stroke: var(--navy);
+  stroke-width: 2.4;
+  stroke-dasharray: 0 7;
+}
+
+.ty__reveal {
+  stroke: var(--white); /* white reveals, in a mask */
+  stroke-width: 8;
+}
+
+.ty__paper {
+  fill: var(--white);
+  stroke: var(--navy);
+  stroke-width: 1.8;
+}
+
+/* Motion: the seal draws, the tick follows, the joy pops, the trail runs out
+   to the plane, which then floats. Only once, but for the plane's drift. */
+@media (prefers-reduced-motion: no-preference) {
+  .ty__draw {
+    stroke-dasharray: 1;
+    animation: ty-draw 700ms var(--ease-out) var(--d, 0s) both;
+  }
+
+  .ty__tick {
+    animation-duration: 450ms;
+  }
+
+  .ty__pop,
+  .ty__burst path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ty-pop 520ms var(--ease-out) var(--d, 0.95s) both;
+  }
+
+  .ty__burst path:nth-child(2n) {
+    animation-delay: 1.02s;
+  }
+
+  .ty__reveal {
+    stroke-dasharray: 1;
+    animation: ty-draw 900ms var(--ease) 0.9s both;
+  }
+
+  .ty__plane {
+    animation:
+      ty-plane 600ms var(--ease-out) 1.6s both,
+      ty-float 3.2s ease-in-out 2.2s infinite alternate;
+  }
+
+  .thanks h3,
+  .thanks p,
+  .thanks .arrow-link {
+    animation: fade-up 600ms var(--ease-out) 0.5s both;
+  }
+
+  .thanks p {
+    animation-delay: 0.62s;
+  }
+
+  .thanks .arrow-link {
+    animation-delay: 0.74s;
+  }
+}
+
+@keyframes ty-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ty-pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+
+  70% {
+    opacity: 1;
+    scale: 1.2;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes ty-plane {
+  from {
+    opacity: 0;
+    translate: -14px 12px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes ty-float {
+  to {
+    translate: 3px -5px;
+  }
+}
+
+/* ---------- Search ----------
+   Closed, it is a square navy key with the glass on it. Hovered, focused or
+   holding a query, the field opens to its left: a clip-path reveal over a slot
+   that is always reserved, so nothing beside it moves. */
 .search {
+  --search-key: 44px;
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: row-reverse;
+  align-items: stretch;
   min-width: 260px;
-  border-bottom: 1px solid var(--steel);
   color: var(--muted);
-  transition: border-color 200ms var(--ease);
+  cursor: text;
+}
+
+.search > svg {
+  flex: none;
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  padding: calc((var(--search-key) - 18px) / 2);
+  background: var(--navy);
+  color: var(--soft-white);
+  transition: background-color 200ms var(--ease);
 }
 
 .search input {
-  min-height: 42px;
+  min-height: var(--search-key);
+  padding-inline: 4px 14px;
   border: 0;
+  border-bottom: 1px solid var(--navy);
   font-size: 16px;
+  clip-path: inset(0 0 0 100%);
+  opacity: 0;
+  transition:
+    clip-path 420ms var(--ease-out),
+    opacity 240ms var(--ease),
+    border-color 200ms var(--ease),
+    text-shadow 1600ms var(--ease);
 }
 
 .search input:focus {
   outline: none;
 }
 
-.search:focus-within {
-  border-bottom-color: var(--navy);
-  box-shadow: 0 1px 0 var(--navy);
+/* The clear button, in navy and square, in place of the browser's blue one. */
+.search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M2 2l10 10M12 2L2 12' fill='none' stroke='%2314243A' stroke-width='1.6'/%3E%3C/svg%3E") center / 14px no-repeat;
+  cursor: pointer;
+}
+
+.search:hover input,
+.search:focus-within input,
+.search input:not(:placeholder-shown) {
+  clip-path: inset(0);
+  opacity: 1;
+}
+
+.search:hover > svg,
+.search:focus-within > svg {
+  background: var(--red);
+}
+
+.search:focus-within input {
+  border-bottom-color: var(--red);
+  box-shadow: 0 1px 0 var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search input,
+  .search > svg {
+    transition: none;
+  }
 }
 
 .empty {
@@ -1308,12 +1538,19 @@ a:hover .arrow-link svg {
   color: var(--muted);
 }
 
-/* ---------- Price request dialog ---------- */
+/* ---------- Side drawer (price request, consultation) ----------
+   Half the screen, slid in from the right, the full height of the window.
+   The heading sits at the top and the send button at the foot; the fields
+   between are set to fit a laptop screen without scrolling (they scroll
+   only on very short windows). A red line runs down the leading edge. */
 
 .price-dialog {
-  width: min(640px, calc(100% - 28px));
-  max-width: none;
-  max-height: calc(100dvh - 28px);
+  inset: 0 0 0 auto;
+  width: clamp(520px, 50vw, 760px);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -1324,62 +1561,384 @@ a:hover .arrow-link svg {
   background: var(--scrim);
 }
 
-.price-dialog[open] .price-dialog__sheet {
-  animation: dialog-in 420ms var(--ease-out);
-}
-
+/* The navy head is pinned to the top edge; the form sits centred in the
+   height left below it, and spacing grows a little with the window. */
 .price-dialog__sheet {
+  --sheet-x: 48px;
   position: relative;
-  border-top: 3px solid var(--red);
-  max-height: calc(100dvh - 28px);
-  padding: 42px 44px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 var(--sheet-x) 28px;
+  border-left: 3px solid var(--red);
   overflow: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
   background: var(--grain), var(--white);
-  box-shadow: var(--shadow-lift);
+  box-shadow: -30px 0 60px -30px var(--shadow-object);
 }
 
 .price-dialog__close {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  top: 22px;
+  right: 22px;
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  color: var(--navy);
-  transition: color 200ms var(--ease);
+  width: 44px;
+  height: 44px;
+  z-index: 1;
+  border: 1px solid var(--on-dark-edge);
+  color: var(--soft-white);
+  transition:
+    background-color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    rotate 300ms var(--ease-out);
 }
 
 .price-dialog__close:hover {
-  color: var(--red);
+  border-color: var(--red);
+  background-color: var(--red);
+  rotate: 90deg;
 }
 
+.price-dialog__close:focus-visible {
+  outline: 2px solid var(--soft-white);
+  outline-offset: 2px;
+}
+
+/* The head: a navy band across the full width of the sheet. */
 .price-dialog__head {
   display: grid;
-  gap: 10px;
-  margin-bottom: 28px;
-  padding-right: 36px;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--sheet-x)) clamp(18px, 3.6vh, 34px);
+  padding: 28px calc(var(--sheet-x) + 56px) clamp(18px, 2.8vh, 26px) var(--sheet-x);
+  background: var(--navy);
+}
+
+.price-dialog__head .lockup__name {
+  color: var(--soft-white);
+}
+
+.price-dialog__head .lockup__code {
+  color: var(--silver);
 }
 
 .price-dialog__head h2 {
-  font-size: 28px;
+  font-size: clamp(24px, 2.2vw, 30px);
   line-height: 1.25;
+  color: var(--head-on-dark);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .price-dialog__head p:last-child {
-  color: var(--muted);
+  max-width: 60ch;
+  font-size: 16px;
+  color: var(--text-on-dark);
 }
 
-@keyframes dialog-in {
+/* Centred in the height the head leaves. */
+.price-dialog .form {
+  margin-block: auto;
+}
+
+/* The form fills the sheet, so its foot (the button) sits at the bottom. */
+.price-dialog .form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 3.2vh, 30px);
+}
+
+.price-dialog .field textarea {
+  min-height: clamp(64px, 11vh, 110px);
+}
+
+.price-dialog .file-drop {
+  min-height: 48px;
+  padding-block: 10px;
+}
+
+/* The foot: a button sized to its words, and the direct line beside it. */
+.price-dialog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 4px;
+}
+
+.price-dialog__foot .btn {
+  width: auto;
+  min-width: 190px;
+}
+
+.price-dialog__foot .consult-dialog__direct {
+  margin: 0;
+  text-align: left;
+}
+
+.price-dialog .thanks {
+  margin-block: auto;
+}
+
+/* In from the right; out the same way (lib/drawer.js plays the exit). */
+.price-dialog[open] .price-dialog__sheet {
+  animation: drawer-in 520ms var(--ease-out);
+}
+
+.price-dialog[open]::backdrop {
+  animation: backdrop-in 400ms var(--ease);
+}
+
+.price-dialog.is-closing .price-dialog__sheet {
+  animation: drawer-out 320ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+.price-dialog.is-closing::backdrop {
+  animation: backdrop-out 320ms var(--ease) forwards;
+}
+
+/* The fields follow the sheet in, one beat behind. */
+.price-dialog[open] .price-dialog__head,
+.price-dialog[open] .form {
+  animation: drawer-content 600ms var(--ease-out) 120ms both;
+}
+
+@keyframes drawer-in {
+  from {
+    translate: 100% 0;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes drawer-out {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 100% 0;
+  }
+}
+
+@keyframes drawer-content {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    translate: 24px 0;
   }
+
   to {
     opacity: 1;
-    transform: none;
+    translate: 0 0;
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field input,
+  .field select,
+  .field textarea {
+    transition: none;
+  }
+
+  .price-dialog[open] .price-dialog__sheet,
+  .price-dialog[open]::backdrop,
+  .price-dialog[open] .price-dialog__head,
+  .price-dialog[open] .form {
+    animation: none;
+  }
+
+  .price-dialog__close {
+    transition: none;
+  }
+
+  .price-dialog__close:hover {
+    rotate: none;
+  }
+}
+
+/* Tablet and phone: the drawer takes the whole width. */
+@media (max-width: 900px) {
+  .price-dialog {
+    width: 100%;
+  }
+
+  .price-dialog__sheet {
+    --sheet-x: 22px;
+    padding: 0 var(--sheet-x) 22px;
+    border-left: 0;
+    border-top: 3px solid var(--red);
+  }
+
+  .price-dialog__close {
+    top: 16px;
+    right: 14px;
+  }
+}
+
+/* Shorter windows: the drawer tightens its spacing, then its type, so the
+   whole form still fits without scrolling. */
+@media (max-height: 700px) {
+  .price-dialog__sheet {
+    padding-bottom: 20px;
+  }
+
+  .price-dialog__head {
+    gap: 4px;
+    margin-bottom: 16px;
+    padding-block: 22px 16px;
+  }
+
+  .price-dialog__head h2 {
+    font-size: 26px;
+  }
+
+  .price-dialog .form {
+    gap: 12px;
+  }
+
+  .price-dialog .field input,
+  .price-dialog .field select {
+    min-height: 40px;
+    padding-block: 6px;
+  }
+
+  .price-dialog .field--float:not(.field--area) {
+    --field-h: 40px;
+  }
+
+  .price-dialog .field textarea {
+    min-height: 66px;
+  }
+
+  .price-dialog .file-drop {
+    min-height: 42px;
+    margin-top: 2px;
+    padding-block: 8px;
+  }
+
+}
+
+@media (max-height: 600px) {
+  .price-dialog__sheet {
+    padding-bottom: 14px;
+  }
+
+  .price-dialog__close {
+    top: 12px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .price-dialog__head {
+    margin-bottom: 10px;
+    padding-block: 14px 12px;
+  }
+
+  .price-dialog__head h2 {
+    font-size: 22px;
+  }
+
+  .price-dialog__head p:last-child {
+    font-size: 14.5px;
+  }
+
+  .price-dialog .form {
+    gap: 8px;
+  }
+
+  .price-dialog .field {
+    gap: 0;
+  }
+
+  .price-dialog .field label,
+  .price-dialog .field__label {
+    font-size: 13px;
+  }
+
+  .price-dialog .field input,
+  .price-dialog .field select {
+    min-height: 34px;
+    padding-block: 4px;
+  }
+
+  .price-dialog .field--float {
+    --float-h: 18px;
+  }
+
+  .price-dialog .field--float:not(.field--area) {
+    --field-h: 34px;
+  }
+
+  .price-dialog .field--area {
+    --field-h: 28px;
+  }
+
+  .price-dialog .field textarea {
+    min-height: 56px;
+    line-height: 28px;
+    background: repeating-linear-gradient(transparent 0 27px, var(--line-soft) 27px 28px);
+  }
+
+  .price-dialog .file-drop {
+    min-height: 38px;
+    padding-block: 6px;
+    font-size: 14px;
+  }
+
+  .price-dialog__foot .btn {
+    min-height: 44px;
+  }
+}
+
+/* Phone: the fields stay side by side in the drawer, so it still fits one screen. */
+@media (max-width: 760px) {
+  .price-dialog .form {
+    gap: 14px;
+  }
+
+  .price-dialog .form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .price-dialog .form__row--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .price-dialog .field label {
+    font-size: 13.5px;
+  }
+
+  .price-dialog .field input {
+    font-size: 16px;
+  }
+
+  .price-dialog__head {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .price-dialog__head h2 {
+    font-size: 23px;
+  }
+
+  .price-dialog__head p:last-child {
+    font-size: 15px;
   }
 }
 
@@ -1480,14 +2039,6 @@ a:hover .arrow-link svg {
     outline-offset: -8px;
   }
 
-  .price-dialog__sheet {
-    padding: 34px 22px 26px;
-  }
-
-  .price-dialog__head h2 {
-    font-size: 23px;
-  }
-
   .cta-panel {
     padding: 30px 24px;
     outline-offset: -7px;
@@ -1513,20 +2064,88 @@ a:hover .arrow-link svg {
   .search {
     min-width: 0;
   }
+
+  .search input {
+    clip-path: none;
+    opacity: 1;
+  }
 }
 
 /* An upload the form refused: said beside the field, in the signal red. */
+/* A field that is wrong: its line and label turn red, and under the line a
+   pale red slip says what to fix, led by a square warning mark (square, like
+   the buttons). A field filled in right gets a navy tick. */
 .field__error {
-  display: block;
-  margin-top: 8px;
-  font-size: 14.5px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 0;
+  padding: 7px 10px 7px 8px;
+  background: var(--red-tint);
+  font-size: 13.5px;
   font-weight: 600;
-  color: var(--red);
+  line-height: 1.4;
+  color: var(--red-hover);
+  animation: field-note 200ms var(--ease-out);
+}
+
+.field__error::before {
+  content: '!';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  background: var(--red);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+}
+
+.field.is-wrong :is(input, select, textarea),
+.field.is-wrong :is(input, select, textarea):focus {
+  border-bottom-color: var(--red);
+  box-shadow: 0 1px 0 var(--red);
+}
+
+.field.is-wrong > label,
+.field--float.is-wrong:is(:focus-within, :has(:is(input, textarea):not(:placeholder-shown))) > label {
+  color: var(--red-hover);
+}
+
+.field__ok {
+  position: absolute;
+  top: calc(var(--float-h, 0px) + (var(--field-h, 44px) - 14px) / 2);
+  right: 2px;
+  color: var(--navy);
+  pointer-events: none;
+  animation: field-note 200ms var(--ease-out);
+}
+
+.field.is-right :is(input, textarea) {
+  padding-right: 24px;
+}
+
+@keyframes field-note {
+  from {
+    opacity: 0;
+    translate: 0 -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field__error,
+  .field__ok {
+    animation: none;
+  }
 }
 
 /* Enquiry dialog (ConsultDialog.jsx): the price dialog with a line of direct contacts. */
 .consult-dialog__direct {
-  margin-top: 20px;
+  margin-top: 14px;
   font-size: var(--fs-small);
   text-align: center;
   color: var(--muted);
@@ -1541,4 +2160,57 @@ a:hover .arrow-link svg {
 
 .consult-dialog__direct a:hover {
   color: var(--red);
+}
+
+/* ---------- Sketch icons (Sketch.jsx) ----------
+   Small objects drawn like the merchandise sketches: white faces, a lit top,
+   a fine steel outline and one red accent. */
+.ski {
+  flex: none;
+  overflow: visible;
+}
+
+.ski path,
+.ski circle {
+  fill: none;
+  stroke: var(--ski-ink, var(--steel));
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ski .f {
+  fill: var(--white);
+}
+
+.ski .t {
+  fill: var(--paper);
+}
+
+.ski .l {
+  stroke-width: 1;
+}
+
+.ski .r {
+  stroke: var(--red);
+  stroke-width: 1.5;
+}
+
+.ski .rf {
+  fill: var(--red);
+  stroke: var(--red);
+}
+
+/* The smallest phones (320 to 360px): a long label still fits the width,
+   with slimmer padding and a step smaller type; it stays on one line, as the
+   rolling label needs. */
+@media (max-width: 360px) {
+  .btn {
+    max-width: 100%;
+    font-size: 14px;
+  }
+
+  .btn__label {
+    padding: 0 14px;
+  }
 }

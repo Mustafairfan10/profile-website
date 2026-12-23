@@ -121,13 +121,6 @@ export const FOUNDER_LETTER = {
   role: 'Founder, Profile',
 }
 
-/** Short facts shown in the About hero ledger. */
-export const ABOUT_FACTS = [
-  { value: '1988', label: 'First press opened' },
-  { value: '5', label: 'Divisions today' },
-  { value: '2', label: 'Cities served' },
-]
-
 /** About timeline (brief §9.3). TODO: client to confirm the year of each chapter. */
 export const TIMELINE = [
   {

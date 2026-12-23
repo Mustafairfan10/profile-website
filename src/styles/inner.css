@@ -1,96 +1,137 @@
 /* About (set like a bound history) and Contact. */
 
-/* ---------- About: the frontispiece ---------- */
+/* ---------- About: the title page ---------- */
 
-.ab-hero {
+.ab-open {
   padding: 40px 0 88px;
   background: var(--grain), var(--paper-gradient);
 }
 
-.ab-hero__head {
+.ab-open__head {
+  margin-top: 40px;
+}
+
+.ab-open__aside {
   display: grid;
-  justify-items: center;
-  max-width: 860px;
-  margin: 16px auto 0;
-  text-align: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 72px;
+  margin-top: 36px;
 }
 
-.ab-hero__seal {
-  margin-bottom: 20px;
-}
-
-.ab-hero__title {
-  font-size: clamp(42px, 6vw, 82px);
-  line-height: 1.08;
+.ab-open__title {
+  font-size: clamp(42px, 6vw, 84px);
+  line-height: 1.04;
   color: var(--navy);
   overflow-wrap: break-word;
   min-width: 0;
 }
 
-.ab-hero__title .line-reveal__mask {
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
+.ab-open__title .line-reveal__mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 
-/* The bookbinder's double rule: a hairline over a heavier line. */
-.ab-rule {
-  display: block;
-  width: 180px;
-  height: 6px;
-  margin: 30px auto 0;
-  border-top: 1px solid var(--navy);
-  border-bottom: 3px solid var(--navy);
-}
-
-.ab-hero__sub {
-  max-width: 52ch;
-  margin-top: 26px;
+.ab-open__sub {
+  max-width: 40ch;
   font-family: var(--serif);
   font-size: 19px;
   line-height: 1.7;
   color: var(--charcoal);
 }
 
-.ab-facts {
-  display: flex;
-  justify-content: center;
-  margin: 36px 0 0;
-  border-block: 1px solid var(--line);
+/* The margin drawing beside the opening words (PressSketch.jsx). */
+.ab-open__sketch {
+  justify-self: end;
+  width: min(100%, 440px);
+  margin-top: -150px;
 }
 
-.ab-facts div {
-  display: flex;
-  flex-direction: column-reverse;
-  padding: 16px 36px;
+.press-sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.ab-facts div + div {
-  border-left: 1px solid var(--line);
+.ps-line {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 
-.ab-facts dt {
-  margin-top: 2px;
+.ps-thin {
+  stroke-width: 1.1;
+}
+
+.ps-faint {
+  stroke: var(--steel);
+  stroke-width: 1.1;
+}
+
+.ps-red {
+  stroke: var(--red);
+}
+
+.ps-note {
+  font-family: var(--sans);
   font-size: 14px;
-  color: var(--muted);
+  fill: var(--steel);
 }
 
-.ab-facts dd {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 32px;
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1.15;
-  color: var(--navy);
+/* Drawn on, line by line, as the opening reveals: dashes are set only once
+   motion is allowed, so the sketch is whole with motion off or no script. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .ab-open__sketch .ps-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .js .ab-open__sketch.is-visible .ps-line {
+    animation: ps-draw 1100ms var(--ease-out) forwards;
+    animation-delay: calc(300ms + var(--o) * 110ms);
+  }
+
+  .js .ab-open__sketch .ps-note {
+    opacity: 0;
+    transition: opacity 600ms ease 2300ms;
+  }
+
+  .js .ab-open__sketch.is-visible .ps-note {
+    opacity: 1;
+  }
+}
+
+@keyframes ps-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .ab-plate {
-  margin: 56px 0 0;
+  margin-top: 64px;
 }
 
-.ab-plate .photo {
+.ab-plate__frame {
+  overflow: hidden;
   padding: 10px;
   background: var(--white);
   box-shadow: var(--shadow-print);
+}
+
+.ab-plate .photo__img {
+  display: block;
+  aspect-ratio: 21 / 8;
+  overflow: hidden;
+}
+
+.ab-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .ab-plate figcaption {
@@ -98,305 +139,1137 @@
   font-family: var(--serif);
   font-size: 15px;
   font-style: italic;
-  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- About: the story ---------- */
+
+.ab-essay__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 88px;
+}
+
+.ab-essay__margin {
+  position: sticky;
+  top: calc(var(--header-h) + 40px);
+}
+
+.ab-essay__title {
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.14;
+  color: var(--navy);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.ab-essay__photo {
+  max-width: 300px;
+  margin-top: 36px;
+}
+
+.ab-essay__photo .photo {
+  padding: 8px;
+  background: var(--white);
+  box-shadow: var(--shadow-print);
+}
+
+.ab-essay__text {
+  max-width: 62ch;
+  font-size: 19px;
+  line-height: 1.8;
+  color: var(--charcoal);
+}
+
+.ab-essay__text > p + p {
+  margin-top: 1.2em;
+}
+
+.ab-essay__lead {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--navy);
+}
+
+.ab-quote {
+  margin: 56px 0;
+  padding: 0;
+}
+
+.ab-quote::before {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-bottom: 26px;
+  background: var(--red);
+  transform-origin: left;
+}
+
+.ab-quote p {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.35;
+  color: var(--navy);
+  text-wrap: balance;
+}
+
+.ab-quote footer {
+  margin-top: 16px;
+  font-size: 15px;
   color: var(--muted);
 }
 
 /* ---------- About: mission and vision ---------- */
 
 .ab-purpose__grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 3px double var(--navy);
+}
+
+/* The bookbinder's double rule over the two columns. */
+.ab-purpose__grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-top: 1px solid var(--navy);
+  border-bottom: 3px solid var(--navy);
+  transform-origin: left;
 }
 
 .ab-purpose__col {
-  padding: 40px 48px 8px 0;
+  padding: 48px 56px 8px 0;
 }
 
 .ab-purpose__col + .ab-purpose__col {
-  padding: 40px 0 8px 48px;
+  padding: 48px 0 8px 56px;
   border-left: 1px solid var(--line);
 }
 
 .ab-purpose__label {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  font-size: 15px;
+  font-family: var(--sans);
+  font-size: 16px;
   font-weight: 600;
   color: var(--red);
-}
-
-.ab-purpose__label span {
-  font-family: var(--serif);
-  font-size: 15px;
-  color: var(--steel);
 }
 
 .ab-purpose__statement {
   margin-top: 18px;
   font-family: var(--serif);
-  font-size: clamp(22px, 2.2vw, 28px);
+  font-size: clamp(23px, 2.3vw, 30px);
   line-height: 1.45;
   color: var(--navy);
 }
 
 .ab-purpose__detail {
-  margin-top: 18px;
-  color: var(--muted);
+  max-width: 52ch;
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--charcoal);
 }
 
-/* ---------- About: the ledger ---------- */
+/* ---------- About: the chapters ---------- */
 
-.ledger {
+.ab-chapters__head {
+  margin-bottom: 56px;
+}
+
+.ab-chapters__title {
+  font-size: clamp(32px, 3.6vw, 48px);
+  color: var(--navy);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* The road: five milestones on a winding road, the story of each set
+   alternately above and below it. */
+.road {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: auto 120px auto;
+  column-gap: 24px;
+}
+
+.road__way {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 120px;
+  overflow: visible;
+}
+
+/* Drawn, not paved: a pale paper band between two inked edges, each traced
+   again in faint pencil, and a dotted line down the middle in red. */
+.road__band,
+.road__sketch,
+.road__edge,
+.road__centre {
+  vector-effect: non-scaling-stroke;
+}
+
+.road__band {
+  fill: var(--white);
+}
+
+.road__sketch,
+.road__edge,
+.road__centre {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.road__edge {
+  stroke: var(--navy);
+  stroke-width: 1.8;
+}
+
+.road__sketch {
+  stroke: var(--steel);
+  stroke-width: 0.8;
+  opacity: 0.55;
+}
+
+.road__centre {
+  stroke: var(--red);
+  stroke-width: 2.6;
+  stroke-dasharray: 0 9;
+}
+
+.road__stops {
+  display: grid;
+  grid-row: 1 / 4;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 3px double var(--navy);
 }
 
-.ledger__row {
+.stop {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr) 240px;
-  align-items: center;
-  gap: 40px;
-  padding: 32px 0;
-  border-bottom: 1px solid var(--line);
+  grid-row: 1 / 4;
+  grid-template-rows: subgrid;
+  min-width: 0;
 }
 
-.ledger__mark {
+/* A roadside milestone: white stone, red-painted cap. */
+.stop__stone {
+  position: relative;
+  z-index: 1;
+  grid-row: 2;
   display: grid;
-  gap: 4px;
+  place-items: end center;
+  align-self: center;
+  justify-self: center;
+  width: 50px;
+  height: 60px;
+  padding-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 25px 25px 3px 3px;
+  background: linear-gradient(var(--red) 0 40%, var(--white) 40%);
+  box-shadow: var(--shadow-print);
 }
 
-.ledger__ch {
+/* The dashed line from the stone to its story. */
+.stop__stone::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  height: 30px;
+  border-left: 1px dashed var(--steel);
+}
+
+.stop--above .stop__stone::before {
+  bottom: 100%;
+  margin-bottom: 0;
+  top: -30px;
+}
+
+.stop--below .stop__stone::before {
+  top: 100%;
+}
+
+.stop__n {
   font-family: var(--serif);
-  font-size: 44px;
+  font-size: 18px;
   line-height: 1;
   color: var(--navy);
 }
 
-.ledger__year {
+.stop__card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  width: 128%;
+  justify-self: center;
+  min-width: 0;
+}
+
+.stop:first-child .stop__card {
+  justify-self: start;
+}
+
+.stop:last-child .stop__card {
+  justify-self: end;
+}
+
+.stop--above .stop__card {
+  grid-row: 1;
+  align-self: end;
+  margin-bottom: 30px;
+}
+
+.stop--below .stop__card {
+  grid-row: 3;
+  margin-top: 30px;
+}
+
+.stop__card .photo {
+  margin-bottom: 8px;
+  padding: 5px;
+  background: var(--white);
+  box-shadow: var(--shadow-print);
+}
+
+.stop__when {
+  margin: 0;
   font-size: 14px;
   font-weight: 600;
   color: var(--red);
 }
 
-.ledger__title {
-  font-size: 23px;
+.stop__title {
+  font-size: 19px;
   line-height: 1.3;
   color: var(--navy);
+  overflow-wrap: break-word;
 }
 
-.ledger__text {
-  max-width: 58ch;
-  margin-top: 8px;
+.stop__text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--charcoal);
+}
+
+/* The road draws itself on from the first stone to the last; each stone and
+   its story follow as the road reaches them. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .road .road__way {
+    clip-path: inset(-20px 100% -20px 0);
+  }
+
+  .js .road .stop__stone,
+  .js .road .stop__card {
+    opacity: 0;
+  }
+
+  .js .road .stop__stone {
+    scale: 0.6;
+  }
+
+  .js .road .stop__card {
+    translate: 0 14px;
+  }
+
+  .js .road.is-visible .road__way {
+    clip-path: inset(-20px 0 -20px 0);
+    transition: clip-path 1800ms var(--ease-out) 200ms;
+  }
+
+  .js .road.is-visible .stop__stone,
+  .js .road.is-visible .stop__card {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition:
+      opacity 600ms ease,
+      scale 600ms var(--ease-out),
+      translate 700ms var(--ease-out);
+    transition-delay: calc(300ms + var(--i) * 300ms);
+  }
+
+  .js .road.is-visible .stop__card {
+    transition-delay: calc(420ms + var(--i) * 300ms);
+  }
+}
+
+/* ---------- About: the founder's letter ---------- */
+
+.ab-letter.section {
+  padding-block: 80px 96px;
+}
+
+.ab-chapters.section {
+  padding-bottom: 80px;
+}
+
+.ab-letter__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 64px;
+}
+
+.ab-letter__aside {
+  position: sticky;
+  top: calc(var(--header-h) + 40px);
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding-top: 24px;
+}
+
+.ab-letter__title {
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.15;
+  color: var(--navy);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.ab-letter__lede {
+  max-width: 30ch;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--muted);
 }
 
-.ledger__media .photo {
-  padding: 6px;
-  background: var(--white);
-  box-shadow: var(--shadow-print);
+.ab-letter__seal {
+  margin-top: 20px;
+  rotate: -8deg;
+}
+
+.ab-letter__sheet {
+  padding: 56px 64px 60px;
+}
+
+/* ---------- About: values ---------- */
+
+.ab-values__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 48px;
+  margin-bottom: 48px;
+}
+
+.ab-values__title {
+  font-size: clamp(32px, 3.6vw, 48px);
+  color: var(--head-on-dark);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.ab-values__lede {
+  max-width: 38ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-on-dark);
+}
+
+/* Four cards in a row: a faint panel on the navy under a red rule, the
+   value's drawn mark, its name and one line; the numeral set large and
+   faint in the corner. Hover lifts the card a little and brightens it. */
+.tenets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tenet {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 30px 26px 32px;
+  overflow: hidden;
+  border: 1px solid var(--on-dark-rule);
+  border-top: 3px solid var(--red);
+  background: var(--navy-mid);
+  transition:
+    translate 260ms var(--ease-out),
+    border-color 260ms var(--ease),
+    box-shadow 260ms var(--ease);
+}
+
+/* With the scroll reveal on, keep its fade and add the hover's own moves
+   (the reveal's transition list would otherwise replace them). Only the
+   fade carries the stagger delay, so hover answers at once. */
+.js .tenet.reveal {
+  transition:
+    opacity 560ms var(--ease-out) var(--d, 0ms),
+    transform 560ms var(--ease-out) var(--d, 0ms),
+    translate 260ms var(--ease-out),
+    border-color 260ms var(--ease),
+    box-shadow 260ms var(--ease);
+}
+
+.tenet:hover {
+  translate: 0 -4px;
+  border-color: var(--silver);
+  border-top-color: var(--red);
+  box-shadow: 0 24px 40px -24px rgba(5, 10, 20, 0.9);
+}
+
+.tenet__n {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  font-family: var(--serif);
+  font-size: 64px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--on-dark-rule);
+  pointer-events: none;
+}
+
+.tenet__mark {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tenet__title {
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--head-on-dark);
+  overflow-wrap: break-word;
+}
+
+.tenet__text {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-on-dark);
+}
+
+@media (max-width: 1100px) {
+  .tenets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tenet {
+    transition: none;
+  }
+
+  .tenet:hover {
+    translate: none;
+  }
+}
+
+/* ---------- About: motion ----------
+   Everything above is the resting state, so the page reads in full without
+   motion or scripting. Below, the plate unveils once on arrival, and the
+   rules, the spine and the chapters ink themselves in with the scroll. */
+@media (prefers-reduced-motion: no-preference) {
+  .ab-plate__frame {
+    animation: plate-unveil 1300ms var(--ease-out) 250ms both;
+  }
+
+  .ab-plate img {
+    animation: plate-settle 1900ms var(--ease-out) 250ms both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .ab-plate .photo__img img {
+      animation:
+        plate-settle 1900ms var(--ease-out) 250ms both,
+        plate-drift linear both;
+      animation-timeline: auto, view();
+      animation-range: normal, cover 0% cover 100%;
+    }
+
+    .ab-quote::before,
+    .ab-purpose__grid::before {
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+
+    .ab-letter__sheet {
+      animation: letter-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+@keyframes plate-unveil {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes plate-settle {
+  from {
+    scale: 1.12;
+  }
+
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes plate-drift {
+  from {
+    translate: 0 -4%;
+  }
+
+  to {
+    translate: 0 4%;
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes letter-settle {
+  from {
+    opacity: 0.4;
+    rotate: -2deg;
+    translate: 0 40px;
+  }
+
+  to {
+    opacity: 1;
+    rotate: 0deg;
+    translate: 0 0;
+  }
 }
 
 @media (max-width: 900px) {
+  .ab-open__aside,
+  .ab-essay__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .ab-open__sketch {
+    justify-self: start;
+    width: min(100%, 380px);
+    margin-top: 0;
+  }
+
+  .ab-essay__margin {
+    position: static;
+  }
+
+  .ab-essay__photo {
+    display: none;
+  }
+
   .ab-purpose__grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .ab-purpose__col,
   .ab-purpose__col + .ab-purpose__col {
-    padding: 32px 0 8px;
+    padding: 36px 0 8px;
     border-left: 0;
   }
 
   .ab-purpose__col + .ab-purpose__col {
+    margin-top: 28px;
     border-top: 1px solid var(--line);
-    margin-top: 24px;
   }
 
-  .ledger__row {
-    grid-template-columns: 72px minmax(0, 1fr);
-    gap: 16px 24px;
-  }
-
-  .ledger__media {
-    grid-column: 2;
+  .tenets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
-  .ab-facts div {
-    padding: 14px 18px;
+  .ab-open {
+    padding-bottom: 64px;
   }
 
-  .ab-facts dd {
-    font-size: 26px;
+  .ab-plate {
+    margin-top: 40px;
   }
 
   .ab-plate .photo__img {
-    aspect-ratio: 4 / 3 !important;
+    aspect-ratio: 4 / 3;
   }
 
-  .ledger__ch {
-    font-size: 34px;
+  .ab-essay__text {
+    font-size: 18px;
+  }
+
+  .ab-letter__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .ab-letter__aside {
+    position: static;
+    padding-top: 0;
+  }
+
+  .ab-letter__seal {
+    display: none;
+  }
+
+  .ab-letter__sheet {
+    padding: 36px 24px 44px;
+  }
+
+  .tenets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tenet {
+    padding: 26px 22px 28px;
   }
 }
 
-/* ---------- Contact: the ways in ---------- */
+/* ---------- Contact: the card on the desk ---------- */
 
-.ct-hero {
+.ct-desk {
   position: relative;
-  padding: 40px 0 96px;
-  background: var(--pinstripe-soft), var(--navy-gradient);
-  color: var(--text-on-dark);
+  padding: 40px 0 112px;
+  background: var(--grain), var(--paper-gradient);
 }
 
-.ct-hero .breadcrumb ol {
-  color: var(--text-on-dark);
-}
-
-.ct-hero .breadcrumb li + li::before {
-  color: var(--navy-border-2);
-}
-
-.ct-hero .breadcrumb a:hover,
-.ct-hero .breadcrumb [aria-current] {
-  color: var(--soft-white);
-}
-
-.ct-hero__grid {
+.ct-desk__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 64px;
+  gap: 72px;
+  margin-top: 40px;
 }
 
-.ct-hero__title {
-  font-size: clamp(38px, 4.8vw, 64px);
-  line-height: 1.12;
-  color: var(--head-on-dark);
+.ct-desk__title {
+  font-size: clamp(42px, 5.4vw, 76px);
+  line-height: 1.06;
+  color: var(--navy);
   overflow-wrap: break-word;
   min-width: 0;
 }
 
-.ct-hero__sub {
-  max-width: 46ch;
-  margin-top: 22px;
-  font-size: 18.5px;
+.ct-desk__sub {
+  max-width: 38ch;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 2px solid var(--red);
+  font-size: 19px;
+  color: var(--charcoal);
+}
+
+.ct-desk__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+/* Two cards, as they would lie on a desk: the seal card under, the studio card on top. */
+.cards {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  padding: 44px 0 40px;
+}
+
+/* Graphite: fine, slightly grainy, never darker than supporting grey. */
+.doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.doodles path {
+  fill: none;
+  stroke: var(--steel);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.doodles text {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+  fill: var(--steel);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .cards .doodles path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .js .cards .doodles text {
+    opacity: 0;
+    transition: opacity 700ms ease 1400ms;
+  }
+
+  .js .cards.is-visible .doodles path {
+    animation: pencil-draw 900ms var(--ease-out) forwards;
+    animation-delay: calc(600ms + var(--o) * 220ms);
+  }
+
+  .js .cards.is-visible .doodles text {
+    opacity: 1;
+  }
+}
+
+@keyframes pencil-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bcard {
+  width: min(88%, 480px);
+  aspect-ratio: 1.75;
+  font-style: normal;
+}
+
+.bcard--back {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: start end;
+  padding: 20px 22px;
+  width: min(72%, 400px);
+  border: 1px solid var(--line);
+  background: var(--grain), var(--white);
+  box-shadow: var(--shadow-print);
+  color: var(--navy);
+  rotate: 5deg;
+}
+
+.bcard--back .seal {
+  opacity: 0.85;
+}
+
+.bcard--front {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 28px 30px 26px;
+  border-top: 3px solid var(--red);
+  background: var(--pinstripe-soft), var(--navy-gradient);
+  box-shadow: var(--shadow-lift);
+  color: var(--text-on-dark);
+  rotate: -2.5deg;
+  transition: rotate 420ms var(--ease-out);
+}
+
+.cards:hover .bcard--front,
+.bcard--front:focus-within {
+  rotate: 0deg;
+}
+
+.bcard__logo {
+  width: 132px;
+  height: auto;
+}
+
+.bcard__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: end;
+  gap: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--on-dark-rule);
+  align-self: end;
+}
+
+.bcard__where {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
   color: var(--text-on-dark);
 }
 
-.channels {
+.bcard__hours {
+  display: block;
+  margin-top: 8px;
+  color: var(--silver);
+}
+
+.bcard__lines {
   display: grid;
+  gap: 6px;
   margin: 0;
+}
+
+.bcard__lines div {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.bcard__lines dt {
+  font-size: 13px;
+  color: var(--silver);
+}
+
+.bcard__lines dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.bcard__lines a {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--soft-white);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--red), var(--red)) 0 100% / 0 1px no-repeat;
+  transition: background-size 220ms var(--ease-out);
+}
+
+.bcard__lines a:hover {
+  background-size: 100% 1px;
+}
+
+.bcard__lines a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ---------- Contact: the letter ---------- */
+
+.ct-letter__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr);
+  align-items: start;
+  gap: 64px;
+}
+
+/* The shared letter sheet (components.css), lifted off the navy. */
+.ct-letter .letter {
+  padding: 48px 56px 44px;
+  border: 0;
+  box-shadow: var(--shadow-lift);
+}
+
+.letter__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 0 -2px var(--red);
+}
+
+.letter__logo {
+  width: 104px;
+  height: auto;
+}
+
+.ct-letter .letter__title {
+  font-size: clamp(24px, 2.4vw, 32px);
+  color: var(--navy);
+  text-align: right;
+}
+
+.ct-letter__side {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+  padding-top: 8px;
+}
+
+.ct-letter__side-title {
+  font-size: 24px;
+  color: var(--head-on-dark);
+}
+
+.next {
+  display: grid;
+  margin: 22px 0 0;
   padding: 0;
   list-style: none;
+  counter-reset: next;
   border-top: 1px solid var(--on-dark-rule);
 }
 
-.channel {
+.next li {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) 16px;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 4px;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
   border-bottom: 1px solid var(--on-dark-rule);
-  color: var(--soft-white);
-  text-decoration: none;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-on-dark);
+  counter-increment: next;
 }
 
-.channel__icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--on-dark-rule);
-  color: var(--soft-white);
-  transition:
-    background-color 200ms var(--ease),
-    border-color 200ms var(--ease);
+.next li::before {
+  content: counter(next, upper-roman) '.';
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--silver);
 }
 
-.channel__icon--wa svg {
-  color: var(--wa-green);
-}
-
-.channel__text {
-  display: grid;
-  gap: 2px;
-  font-size: 18px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.channel__text small {
-  font-size: 14px;
-  font-weight: 400;
+.ct-letter__note {
+  margin-top: 22px;
+  font-size: 15px;
   color: var(--text-on-dark);
 }
 
-.channel__go {
-  color: var(--red);
-  transition: translate 200ms var(--ease-out);
-}
-
-.channel:hover .channel__icon {
-  border-color: var(--red);
-  background: var(--red);
-}
-
-.channel:hover .channel__icon--wa svg {
+.ct-letter__note a {
   color: var(--soft-white);
+  text-underline-offset: 3px;
+  text-decoration-color: var(--red);
 }
 
-.channel:hover .channel__go {
-  translate: 3px -3px;
-}
-
-.channel:focus-visible {
+.ct-letter__note a:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 2px;
 }
 
-/* ---------- Contact: the form and the studio ---------- */
+/* ---------- Contact: the map ---------- */
 
-.contact__grid {
+.ct-map__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
-  align-items: start;
-  gap: 56px;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: 64px;
 }
 
-.contact__title {
-  margin-bottom: 28px;
-  font-size: clamp(28px, 3vw, 38px);
+.ct-map__info {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  padding-left: 22px;
+  border-left: 2px solid var(--red);
+}
+
+.ct-map__title {
+  font-size: clamp(30px, 3vw, 40px);
   color: var(--navy);
 }
 
-.contact__title::after {
-  content: '';
-  display: block;
-  width: 56px;
-  height: 2px;
-  margin-top: 18px;
-  background: var(--red);
+.ct-map__where {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--charcoal);
 }
 
-.quote-form {
-  padding: 36px 40px;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--navy);
+.ct-map__facts {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.ct-map__facts div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.ct-map__facts dt {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.ct-map__facts dd {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--navy);
+}
+
+.ct-map__facts a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 4px;
+}
+
+.ct-map__facts a:hover {
+  color: var(--red);
+}
+
+.ct-map__facts a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.ct-map__actions {
+  margin-top: 4px;
+}
+
+/* The map is mounted like a print: a white mat, a fine red rule along the top. */
+.ct-map__plate {
+  padding: 10px;
   background: var(--white);
+  border-top: 3px solid var(--red);
+  box-shadow: var(--shadow-lift);
+}
+
+.ct-map__frame {
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.ct-map__frame iframe {
+  display: block;
+  width: 100%;
+  height: 420px;
+  border: 0;
+  filter: grayscale(0.6) contrast(1.04);
+  transition: filter 400ms ease;
+}
+
+.ct-map__plate:hover iframe,
+.ct-map__plate:focus-within iframe {
+  filter: none;
 }
 
 .stepper {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  margin: 0 0 34px;
+  margin: 0 0 26px;
   padding: 0;
   list-style: none;
 }
@@ -456,25 +1329,27 @@
 .quote-step__title {
   padding: 0;
   /* A legend is not a grid item, so the fieldset gap does not apply to it. */
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   font-family: var(--serif);
-  font-size: 21px;
+  font-size: 20px;
   color: var(--navy);
 }
 
+/* Five compact tiles on one line, so Continue sits right under the choice. */
 .div-picker {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
 }
 
 .div-pick {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 24px;
-  align-items: center;
-  gap: 14px;
-  min-height: 68px;
-  padding: 10px 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 108px;
+  padding: 14px 12px 12px;
   border: 1px solid var(--line);
   background: var(--soft-white);
   text-align: left;
@@ -487,28 +1362,26 @@
 .div-pick__icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background:
-    linear-gradient(var(--white), var(--white)) padding-box,
-    var(--metal) border-box;
   color: var(--navy);
 }
 
 .div-pick__name {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--navy);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .div-pick__tick {
+  position: absolute;
+  top: 10px;
+  right: 10px;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border: 1px solid var(--line);
   color: transparent;
   transition:
@@ -520,10 +1393,14 @@
   border-color: var(--navy);
 }
 
+.div-pick:active {
+  transform: translateY(1px);
+}
+
 .div-pick.is-on {
   border-color: var(--navy);
   background: var(--white);
-  box-shadow: inset 3px 0 0 var(--red);
+  box-shadow: inset 0 -3px 0 var(--red);
 }
 
 .div-pick.is-on .div-pick__icon {
@@ -546,8 +1423,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 30px;
-  padding-top: 22px;
+  margin-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid var(--line-soft);
 }
 
@@ -556,141 +1433,123 @@
   color: var(--muted);
 }
 
-.contact__side {
-  display: grid;
-  gap: 24px;
-  position: sticky;
-  top: calc(var(--header-h) + 24px);
-}
-
-.studio-card {
-  border: 1px solid var(--line);
-  background: var(--white);
-}
-
-.studio-card__map iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border: 0;
-  filter: grayscale(0.4);
-}
-
-.studio-card__body {
-  display: grid;
-  justify-items: start;
-  gap: 14px;
-  padding: 22px 24px 20px;
-}
-
-.studio-card__title,
-.next-steps__title {
-  font-size: 21px;
-  color: var(--navy);
-}
-
-.visit {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.visit li {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
-  gap: 10px;
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.visit svg {
-  margin-top: 4px;
-  color: var(--red);
-}
-
-.next-steps {
-  padding: 4px 4px 0;
-}
-
-.next-steps ol {
-  display: grid;
-  gap: 14px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: next;
-}
-
-.next-steps li {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
-  gap: 12px;
-  font-size: 15px;
-  color: var(--charcoal);
-  counter-increment: next;
-}
-
-.next-steps li::before {
-  content: counter(next);
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--navy);
-  font-family: var(--serif);
-  font-size: 15px;
-  color: var(--navy);
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .channel__icon,
-  .channel__go,
+  .bcard--front,
+  .bcard__lines a,
   .div-pick,
   .div-pick__tick {
     transition: none;
   }
-
-  .channel:hover .channel__go {
-    translate: none;
-  }
 }
 
 @media (max-width: 1100px) {
-  .contact__grid {
-    grid-template-columns: minmax(0, 1fr);
+  .road {
+    grid-template-columns: repeat(5, min(300px, 78vw));
+    grid-template-rows: 0 96px auto;
+    column-gap: 28px;
+    margin-inline: calc(var(--gutter, 20px) * -1);
+    padding: 0 var(--gutter, 20px) 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter, 20px);
+    scrollbar-width: none;
   }
 
-  .contact__side {
+  /* The next story peeking in shows it scrolls; no bar needed. */
+  .road::-webkit-scrollbar {
+    display: none;
+  }
+
+  .road__way {
+    height: 96px;
+  }
+
+  .stop {
+    scroll-snap-align: start;
+  }
+
+  .stop__card,
+  .stop:first-child .stop__card,
+  .stop:last-child .stop__card {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .stop--above .stop__card {
+    grid-row: 3;
+    align-self: start;
+    margin: 30px 0 0;
+  }
+
+  .stop--above .stop__stone::before {
+    top: 100%;
+    bottom: auto;
+  }
+
+  .ct-map__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .ct-letter__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .ct-letter__side {
     position: static;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
   }
 }
 
 @media (max-width: 900px) {
-  .ct-hero__grid {
+  .ct-desk__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    gap: 32px;
+    margin-top: 28px;
   }
 }
 
 @media (max-width: 760px) {
-  .ct-hero {
-    padding-bottom: 72px;
+  .ct-desk {
+    padding-bottom: 80px;
   }
 
-  .quote-form {
-    padding: 24px 18px;
+  .cards {
+    padding: 20px 4px 32px;
   }
 
-  .div-picker,
-  .contact__side {
+  .bcard--front {
+    width: 100%;
+    rotate: -1.5deg;
+    aspect-ratio: auto;
+    gap: 22px;
+    padding: 22px 20px;
+  }
+
+  .bcard__body {
     grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .ct-letter .letter {
+    padding: 30px 22px 26px;
+  }
+
+  .letter__head {
+    align-items: center;
+  }
+
+  .div-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .stepper__label {
     font-size: 13px;
+  }
+
+  .ct-map__frame iframe {
+    height: 300px;
   }
 }

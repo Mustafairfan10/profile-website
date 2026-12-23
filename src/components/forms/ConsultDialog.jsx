@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Field, FileField, Honeypot, PhoneField, ThankYou } from './Fields'
+import { Field, FileField, NameField, Honeypot, PhoneField, ThankYou } from './Fields'
 import { Lockup } from '../brand/Brand'
 import Icon from '../ui/Icon'
 import { CONTACT } from '../../data/site'
 import { telLink, waLink } from '../../lib/contact'
-import { logContactClick, submitLead } from '../../lib/leads'
+import { isBot, leadErrorText, logContactClick, submitLead } from '../../lib/leads'
+import { closeDrawer, onDrawerCancel } from '../../lib/drawer'
 
 /**
  * A division's enquiry form as a dialog instead of a page section (used on
@@ -38,6 +39,7 @@ function afterIntro(fn) {
 export default function ConsultDialog({ d }) {
   const dialog = useRef(null)
   const [state, setState] = useState('idle') // idle | sending | done | error
+  const [why, setWhy] = useState('')
 
   // Open from any #enquire link on the page, and when the address arrives with
   // #enquire (a link from another page, or a typed address).
@@ -88,13 +90,13 @@ export default function ConsultDialog({ d }) {
     }
   }, [])
 
-  const close = () => dialog.current?.close()
+  const close = () => closeDrawer(dialog.current)
 
   const onSubmit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
-    if (data.get('website')) return // honeypot
+    if (isBot(data)) return // spam traps: drop quietly
     setState('sending')
     try {
       await submitLead({
@@ -108,7 +110,8 @@ export default function ConsultDialog({ d }) {
       })
       setState('done')
       form.reset()
-    } catch {
+    } catch (err) {
+      setWhy(leadErrorText(err))
       setState('error')
     }
   }
@@ -118,6 +121,7 @@ export default function ConsultDialog({ d }) {
       ref={dialog}
       className="price-dialog consult-dialog"
       aria-labelledby="consult-title"
+      onCancel={onDrawerCancel}
       onClick={(e) => e.target === dialog.current && close()}
     >
       <div className="price-dialog__sheet">
@@ -135,29 +139,32 @@ export default function ConsultDialog({ d }) {
             </header>
             <form className="form" onSubmit={onSubmit}>
               <div className="form__row">
-                <Field label="Full name" name="name" autoComplete="name" required />
+                <NameField label="Full name" />
                 <PhoneField />
               </div>
               <Field label="Company" name="company" autoComplete="organization" placeholder="Company or organisation" />
               <Field label="What do you need?" name="message" as="textarea" rows={3} placeholder="Product, quantity, deadline…" />
               <FileField />
               <Honeypot />
-              {state === 'error' && <p className="form__error" role="alert">Something went wrong. Please try again, or reach us on WhatsApp.</p>}
-              <button type="submit" className="btn btn--primary btn--block" disabled={state === 'sending'}>
-                <span className="btn__label">{state === 'sending' ? 'Sending…' : 'Request a callback'}</span>
-              </button>
+              {state === 'error' && <p className="form__error" role="alert">{why}</p>}
+              <div className="price-dialog__foot">
+                <button type="submit" className="btn btn--primary" disabled={state === 'sending'}>
+                  <span className="btn__label">{state === 'sending' ? 'Sending…' : 'Request a callback'}</span>
+                  <Icon name="arrow" size={16} className="btn__icon" />
+                </button>
+                <p className="consult-dialog__direct">
+                  Prefer to talk now?{' '}
+                  <a href={waLink(d.whatsapp)} target="_blank" rel="noopener noreferrer" onClick={() => logContactClick('whatsapp', d.id)}>
+                    WhatsApp us
+                  </a>{' '}
+                  or call{' '}
+                  <a href={telLink()} onClick={() => logContactClick('call', d.id)}>
+                    {CONTACT.phoneDisplay}
+                  </a>
+                  .
+                </p>
+              </div>
             </form>
-            <p className="consult-dialog__direct">
-              Prefer to talk now?{' '}
-              <a href={waLink(d.whatsapp)} target="_blank" rel="noopener noreferrer" onClick={() => logContactClick('whatsapp', d.id)}>
-                WhatsApp us
-              </a>{' '}
-              or call{' '}
-              <a href={telLink()} onClick={() => logContactClick('call', d.id)}>
-                {CONTACT.phoneDisplay}
-              </a>
-              .
-            </p>
           </>
         )}
       </div>

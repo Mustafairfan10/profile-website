@@ -78,17 +78,3 @@ export function InkMark({ children, className = '' }) {
   )
 }
 
-/** A fountain-pen flourish used as a section divider. */
-export function Flourish({ className = '' }) {
-  const [ref, visible] = useInView()
-  return (
-    <span ref={ref} className={`flourish ${visible ? 'is-drawn' : ''} ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 240 24" focusable="false">
-        <path
-          pathLength="1"
-          d="M2 12 H88 C 98 12, 102 4, 110 5 C 118 6, 118 18, 110 18 C 102 18, 104 8, 120 8 C 136 8, 138 18, 130 18 C 122 18, 122 6, 130 5 C 138 4, 142 12, 152 12 H238"
-        />
-      </svg>
-    </span>
-  )
-}

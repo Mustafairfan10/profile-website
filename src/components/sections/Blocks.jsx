@@ -118,9 +118,9 @@ export function OfferCard({ name, examples, image, division, delay = 0 }) {
 
 /* ---------- Inner page hero ---------- */
 
-export function PageHero({ eyebrow, lines, label, sub, image, imageAlt = '', breadcrumb, seal = false, children, className = '' }) {
+export function PageHero({ eyebrow, lines, label, sub, image, imageAlt = '', breadcrumb, seal = false, aside, children, className = '' }) {
   return (
-    <section className={`page-hero ${image ? 'page-hero--media' : ''} ${className}`}>
+    <section className={`page-hero ${image || aside ? 'page-hero--media' : ''} ${className}`}>
       <div className="container">
         {breadcrumb && <Breadcrumb items={breadcrumb} />}
         <div className="page-hero__grid">
@@ -138,7 +138,12 @@ export function PageHero({ eyebrow, lines, label, sub, image, imageAlt = '', bre
               </Reveal>
             )}
           </div>
-          {image && (
+          {aside && (
+            <Reveal delay={80} className="page-hero__media page-hero__aside">
+              {aside}
+            </Reveal>
+          )}
+          {image && !aside && (
             <Reveal delay={80} className="page-hero__media">
               <Photo name={image} alt={imageAlt} ratio="5 / 4" frame="mat" priority sizes="(max-width: 900px) 100vw, 46vw" />
               {seal && <Seal className="page-hero__seal" size={118} />}

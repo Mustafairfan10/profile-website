@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { DivisionChips, Field, Honeypot, PhoneField, ThankYou } from './Fields'
+import { Link } from 'react-router'
+import { DivisionChips, NameField, Honeypot, PhoneField, ThankYou } from './Fields'
 import { Reveal, Section } from '../ui/UI'
 import Icon from '../ui/Icon'
 import { CONTACT } from '../../data/site'
 import { telLink, waLink } from '../../lib/contact'
-import { logContactClick, submitLead } from '../../lib/leads'
+import { isBot, leadErrorText, logContactClick, submitLead } from '../../lib/leads'
 
 /**
  * The home page's enquiry: two fields and a button. Picking a division is
@@ -14,19 +15,21 @@ import { logContactClick, submitLead } from '../../lib/leads'
 export default function QuickEnquiry() {
   const [divisions, setDivisions] = useState([])
   const [state, setState] = useState('idle') // idle | sending | done | error
+  const [why, setWhy] = useState('')
 
   const onSubmit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
-    if (data.get('website')) return // honeypot
+    if (isBot(data)) return // spam traps: drop quietly
     setState('sending')
     try {
       await submitLead({ sourceType: 'form', divisions, name: data.get('name'), phone: data.get('phone') })
       setState('done')
       setDivisions([])
       form.reset()
-    } catch {
+    } catch (err) {
+      setWhy(leadErrorText(err))
       setState('error')
     }
   }
@@ -49,28 +52,38 @@ export default function QuickEnquiry() {
           </p>
         </div>
 
-        <Reveal className="quick__panel">
+        {/* The card hangs on two red cords from above the section. */}
+        <Reveal className="quick__hang">
+          <span className="quick__cord quick__cord--l" aria-hidden="true" />
+          <span className="quick__cord quick__cord--r" aria-hidden="true" />
+          <div className="quick__panel">
           {state === 'done' ? (
             <ThankYou onReset={() => setState('idle')} />
           ) : (
-            <form onSubmit={onSubmit} className="form quick__form">
-              <DivisionChips value={divisions} onChange={setDivisions} short icons label="What's it about?" />
+            <form onSubmit={onSubmit} className="form quick__form" aria-labelledby="quick-form-title">
+              <header className="quick__head">
+                <h3 id="quick-form-title" className="quick__head-title">Request a call back</h3>
+                <p className="quick__head-note">We reply within one working day</p>
+              </header>
+              <DivisionChips value={divisions} onChange={setDivisions} short icons label="What's it about? (optional)" />
               <div className="quick__row">
-                <Field label="Your name" name="name" autoComplete="name" placeholder="Full name" required />
+                <NameField label="Your name" placeholder="Full name" />
                 <PhoneField />
                 <button type="submit" className="btn btn--primary quick__submit" disabled={state === 'sending'}>
                   <span className="btn__label">{state === 'sending' ? 'Sending…' : 'Call me back'}</span>
                   <Icon name="arrow" size={16} className="btn__icon" />
                 </button>
               </div>
+              <p className="quick__note">
+                We use your number only to call you back. <Link to="/privacy">Privacy policy</Link>
+              </p>
               <Honeypot />
               {state === 'error' && (
-                <p className="form__error" role="alert">
-                  Something went wrong. Please try again, or reach us on WhatsApp.
-                </p>
+                <p className="form__error" role="alert">{why}</p>
               )}
             </form>
           )}
+          </div>
         </Reveal>
       </div>
     </Section>

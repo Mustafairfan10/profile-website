@@ -13,6 +13,48 @@ html {
   overflow-x: clip;
 }
 
+/* The scrollbar, in the house colours: a square signature-red rule on a
+   paper track, deepening under the hand. No arrow buttons, no rounding. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--white);
+  border-left: 1px solid var(--navy-ghost);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--red);
+  border: 3px solid var(--white);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--red-hover);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--white);
+}
+
+/* Firefox has only the standard pair. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--red) var(--white);
+  }
+
+  * {
+    scrollbar-width: thin;
+  }
+}
+
 html.menu-open,
 html.modal-open {
   overflow: hidden;
@@ -156,11 +198,13 @@ em {
   font-style: italic;
 }
 
+/* A signature: the heading serif in italic (Book classic keeps to two families). */
 .script {
-  font-family: var(--script);
+  font-family: var(--serif);
+  font-style: italic;
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 
 .dropcap::first-letter {
@@ -185,20 +229,13 @@ em {
   text-align: center;
 }
 
-.center-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 56px;
-}
-
 .visually-hidden {
   position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: -1px !important;
   overflow: hidden;
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
@@ -265,6 +302,29 @@ em {
   transform: none;
 }
 
+/* Section headings: the line stays, its words rise in turn. */
+.js .line-reveal__line--words {
+  transform: none;
+  transition: none;
+}
+
+.line-reveal__word {
+  display: inline-block;
+}
+
+.js .line-reveal__word {
+  transform: translateY(105%);
+  opacity: 0;
+  transition:
+    transform 620ms var(--ease-out) var(--d, 0ms),
+    opacity 400ms var(--ease) var(--d, 0ms);
+}
+
+.js .line-reveal.is-visible .line-reveal__word {
+  transform: none;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -276,7 +336,8 @@ em {
   }
 
   .js .reveal,
-  .js .line-reveal__line {
+  .js .line-reveal__line,
+  .js .line-reveal__word {
     opacity: 1;
     transform: none;
   }
@@ -295,7 +356,8 @@ em {
   }
 
   .js .reveal,
-  .js .line-reveal__line {
+  .js .line-reveal__line,
+  .js .line-reveal__word {
     opacity: 1 !important;
     transform: none !important;
   }

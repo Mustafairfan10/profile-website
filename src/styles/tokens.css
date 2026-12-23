@@ -62,10 +62,6 @@
   --mask-solid: #000;
   /* The shadow under a torn print. */
   --cast-print: rgba(12, 23, 38, 0.22);
-  /* The hero reel's scrim: navy laid over the photograph, deepest under the words. */
-  --scrim-side: linear-gradient(90deg, rgba(14, 26, 43, 0.96) 0%, rgba(14, 26, 43, 0.88) 34%, rgba(20, 36, 58, 0.5) 62%, rgba(20, 36, 58, 0.22) 100%);
-  --scrim-foot: linear-gradient(0deg, rgba(10, 19, 32, 0.9) 0%, rgba(10, 19, 32, 0) 32%);
-  --scrim-phone: linear-gradient(180deg, rgba(14, 26, 43, 0.62) 0%, rgba(14, 26, 43, 0.86) 50%, rgba(10, 19, 32, 0.97) 100%);
   /* The events stage: a spotlight over the dark house. */
   --stage-scrim: radial-gradient(70% 60% at 50% 30%, rgba(20, 22, 26, 0.35) 0%, rgba(20, 22, 26, 0.82) 62%, rgba(14, 15, 18, 0.96) 100%);
   /* A hairline on soft white, for the studio's drawing grid. */
@@ -83,6 +79,11 @@
   --shadow-print: 0 1px 2px rgba(20, 30, 45, 0.08), 0 10px 26px -8px rgba(20, 30, 45, 0.22);
   --shadow-lift: 0 2px 4px rgba(20, 30, 45, 0.08), 0 22px 40px -12px rgba(20, 30, 45, 0.3);
   --shadow-object: rgba(4, 10, 20, 0.45);
+  /* Typed answers, set like fresh ink on the sheet: a soft bleed while the
+     pen is down (the field in use), drying to a fine edge when it is left. */
+  --ink: #101d31;
+  --ink-wet: 0 0 1.1px rgba(16, 29, 49, 0.6), 0 0 0.3px rgba(16, 29, 49, 0.9), 0 1px 1.6px rgba(37, 39, 42, 0.16);
+  --ink-dry: 0 0 0.4px rgba(16, 29, 49, 0.55), 0.2px 0.3px 0.2px rgba(16, 29, 49, 0.3);
   --shadow-nail: 0 1px 2px rgba(0, 0, 0, 0.28);
   --shadow-bar: 0 8px 22px -14px rgba(20, 30, 45, 0.35);
   --shadow-bar-up: 0 -8px 20px -14px rgba(20, 30, 45, 0.35);
@@ -91,13 +92,13 @@
   /* ---- Type ---- */
   --serif: 'Libre Baskerville', Baskerville, Georgia, serif;
   --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', sans-serif;
-  --script: 'Pinyon Script', 'Libre Baskerville', Georgia, serif;
-  --fs-display: 54px;
-  --fs-h1: 50px;
+  /* Book classic: Libre Baskerville heads, Source Sans 3 body, on this scale. */
+  --fs-display: 56px;
+  --fs-h1: 56px;
   --fs-h2: 40px;
-  --fs-h3: 23px;
-  --fs-body: 18px;
-  --fs-small: 15px;
+  --fs-h3: 28px;
+  --fs-body: 17px;
+  --fs-small: 14px;
   --fs-label: 14.5px;
 
   /* ---- Layout ---- */
@@ -118,8 +119,9 @@
     --gutter: 44px;
     --section-pad: 96px;
     --fs-display: 48px;
-    --fs-h1: 43px;
+    --fs-h1: 46px;
     --fs-h2: 34px;
+    --fs-h3: 25px;
     --gap: 24px;
   }
 }
@@ -132,8 +134,8 @@
     --fs-display: 35px;
     --fs-h1: 34px;
     --fs-h2: 28px;
-    --fs-h3: 20px;
-    --fs-body: 17px;
+    --fs-h3: 22px;
+    --fs-body: 16.5px;
     --header-h: 60px;
     --gap: 16px;
   }

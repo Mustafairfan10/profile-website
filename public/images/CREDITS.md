@@ -14,7 +14,6 @@ Replace with Profile's own photography before launch.
 | letterpress-blocks.webp | https://www.pexels.com/photo/4140919/ |
 | cards-premium.webp | https://www.pexels.com/photo/4466420/ |
 | stationery.webp | https://www.pexels.com/photo/11650187/ |
-| envelope.webp | https://www.pexels.com/photo/6373862/ |
 | folder.webp | https://www.pexels.com/photo/5706005/ |
 | brochure.webp | https://www.pexels.com/photo/36823601/ |
 | flyers.webp | https://www.pexels.com/photo/8293714/ |
