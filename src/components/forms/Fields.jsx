@@ -73,19 +73,24 @@ export function FileField({ label = 'Upload your file (optional)', name = 'file'
 }
 
 /** Division chips (multi-select). Scroll sideways on mobile (brief §9.8). */
-export function DivisionChips({ value, onChange, short = false, label = 'What do you need help with?' }) {
+/* icons: each chip shows its division's icon in place of the tick box. */
+export function DivisionChips({ value, onChange, short = false, icons = false, label = 'What do you need help with?' }) {
   const toggle = (id) => onChange(value.includes(id) ? value.filter((v) => v !== id) : [...value, id])
   return (
-    <fieldset className="chips">
+    <fieldset className={`chips ${icons ? 'chips--icons' : ''}`}>
       <legend>{label}</legend>
       <div className="chips__row">
         {DIVISIONS.map((d) => {
           const on = value.includes(d.id)
           return (
             <button type="button" key={d.id} className={`chip ${on ? 'is-on' : ''}`} aria-pressed={on} onClick={() => toggle(d.id)}>
-              <span className="chip__tick" aria-hidden="true">
-                <Icon name="check" size={11} />
-              </span>
+              {icons ? (
+                <Icon name={d.icon} size={16} className="chip__icon" />
+              ) : (
+                <span className="chip__tick" aria-hidden="true">
+                  <Icon name="check" size={11} />
+                </span>
+              )}
               {short ? d.code.charAt(0) + d.code.slice(1).toLowerCase() : d.name}
             </button>
           )
