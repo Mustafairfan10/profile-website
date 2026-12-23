@@ -10,7 +10,7 @@ import { useInView } from '../../lib/hooks'
 export function Logo({ variant = 'color', className = '', title = 'Profile, since 1988' }) {
   const light = variant === 'light'
   return (
-    <svg className={`logo ${className}`} viewBox="380 1270 4450 2400" role="img" aria-label={title}>
+    <svg className={`logo ${className}`} viewBox="380 1270 4450 2400" fillRule="evenodd" clipRule="evenodd" role="img" aria-label={title}>
       <title>{title}</title>
       <path d={LOGO_SHADOW} fill={light ? 'rgba(4,10,20,0.5)' : '#373435'} />
       <path d={LOGO_MARK} fill={light ? '#FFFFFF' : '#ED3237'} />
