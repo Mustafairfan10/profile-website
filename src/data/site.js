@@ -57,13 +57,20 @@ export const STATS = [
 ]
 
 /** Sectors shown beside UNDP in the "Trusted by" strip until logos are approved. */
+/**
+ * Clients, for the home page's two logo rows (Home.jsx, Ticker; the first
+ * half drifts in the top row, the rest in the bottom row). To show a logo,
+ * put the file in public/images/clients/ and set src, e.g.
+ * src: '/images/clients/undp.svg'. Until then the name is set in type.
+ * TODO: real client list and approved logo files from the client.
+ */
 export const CLIENT_STRIP = [
-  { name: 'UNDP', logo: true },
-  { name: 'Development sector' },
-  { name: 'Banking & finance' },
-  { name: 'Telecom' },
-  { name: 'Education' },
-  { name: 'Public institutions' },
+  { name: 'UNDP', logo: true, src: '' },
+  { name: 'Development sector', src: '' },
+  { name: 'Banking & finance', src: '' },
+  { name: 'Telecom', src: '' },
+  { name: 'Education', src: '' },
+  { name: 'Public institutions', src: '' },
 ]
 
 export const TESTIMONIAL = {
