@@ -7,7 +7,9 @@
   top: 0;
   z-index: 60;
   background: var(--white);
-  transition: box-shadow 300ms var(--ease);
+  transition:
+    background-color 300ms var(--ease),
+    box-shadow 300ms var(--ease);
 }
 
 /* The header rules (brief §6.3): a fine red line over a silver hairline. */
@@ -35,16 +37,159 @@
 }
 
 .site-header__logo {
+  position: relative;
   flex: none;
   display: block;
   width: 92px;
 }
 
+/* In the centre of the bar the logo is the anchor: a size up. */
+@media (min-width: 961px) {
+  .nav .site-header__logo {
+    width: 114px;
+  }
+}
+
+/* ---------- Header: see-through over the home hero ---------- */
+
+/* Home, at the top of the page (Header.jsx, is-over): no white bar, the
+   white logo and links over the photograph. Scrolling brings the bar back. */
+.site-header::after {
+  transition: opacity 300ms var(--ease);
+}
+
+.site-header__mark {
+  display: block;
+  transition: opacity 300ms var(--ease);
+}
+
+.site-header__mark--light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.site-header.is-over {
+  background-color: transparent;
+}
+
+.site-header.is-over::after {
+  opacity: 0;
+}
+
+.site-header.is-over .site-header__mark {
+  opacity: 0;
+}
+
+.site-header.is-over .site-header__mark--light {
+  opacity: 1;
+}
+
+.site-header.is-over .nav__link {
+  color: var(--head-on-dark);
+}
+
+.site-header.is-over .nav__link:hover {
+  color: var(--silver);
+}
+
+.site-header.is-over .nav__rule {
+  --rule: var(--on-dark-edge);
+}
+
+.site-header.is-over .burger span {
+  background: var(--head-on-dark);
+}
+
+.site-header.is-over :focus-visible {
+  outline-color: var(--head-on-dark);
+}
+
+/* The hero starts under the header, so the photograph reaches the top. */
+.site-header.is-home ~ .site-main .hero {
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: calc(48px + var(--header-h));
+  min-height: min(100svh, calc(820px + var(--header-h)));
+}
+
+/* A soft shade along the top of the hero keeps the white links legible. */
+.site-header.is-home ~ .site-main .hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: calc(var(--header-h) + 120px);
+  background: linear-gradient(180deg, var(--scrim) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Tablet and phone: the hero keeps its own height, as before. */
+@media (max-width: 900px) {
+  .site-header.is-home ~ .site-main .hero {
+    min-height: 0;
+  }
+}
+
+/* The bar: links | logo | links, the logo dead centre on the page. */
 .nav {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 22px;
+}
+
+.nav__side {
   display: flex;
   align-items: center;
   gap: 2px;
-  margin: 0 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The outer links line up with the page edge, not their padding. */
+.nav__side--l {
+  margin-left: -13px;
+}
+
+.nav__side--r {
+  margin-right: -13px;
+}
+
+/* A hairline beside the logo, the same length on both sides, fading in from
+   the links and ending in the red thread's diamond. */
+.nav__rule {
+  /* Red on the white bar, as the logo is; pale over the photograph. */
+  --rule: var(--red);
+  position: relative;
+  flex: none;
+  width: clamp(36px, 9vw, 150px);
+  height: 1.5px;
+  margin: 0 4px 0 auto;
+  background: linear-gradient(90deg, transparent, var(--rule));
+}
+
+.nav__side--r .nav__rule {
+  margin: 0 auto 0 4px;
+  background: linear-gradient(270deg, transparent, var(--rule));
+}
+
+.nav__rule::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -3.5px;
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.nav__side--r .nav__rule::after {
+  right: auto;
+  left: -3.5px;
 }
 
 .nav__link {
@@ -53,8 +198,12 @@
   align-items: center;
   gap: 6px;
   padding: 10px 13px;
-  font-size: 15.5px;
-  font-weight: 600;
+  /* The heading serif, as the logo and headlines are set. */
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
   color: var(--charcoal);
   transition: color 200ms var(--ease);
 }
@@ -189,123 +338,6 @@
   }
 
   .nav-dd__panel {
-    translate: none;
-  }
-}
-
-.site-header__actions {
-  display: flex;
-  flex: none;
-  margin-left: auto;
-  align-items: center;
-  gap: 10px;
-}
-
-/* The header's two actions: square blocks set on a hard print shadow. On
-   hover the block lifts off its shadow and the label rolls over to a fresh
-   copy of itself; pressed, it seats back onto the shadow. */
-.hbtn {
-  --lift: 0px;
-  --shade: var(--navy);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 42px;
-  padding: 0 18px;
-  border: 1px solid var(--navy);
-  font-size: 14.5px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow: calc(3px + var(--lift)) calc(3px + var(--lift)) 0 var(--shade);
-  translate: calc(var(--lift) * -1) calc(var(--lift) * -1);
-  transition:
-    translate 180ms var(--ease-out),
-    box-shadow 180ms var(--ease-out),
-    background-color 180ms var(--ease);
-}
-
-.hbtn:hover {
-  --lift: 2px;
-}
-
-.hbtn:active {
-  --lift: -3px;
-  transition-duration: 80ms;
-}
-
-.hbtn:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: 4px;
-}
-
-.hbtn--quote {
-  border-color: var(--red);
-  background: var(--red);
-  color: var(--soft-white);
-}
-
-.hbtn--quote:hover {
-  background: var(--red-hover);
-  border-color: var(--red-hover);
-}
-
-.hbtn--wa {
-  --shade: var(--silver);
-  background: var(--white);
-  color: var(--navy);
-}
-
-.hbtn--wa svg {
-  flex: none;
-  color: var(--wa-green);
-}
-
-/* The rolling label: two stacked copies in a one-line window. */
-.hbtn__roll {
-  position: relative;
-  display: block;
-  height: 1.25em;
-  overflow: hidden;
-  line-height: 1.25;
-}
-
-.hbtn__roll > span,
-.hbtn__roll::after {
-  display: block;
-  transition: translate 260ms var(--ease-out);
-}
-
-.hbtn__roll::after {
-  content: attr(data-label);
-}
-
-.hbtn:hover .hbtn__roll > span,
-.hbtn:hover .hbtn__roll::after {
-  translate: 0 -100%;
-}
-
-@media (max-width: 1320px) {
-  .hbtn--wa {
-    width: 42px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .hbtn--wa-label {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hbtn,
-  .hbtn__roll > span,
-  .hbtn__roll::after {
-    transition: none;
-  }
-
-  .hbtn:hover .hbtn__roll > span,
-  .hbtn:hover .hbtn__roll::after {
     translate: none;
   }
 }
@@ -685,18 +717,19 @@
   gap: 12px;
 }
 
-/* Four centred columns: the brand, then where to go, then how to reach us. */
+/* Four columns, all set flush left on one line: the brand, then where to
+   go, then how to reach us. */
 .footer-cols {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px;
   padding: 40px 0;
-  text-align: center;
+  text-align: left;
 }
 
 .footer-brand {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   align-content: start;
 }
 
@@ -714,7 +747,7 @@
 
 .socials {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
 }
 
@@ -786,12 +819,10 @@
   text-underline-offset: 4px;
 }
 
-/* Contact lines set flush left in one block, icons in a single column,
-   the block itself centred under its heading. */
+/* Contact lines with their icons in a single column. */
 .footer-links--contact {
   display: grid;
-  justify-content: center;
-  text-align: left;
+  justify-content: start;
 }
 
 .footer-links--contact li {
@@ -810,18 +841,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  /* Edge to edge, on the same lines as the columns above. */
+  justify-content: space-between;
   gap: 6px 28px;
   padding-top: 20px;
   border-top: 1px solid var(--navy-border);
   font-size: 14px;
-  text-align: center;
+  text-align: left;
 }
 
 .footer-legal {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 4px 24px;
 }
 
@@ -956,12 +988,20 @@
 
   .nav__link {
     padding: 10px 9px;
-    font-size: 14.5px;
+    font-size: 14px;
   }
 
   .nav__link::after {
     left: 9px;
     right: 9px;
+  }
+
+  .nav__side--l {
+    margin-left: -9px;
+  }
+
+  .nav__side--r {
+    margin-right: -9px;
   }
 
   .footer-cols {
@@ -971,8 +1011,13 @@
 }
 
 @media (max-width: 960px) {
-  .nav,
-  .site-header__actions {
+  /* Phones and small tablets: the logo on the left, the menu button right. */
+  .nav {
+    flex: none;
+    display: flex;
+  }
+
+  .nav__side {
     display: none;
   }
 
@@ -1028,6 +1073,8 @@
   }
 
   .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
     gap: 4px 20px;
   }
 
@@ -1240,7 +1287,7 @@
    sheet is torn along its top edge and laid over the one above: a ragged edge
    with a pale band of paper fibre, as if ripped from a ledger. The tear sits
    in a transparent top border, so content does not move. */
-.hero + .clientele,
+.hero + :is(.clientele, .ticker),
 .page-hero + .section,
 .dhero.press + .section,
 .ct-hero + .section,
@@ -1274,7 +1321,7 @@
 }
 
 /* The fibre band: the paper's pale core, showing along the tear. */
-.hero + .clientele::before,
+.hero + :is(.clientele, .ticker)::before,
 .page-hero + .section::before,
 .dhero.press + .section::before,
 .ct-hero + .section::before,
@@ -1299,7 +1346,7 @@
 }
 
 @media (max-width: 760px) {
-  .hero + .clientele,
+  .hero + :is(.clientele, .ticker),
   .page-hero + .section,
   .dhero.press + .section,
   .ct-hero + .section,
