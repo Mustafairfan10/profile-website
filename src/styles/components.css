@@ -1523,3 +1523,22 @@ a:hover .arrow-link svg {
   font-weight: 600;
   color: var(--red);
 }
+
+/* Enquiry dialog (ConsultDialog.jsx): the price dialog with a line of direct contacts. */
+.consult-dialog__direct {
+  margin-top: 20px;
+  font-size: var(--fs-small);
+  text-align: center;
+  color: var(--muted);
+}
+
+.consult-dialog__direct a {
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consult-dialog__direct a:hover {
+  color: var(--red);
+}
