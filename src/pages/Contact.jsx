@@ -1,12 +1,10 @@
 import { useRef, useState } from 'react'
 import { Field, FileField, Honeypot, PhoneField, ThankYou } from '../components/forms/Fields'
 import Icon from '../components/ui/Icon'
-import { Reveal, Section, Seo } from '../components/ui/UI'
-import { PageHero } from '../components/sections/Blocks'
+import { Breadcrumb, LineReveal, Reveal, Section, Seo } from '../components/ui/UI'
 import { DIVISIONS, divisionById } from '../data/divisions'
 import { CONTACT, HEARD_FROM } from '../data/site'
 import { mailLink, telLink, waLink } from '../lib/contact'
-import { imageSrc } from '../lib/images'
 import { logContactClick, submitLead } from '../lib/leads'
 
 const STEPS = ['Choose a division', 'Your requirement', 'Your details']
@@ -74,14 +72,14 @@ function QuoteForm() {
 
   if (state === 'done') {
     return (
-      <div className="quote-form letter">
+      <div className="quote-form">
         <ThankYou />
       </div>
     )
   }
 
   return (
-    <form ref={formRef} className="quote-form letter form" onSubmit={onSubmit} noValidate>
+    <form ref={formRef} className="quote-form form" onSubmit={onSubmit} noValidate>
       <ol className="stepper" aria-label="Progress">
         {STEPS.map((s, i) => (
           <li key={s} className={`${i === step ? 'is-current' : ''} ${i < step ? 'is-done' : ''}`} aria-current={i === step ? 'step' : undefined}>
@@ -96,12 +94,11 @@ function QuoteForm() {
         <fieldset className={`quote-step ${step === 0 ? 'is-active' : ''}`} hidden={step !== 0}>
           <legend className="quote-step__title">Step 1: Which division do you need?</legend>
           <div className="div-picker">
-            {DIVISIONS.map((d, i) => {
+            {DIVISIONS.map((d) => {
               const on = divisions.includes(d.id)
               return (
                 <button type="button" key={d.id} className={`div-pick ${on ? 'is-on' : ''}`} aria-pressed={on} onClick={() => toggle(d.id)}>
-                  <img className="div-pick__img" src={imageSrc(`${d.image}-sm`)} alt="" loading="lazy" decoding="async" />
-                  <span className="div-pick__num">{['I', 'II', 'III', 'IV', 'V'][i]}</span>
+                  <span className="div-pick__icon" aria-hidden="true"><Icon name={d.icon} size={20} /></span>
                   <span className="div-pick__name">{d.name}</span>
                   <span className="div-pick__tick" aria-hidden="true"><Icon name="check" size={14} /></span>
                 </button>
@@ -168,7 +165,7 @@ function QuoteForm() {
       <div className="quote-form__nav">
         {step > 0 ? (
           <button type="button" className="btn btn--text" onClick={() => go(step - 1)}>
-            <span className="btn__label">← Back</span>
+            <span className="btn__label">Back</span>
           </button>
         ) : (
           <span className="quote-form__hint">Three short steps. We reply within one working day.</span>
@@ -188,8 +185,15 @@ function QuoteForm() {
   )
 }
 
+const NEXT = [
+  'We read your request and call you back within one working day.',
+  'The right division advises on options, timing and budget, and sends a quote.',
+  'Work begins once you approve; one person keeps you posted to delivery.',
+]
+
 export default function Contact() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(CONTACT.mapQuery)}&output=embed`
+  const directions = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.mapQuery)}`
   return (
     <>
       <Seo
@@ -197,54 +201,86 @@ export default function Contact() {
         path="/contact"
         description="Get a quote from Profile in Islamabad for printing, facility management, interiors, corporate gifts or events. WhatsApp, call or send a request."
       />
-      <PageHero
-        breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
-        lines={['Whatever you need done,', 'start here.']}
-        sub="Three short steps. Our team replies within one working day."
-        className="page-hero--compact"
-      />
 
-      <Section tone="paper" className="contact">
+      {/* The fastest ways in come first: chat, call or write, before any form. */}
+      <section className="ct-hero">
+        <div className="container">
+          <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} />
+          <div className="ct-hero__grid">
+            <div>
+              <LineReveal as="h1" className="ct-hero__title" lines={['Whatever you need done,', 'start here.']} />
+              <Reveal as="p" delay={140} className="ct-hero__sub">
+                Message or call the team directly, or send the short form below. We reply within one working day.
+              </Reveal>
+            </div>
+            <Reveal delay={120} as="ul" className="channels">
+              <li>
+                <a className="channel" href={waLink()} target="_blank" rel="noopener noreferrer" onClick={() => logContactClick('whatsapp')}>
+                  <span className="channel__icon channel__icon--wa"><Icon name="whatsapp" size={22} /></span>
+                  <span className="channel__text"><small>Chat on WhatsApp</small>{CONTACT.whatsappDisplay}</span>
+                  <Icon name="arrow" size={16} className="channel__go" />
+                </a>
+              </li>
+              <li>
+                <a className="channel" href={telLink()} onClick={() => logContactClick('call')}>
+                  <span className="channel__icon"><Icon name="phone" size={20} /></span>
+                  <span className="channel__text"><small>Call the studio</small>{CONTACT.phoneDisplay}</span>
+                  <Icon name="arrow" size={16} className="channel__go" />
+                </a>
+              </li>
+              <li>
+                <a className="channel" href={mailLink()}>
+                  <span className="channel__icon"><Icon name="mail" size={20} /></span>
+                  <span className="channel__text"><small>Write to us</small>{CONTACT.email}</span>
+                  <Icon name="arrow" size={16} className="channel__go" />
+                </a>
+              </li>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <Section tone="white" className="contact" id="enquire">
         <div className="contact__grid">
-          <Reveal>
+          <Reveal className="contact__form">
+            <h2 className="contact__title">Request a quote</h2>
             <QuoteForm />
           </Reveal>
 
-          <Reveal delay={150} className="contact__side">
-            <h2 className="h3">Reach the right team directly</h2>
-            <div className="direct">
-              <a className="direct__item direct__item--wa" href={waLink()} target="_blank" rel="noopener noreferrer" onClick={() => logContactClick('whatsapp')}>
-                <Icon name="whatsapp" size={24} />
-                <span><small>Chat on WhatsApp</small>{CONTACT.whatsappDisplay}</span>
-                <Icon name="arrowUpRight" size={18} className="direct__go" />
-              </a>
-              <a className="direct__item" href={telLink()} onClick={() => logContactClick('call')}>
-                <Icon name="phone" size={22} />
-                <span><small>Call us</small>{CONTACT.phoneDisplay}</span>
-                <Icon name="arrowUpRight" size={18} className="direct__go" />
-              </a>
-              <a className="direct__item" href={mailLink()}>
-                <Icon name="mail" size={22} />
-                <span><small>Email</small>{CONTACT.email}</span>
-                <Icon name="arrowUpRight" size={18} className="direct__go" />
-              </a>
-            </div>
-            <ul className="visit">
-              <li><Icon name="pin" size={17} /> {CONTACT.addressLine}, {CONTACT.addressCity}</li>
-              <li><Icon name="clock" size={17} /> {CONTACT.hours}</li>
-            </ul>
-          </Reveal>
-        </div>
+          <aside className="contact__side">
+            <Reveal className="studio-card">
+              <div className="studio-card__map">
+                <iframe
+                  title="Map: Profile studio location"
+                  src={mapSrc}
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                />
+              </div>
+              <div className="studio-card__body">
+                <h2 className="studio-card__title">Visit the studio</h2>
+                <ul className="visit">
+                  <li><Icon name="pin" size={16} /> <span>{CONTACT.addressLine}, {CONTACT.addressCity}</span></li>
+                  <li><Icon name="clock" size={16} /> <span>{CONTACT.hours}</span></li>
+                </ul>
+                <a className="arrow-link" href={directions} target="_blank" rel="noopener noreferrer">
+                  <span>Get directions<span className="visually-hidden"> (opens Google Maps in a new tab)</span></span>
+                  <Icon name="arrow" size={14} />
+                </a>
+              </div>
+            </Reveal>
 
-        <Reveal className="map">
-          <iframe
-            title="Map: Profile studio location"
-            src={mapSrc}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-          />
-        </Reveal>
+            <Reveal delay={120} className="next-steps">
+              <h2 className="next-steps__title">What happens next</h2>
+              <ol>
+                {NEXT.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ol>
+            </Reveal>
+          </aside>
+        </div>
       </Section>
     </>
   )

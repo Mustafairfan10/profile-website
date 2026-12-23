@@ -29,15 +29,15 @@ export default function Blog() {
       />
 
       <Section tone="white" className="journal">
-        <div className="filter" role="group" aria-label="Filter by division">
-          <button type="button" className={`filter__btn ${filter === 'all' ? 'is-on' : ''}`} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
+        <div className="tabs" role="group" aria-label="Filter by division">
+          <button type="button" className={`tabs__btn ${filter === 'all' ? 'is-on' : ''}`} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
             All
           </button>
           {DIVISIONS.filter((d) => used.has(d.id)).map((d) => (
             <button
               type="button"
               key={d.id}
-              className={`filter__btn ${filter === d.id ? 'is-on' : ''}`}
+              className={`tabs__btn ${filter === d.id ? 'is-on' : ''}`}
               aria-pressed={filter === d.id}
               onClick={() => setFilter(d.id)}
             >

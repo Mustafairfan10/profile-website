@@ -1,31 +1,14 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { Lockup } from '../components/brand/Brand'
 import Icon from '../components/ui/Icon'
-import { Button, Photo, Section, Seo } from '../components/ui/UI'
+import { Button, Section, Seo } from '../components/ui/UI'
 import { PageHero } from '../components/sections/Blocks'
 import LeadForm from '../components/forms/LeadForm'
 import { GALLERY } from '../data/catalogue'
 import { DIVISIONS, divisionById, divisionPath } from '../data/divisions'
+import { imageSrc, imageSrcSet } from '../lib/images'
 
 const PAGE = 9
-
-/* Which cards span two columns in the three-column grid. Every sixth card is
-   wide, then the set is adjusted so the cells fill whole rows (the grid packs
-   densely, so the only possible gap is at the end). */
-function wideCards(n) {
-  const wide = Array.from({ length: n }, (_, i) => i % 6 === 0 && n > 1)
-  const total = () => n + wide.filter(Boolean).length
-  if (total() % 3 === 2) {
-    const j = wide.lastIndexOf(false)
-    if (j > -1) wide[j] = true
-  } else if (total() % 3 === 1) {
-    const j = wide.lastIndexOf(true)
-    if (j > -1) wide[j] = false
-    else for (let k = n - 1; k >= 0 && total() % 3 !== 0; k--) wide[k] = true
-  }
-  return wide
-}
 
 export default function Gallery() {
   const [filter, setFilter] = useState('all')
@@ -33,7 +16,6 @@ export default function Gallery() {
 
   const items = useMemo(() => (filter === 'all' ? GALLERY : GALLERY.filter((g) => g.division === filter)), [filter])
   const shown = items.slice(0, count)
-  const wide = wideCards(shown.length)
 
   const choose = (id) => {
     setFilter(id)
@@ -55,15 +37,15 @@ export default function Gallery() {
       />
 
       <Section tone="white" className="gallery">
-        <div className="filter" role="group" aria-label="Filter by division">
-          <button type="button" className={`filter__btn ${filter === 'all' ? 'is-on' : ''}`} aria-pressed={filter === 'all'} onClick={() => choose('all')}>
-            All work <span>{GALLERY.length}</span>
+        <div className="tabs" role="group" aria-label="Filter by division">
+          <button type="button" className={`tabs__btn ${filter === 'all' ? 'is-on' : ''}`} aria-pressed={filter === 'all'} onClick={() => choose('all')}>
+            All work <span className="tabs__n">{GALLERY.length}</span>
           </button>
           {DIVISIONS.map((d) => {
             const n = GALLERY.filter((g) => g.division === d.id).length
             return (
-              <button type="button" key={d.id} className={`filter__btn ${filter === d.id ? 'is-on' : ''}`} aria-pressed={filter === d.id} onClick={() => choose(d.id)}>
-                {d.code.charAt(0) + d.code.slice(1).toLowerCase()} <span>{n}</span>
+              <button type="button" key={d.id} className={`tabs__btn ${filter === d.id ? 'is-on' : ''}`} aria-pressed={filter === d.id} onClick={() => choose(d.id)}>
+                {d.label} <span className="tabs__n">{n}</span>
               </button>
             )
           })}
@@ -73,25 +55,33 @@ export default function Gallery() {
           Showing {shown.length} of {items.length} projects
         </p>
 
-        <ul className="works" key={filter}>
+        {/* Three columns, the middle one set lower; each card rises into place as it scrolls in. */}
+        <ul className="wall" key={filter}>
           {shown.map((g, i) => {
             const d = divisionById(g.division)
             const to = g.caseStudy ? `/case-studies/${g.caseStudy}` : divisionPath(d)
-            const isWide = wide[i]
             return (
-              <li key={g.id} className={`work ${isWide ? 'work--wide' : ''}`} style={{ '--i': i % PAGE }}>
-                <Link to={to} className="work__link">
-                  <Photo name={g.image} ratio={isWide ? '16 / 9' : '4 / 3'} sizes={isWide ? '(max-width: 760px) 100vw, 66vw' : '(max-width: 760px) 100vw, 33vw'} />
-                  {g.caseStudy && <span className="work__tag">Case study</span>}
-                  <span className="work__body">
-                    <Lockup code={d.code} size="xs" />
-                    <span className="work__title">{g.title}</span>
-                    <span className="work__client">{g.client}</span>
-                    <span className="arrow-link">
-                      <span>{g.caseStudy ? 'Read the story' : 'View division'}</span>
-                      <Icon name="arrow" size={14} />
+              <li key={g.id} className="wcard" style={{ '--i': i % PAGE }}>
+                <Link to={to} className="wcard__link">
+                  <span className="wcard__media">
+                    <img
+                      src={imageSrc(g.image)}
+                      srcSet={imageSrcSet(g.image)}
+                      sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                      alt=""
+                      loading={i < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                    <span className="wcard__go" aria-hidden="true">
+                      <Icon name="arrow" size={18} />
                     </span>
                   </span>
+                  <span className="wcard__meta">
+                    <span className="wcard__div">{d.label}</span>
+                    {g.caseStudy && <span>Case study</span>}
+                  </span>
+                  <span className="wcard__title">{g.title}</span>
+                  <span className="wcard__client">{g.client}</span>
                 </Link>
               </li>
             )

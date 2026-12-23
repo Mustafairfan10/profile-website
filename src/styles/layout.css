@@ -201,54 +201,112 @@
   gap: 10px;
 }
 
-/* WhatsApp, at the header's far right: a quiet outlined twin of the quote
-   button, the icon in WhatsApp green. */
-.hwa {
+/* The header's two actions: square blocks set on a hard print shadow. On
+   hover the block lifts off its shadow and the label rolls over to a fresh
+   copy of itself; pressed, it seats back onto the shadow. */
+.hbtn {
+  --lift: 0px;
+  --shade: var(--navy);
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 42px;
-  padding: 0 14px;
-  border: 1px solid var(--btn-edge);
-  background: transparent;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--navy);
+  padding: 0 18px;
+  border: 1px solid var(--navy);
+  font-size: 14.5px;
+  font-weight: 700;
   text-decoration: none;
-  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  white-space: nowrap;
+  box-shadow: calc(3px + var(--lift)) calc(3px + var(--lift)) 0 var(--shade);
+  translate: calc(var(--lift) * -1) calc(var(--lift) * -1);
+  transition:
+    translate 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    background-color 180ms var(--ease);
 }
 
-.hwa svg {
-  color: var(--wa-green);
-  transition: color 180ms var(--ease);
+.hbtn:hover {
+  --lift: 2px;
 }
 
-.hwa:hover {
-  border-color: var(--navy);
-  background: var(--btn-wash);
+.hbtn:active {
+  --lift: -3px;
+  transition-duration: 80ms;
 }
 
-.hwa:focus-visible {
+.hbtn:focus-visible {
   outline: 2px solid var(--red);
-  outline-offset: 2px;
+  outline-offset: 4px;
+}
+
+.hbtn--quote {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--soft-white);
+}
+
+.hbtn--quote:hover {
+  background: var(--red-hover);
+  border-color: var(--red-hover);
+}
+
+.hbtn--wa {
+  --shade: var(--silver);
+  background: var(--white);
+  color: var(--navy);
+}
+
+.hbtn--wa svg {
+  flex: none;
+  color: var(--wa-green);
+}
+
+/* The rolling label: two stacked copies in a one-line window. */
+.hbtn__roll {
+  position: relative;
+  display: block;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.hbtn__roll > span,
+.hbtn__roll::after {
+  display: block;
+  transition: translate 260ms var(--ease-out);
+}
+
+.hbtn__roll::after {
+  content: attr(data-label);
+}
+
+.hbtn:hover .hbtn__roll > span,
+.hbtn:hover .hbtn__roll::after {
+  translate: 0 -100%;
 }
 
 @media (max-width: 1320px) {
-  .hwa {
-    padding: 0;
+  .hbtn--wa {
     width: 42px;
+    padding: 0;
     justify-content: center;
   }
 
-  .hwa__label {
+  .hbtn--wa-label {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hwa,
-  .hwa svg {
+  .hbtn,
+  .hbtn__roll > span,
+  .hbtn__roll::after {
     transition: none;
+  }
+
+  .hbtn:hover .hbtn__roll > span,
+  .hbtn:hover .hbtn__roll::after {
+    translate: none;
   }
 }
 
@@ -973,7 +1031,6 @@
     gap: 4px 20px;
   }
 
-
   /* Above the quick-contact bar, on every page. */
   .to-top {
     right: 16px;
@@ -1186,6 +1243,7 @@
 .hero + .clientele,
 .page-hero + .section,
 .dhero.press + .section,
+.ct-hero + .section,
 .dhero.shelf + .section,
 .section--navy + .section:not(.section--navy),
 .section--charcoal + .section:not(.section--charcoal),
@@ -1219,6 +1277,7 @@
 .hero + .clientele::before,
 .page-hero + .section::before,
 .dhero.press + .section::before,
+.ct-hero + .section::before,
 .dhero.shelf + .section::before,
 .section--navy + .section:not(.section--navy)::before,
 .section--charcoal + .section:not(.section--charcoal)::before,
@@ -1243,8 +1302,11 @@
   .hero + .clientele,
   .page-hero + .section,
   .dhero.press + .section,
+  .ct-hero + .section,
+.ct-hero + .section,
   .dhero.shelf + .section,
 .dhero.press + .section,
+.ct-hero + .section,
 .dhero.shelf + .section,
   .section--navy + .section:not(.section--navy),
   .section--charcoal + .section:not(.section--charcoal),

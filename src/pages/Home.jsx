@@ -68,31 +68,39 @@ function Hero() {
           </Reveal>
         </div>
       </div>
-      <div className="container hero__foot" id="divisions">
-        {!reduced && (
-          <button
-            type="button"
-            className="hero__pause"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? 'Play the slideshow' : 'Pause the slideshow'}
-          >
-            <Icon name={paused ? 'play' : 'pause'} size={14} />
-          </button>
-        )}
-        <nav className="hero__bar" aria-label="Our divisions" onMouseLeave={() => setHolding(false)} onBlur={() => setHolding(false)}>
-          <ol className="hero__bar-list">
-            {DIVISIONS.map((d, i) => (
-              <li key={d.id} className={i === active ? 'is-on' : ''}>
-                <Link to={divisionPath(d)} className="hero__bar-link" onMouseEnter={() => preview(i)} onFocus={() => preview(i)}>
-                  <Icon name={d.icon} size={20} className="hero__bar-icon" />
-                  <span className="hero__bar-name">{d.label}</span>
-                  <Icon name="arrow" size={14} />
-                </Link>
-                {i === active && <span key={active} className="hero__bar-progress" aria-hidden="true" />}
-              </li>
-            ))}
-          </ol>
-        </nav>
+      {/* The dock: a frosted band across the foot of the hero, one cell per business. */}
+      <div className="hero__dock" id="divisions">
+        <div className="container hero__foot">
+          <nav className="hero__bar" aria-label="Our divisions" onMouseLeave={() => setHolding(false)} onBlur={() => setHolding(false)}>
+            <ol className="hero__bar-list">
+              {DIVISIONS.map((d, i) => (
+                <li key={d.id} className={i === active ? 'is-on' : ''}>
+                  <Link to={divisionPath(d)} className="hero__bar-link" onMouseEnter={() => preview(i)} onFocus={() => preview(i)}>
+                    <span className="hero__bar-tile" aria-hidden="true">
+                      <Icon name={d.icon} size={18} />
+                    </span>
+                    <span className="hero__bar-name">{d.label}</span>
+                    <Icon name="arrow" size={14} className="hero__bar-go" />
+                  </Link>
+                  {i === active && <span key={active} className="hero__bar-progress" aria-hidden="true" />}
+                  <span className="hero__peek" aria-hidden="true">
+                    <img src={imageSrc(`${d.webImage}-sm`)} alt="" loading="lazy" decoding="async" width="720" height="480" />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          {!reduced && (
+            <button
+              type="button"
+              className="hero__pause"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? 'Play the slideshow' : 'Pause the slideshow'}
+            >
+              <Icon name={paused ? 'play' : 'pause'} size={13} />
+            </button>
+          )}
+        </div>
       </div>
     </section>
   )

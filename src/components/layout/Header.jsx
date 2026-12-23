@@ -114,11 +114,13 @@ export default function Header() {
           </nav>
 
           <div className="site-header__actions">
-            <Button to="/contact" variant="primary" className="btn--sm">
-              Get a quote
-            </Button>
+            <Link to="/contact" className="hbtn hbtn--quote">
+              <span className="hbtn__roll" data-label="Get a quote">
+                <span>Get a quote</span>
+              </span>
+            </Link>
             <a
-              className="hwa"
+              className="hbtn hbtn--wa"
               href={waLink()}
               target="_blank"
               rel="noopener noreferrer"
@@ -126,7 +128,9 @@ export default function Header() {
               onClick={() => logContactClick('whatsapp')}
             >
               <Icon name="whatsapp" size={19} />
-              <span className="hwa__label" aria-hidden="true">WhatsApp</span>
+              <span className="hbtn__roll hbtn--wa-label" data-label="WhatsApp" aria-hidden="true">
+                <span>WhatsApp</span>
+              </span>
             </a>
           </div>
 

@@ -66,6 +66,9 @@
   --scrim-side: linear-gradient(90deg, rgba(14, 26, 43, 0.96) 0%, rgba(14, 26, 43, 0.88) 34%, rgba(20, 36, 58, 0.5) 62%, rgba(20, 36, 58, 0.22) 100%);
   --scrim-foot: linear-gradient(0deg, rgba(10, 19, 32, 0.9) 0%, rgba(10, 19, 32, 0) 32%);
   --scrim-phone: linear-gradient(180deg, rgba(14, 26, 43, 0.62) 0%, rgba(14, 26, 43, 0.86) 50%, rgba(10, 19, 32, 0.97) 100%);
+  /* The hero's dock: frosted navy over the photograph. */
+  --dock: rgba(10, 19, 32, 0.62);
+  --dock-on: rgba(245, 245, 242, 0.07);
   /* The events stage: a spotlight over the dark house. */
   --stage-scrim: radial-gradient(70% 60% at 50% 30%, rgba(20, 22, 26, 0.35) 0%, rgba(20, 22, 26, 0.82) 62%, rgba(14, 15, 18, 0.96) 100%);
   /* A hairline on soft white, for the studio's drawing grid. */

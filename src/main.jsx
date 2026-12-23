@@ -10,6 +10,7 @@ import './styles/layout.css'
 import './styles/pages.css'
 import './styles/divisions.css'
 import './styles/blog.css'
+import './styles/inner.css'
 
 captureUtm()
 

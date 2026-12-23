@@ -2,9 +2,13 @@
 
 /* ---------- Buttons ---------- */
 
-/* Buttons: square, flat and tight. An arrow, when there is one, sits in its
-   own end cell behind a hairline and slides through on hover. */
+/* Buttons: square blocks set on a hard print shadow, like type locked up on
+   a press bed. On hover the block lifts off its shadow, the label rolls over
+   to a fresh copy of itself and the arrow swings; pressed, it seats flat. An
+   arrow, when there is one, sits in its own end cell behind a hairline. */
 .btn {
+  --lift: 0px;
+  --shade: var(--navy);
   position: relative;
   display: inline-flex;
   align-items: stretch;
@@ -15,15 +19,27 @@
   border-radius: 0;
   font-family: var(--sans);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
+  box-shadow: calc(4px + var(--lift)) calc(4px + var(--lift)) 0 var(--shade);
+  translate: calc(var(--lift) * -1) calc(var(--lift) * -1);
   transition:
+    translate 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
     background-color 200ms var(--ease),
     color 200ms var(--ease),
-    border-color 200ms var(--ease),
-    scale 120ms var(--ease);
+    border-color 200ms var(--ease);
+}
+
+.btn:hover {
+  --lift: 2px;
+}
+
+.btn:active {
+  --lift: -4px;
+  transition-duration: 80ms;
 }
 
 .btn__label {
@@ -31,6 +47,29 @@
   align-items: center;
   gap: 10px;
   padding: 0 22px;
+}
+
+/* The rolling label: two stacked copies in a one-line window. */
+.btn__roll {
+  position: relative;
+  display: block;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.btn__roll > span,
+.btn__roll::after {
+  display: block;
+  transition: translate 280ms var(--ease-out);
+}
+
+.btn__roll::after {
+  content: attr(data-label);
+}
+
+.btn:hover .btn__roll > span,
+.btn:hover .btn__roll::after {
+  translate: 0 -100%;
 }
 
 /* A leading icon sits inside the label cell. */
@@ -47,43 +86,45 @@
   height: auto;
   padding: 0 15px;
   border-left: 1px solid var(--btn-split);
-  transition: translate 260ms var(--ease-out);
+  transition: rotate 260ms var(--ease-out);
 }
 
 .btn:hover .btn__icon {
-  translate: 3px 0;
-}
-
-.btn:active {
-  scale: 0.98;
+  rotate: 45deg;
 }
 
 .btn:focus-visible {
   outline: 2px solid var(--red);
-  outline-offset: 3px;
+  outline-offset: 6px;
 }
 
 .btn:disabled,
 .btn:disabled:hover {
+  --lift: 0px;
   background: var(--line);
   border-color: var(--line);
   color: var(--muted);
+  box-shadow: none;
+  translate: none;
   cursor: progress;
-  scale: none;
 }
 
 .btn--primary {
+  border-color: var(--red);
   background: var(--red);
   color: var(--soft-white);
 }
 
 .btn--primary:hover {
+  border-color: var(--red-hover);
   background: var(--red-hover);
 }
 
+/* The outline: navy ink on white stock, its shadow in silver. */
 .btn--outline {
-  border-color: var(--btn-edge);
-  background: transparent;
+  --shade: var(--silver);
+  border-color: var(--navy);
+  background: var(--white);
   color: var(--navy);
 }
 
@@ -92,28 +133,30 @@
 }
 
 .btn--outline:hover {
-  border-color: var(--navy);
-  background: var(--btn-wash);
+  --shade: var(--navy);
 }
 
 .btn--light {
-  border-color: var(--on-dark-edge);
+  --shade: var(--red);
+  border-color: var(--soft-white);
+  background: transparent;
   color: var(--soft-white);
 }
 
 .btn--light:hover {
-  border-color: var(--soft-white);
   background: var(--btn-wash-dark);
 }
 
-/* On navy, the outline button turns light. */
+/* On dark grounds the outline turns light, its shadow red. */
 .hero .btn--outline,
 .page-hero .btn--outline,
 .section--navy .btn--outline,
 .section--charcoal .btn--outline,
 .stage .btn--outline,
 .cta-panel--dark .btn--outline {
-  border-color: var(--on-dark-edge);
+  --shade: var(--red);
+  border-color: var(--soft-white);
+  background: transparent;
   color: var(--soft-white);
 }
 
@@ -123,29 +166,45 @@
 .section--charcoal .btn--outline:hover,
 .stage .btn--outline:hover,
 .cta-panel--dark .btn--outline:hover {
-  border-color: var(--soft-white);
   background: var(--btn-wash-dark);
   color: var(--soft-white);
 }
 
+/* On navy, the red button's shadow turns silver so it still reads. */
+.hero .btn--primary,
+.page-hero .btn--primary,
+.section--navy .btn--primary,
+.section--charcoal .btn--primary,
+.stage .btn--primary,
+.ct-hero .btn--primary,
+.site-footer .btn--primary,
+.cta-panel--dark .btn--primary {
+  --shade: var(--silver);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .btn__icon {
+  .btn__icon,
+  .btn__roll > span,
+  .btn__roll::after {
     transition: none;
   }
 
   .btn:hover .btn__icon {
-    translate: none;
+    rotate: none;
   }
 
-  .btn:active {
-    scale: none;
+  .btn:hover .btn__roll > span,
+  .btn:hover .btn__roll::after {
+    translate: none;
   }
 }
 
 .btn--text {
   min-height: 44px;
   color: var(--navy);
+  box-shadow: none;
+  translate: none;
 }
 
 .btn--text .btn__label {
@@ -154,15 +213,6 @@
 
 .btn--text:hover {
   color: var(--red);
-}
-
-.btn--sm {
-  min-height: 42px;
-  font-size: 14.5px;
-}
-
-.btn--sm .btn__label {
-  padding: 0 18px;
 }
 
 .btn--block {
