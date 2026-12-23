@@ -65,7 +65,6 @@ function Hero() {
           </Reveal>
           <Reveal delay={260} className="hero__actions">
             <Button to="/products" variant="primary" icon="arrow">Explore products</Button>
-            <ArrowLink to="/gallery">See our work</ArrowLink>
           </Reveal>
         </div>
       </div>
