@@ -5,6 +5,7 @@ import { ArrowLink, Button, LineReveal, Photo, Quote, Reveal, Section, SectionHe
 import { OfferCard } from '../components/sections/Blocks'
 import Icon from '../components/ui/Icon'
 import HeroReel from '../components/sections/HeroReel'
+import { HomeIntro } from '../components/sections/LogoIntro'
 import QuickEnquiry from '../components/forms/QuickEnquiry'
 import { CLIENT_STRIP, PROCESS, STATS, TESTIMONIAL, TIMELINE } from '../data/site'
 import { CASE_STUDIES } from '../data/catalogue'
@@ -17,17 +18,17 @@ const REEL_MS = 6500
 
 /**
  * The hero: Profile as a parent company. The promise on the left, over a
- * reel of the five businesses at work; the bar along the foot names each
- * one, shows which is on screen, and takes a visitor straight in. Hovering
- * or focusing a business in the bar brings up its picture.
+ * reel of the five businesses at work; the index along the foot names
+ * each one, shows which is on screen, and takes a visitor straight
+ * in. Hovering or focusing a business holds the reel on its picture. With
+ * reduced motion the reel stays still and changes only on hover or focus.
  */
 function Hero() {
   const [reduced] = useState(prefersReducedMotion)
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(reduced)
   const [holding, setHolding] = useState(false)
   const [armed, setArmed] = useState(false)
-  const running = !paused && !holding
+  const running = !reduced && !holding
 
   useEffect(() => {
     if (!running) return
@@ -45,30 +46,31 @@ function Hero() {
   return (
     <section className={`hero${running ? ' is-running' : ''}`}>
       <HeroReel divisions={DIVISIONS} active={active} armed={armed} onFirstLoad={() => setTimeout(() => setArmed(true), 600)} />
+      {/* A hairline frame set in from the edges, around the promise. */}
+      <span className="hero__frame" aria-hidden="true" />
       <div className="container hero__inner">
         <div className="hero__copy">
           <LineReveal
             as="h1"
             className="display hero__title"
-            label="One trusted name behind your brand."
+            label="Everything your brand needs, under one roof."
             lines={[
-              <>
-                One <InkMark>trusted</InkMark> name
-              </>,
-              'behind your brand.',
+              'Everything your brand needs,',
+              <span key="roof" className="hero__title-soft">
+                under <InkMark>one roof.</InkMark>
+              </span>,
             ]}
             delay={100}
           />
           <Reveal as="p" delay={180} className="hero__sub">
-            Printing, facility management, architecture and interiors, corporate merchandise and events: five specialist businesses under one
-            name, in Islamabad and Rawalpindi since 1988.
+            Printing, interiors, facilities, merchandise and events. One team since 1988.
           </Reveal>
           <Reveal delay={260} className="hero__actions">
             <Button to="/products" variant="primary" icon="arrow">Explore products</Button>
           </Reveal>
         </div>
       </div>
-      {/* The dock: a frosted band across the foot of the hero, one cell per business. */}
+      {/* The index: the five businesses along the foot of the hero. */}
       <div className="hero__dock" id="divisions">
         <div className="container hero__foot">
           <nav className="hero__bar" aria-label="Our divisions" onMouseLeave={() => setHolding(false)} onBlur={() => setHolding(false)}>
@@ -76,37 +78,62 @@ function Hero() {
               {DIVISIONS.map((d, i) => (
                 <li key={d.id} className={i === active ? 'is-on' : ''}>
                   <Link to={divisionPath(d)} className="hero__bar-link" onMouseEnter={() => preview(i)} onFocus={() => preview(i)}>
-                    <span className="hero__bar-tile" aria-hidden="true">
-                      <Icon name={d.icon} size={18} />
-                    </span>
                     <span className="hero__bar-name">{d.label}</span>
-                    <Icon name="arrow" size={14} className="hero__bar-go" />
+                    <Icon name="arrow" size={13} className="hero__bar-go" />
                   </Link>
                   {i === active && <span key={active} className="hero__bar-progress" aria-hidden="true" />}
-                  <span className="hero__peek" aria-hidden="true">
-                    <img src={imageSrc(`${d.webImage}-sm`)} alt="" loading="lazy" decoding="async" width="720" height="480" />
-                  </span>
                 </li>
               ))}
             </ol>
           </nav>
-          {!reduced && (
-            <button
-              type="button"
-              className="hero__pause"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? 'Play the slideshow' : 'Pause the slideshow'}
-            >
-              <Icon name={paused ? 'play' : 'pause'} size={13} />
-            </button>
-          )}
         </div>
       </div>
     </section>
   )
 }
 
-/** Clientele: the organisations Profile works for, straight under the hero. */
+/**
+ * Who we work with: two rows of client logos drifting past each other under
+ * the hero (the top row left to right, the bottom right to left). Same ground
+ * as the enquiry below, so the two read as one screen. Hover holds them still.
+ * A client without a logo file yet shows its name in type (data/site.js).
+ */
+const PLATES_PER_LOOP = 8 // enough plates in each half of a row to cover a wide screen
+
+function LogoRow({ clients, dir }) {
+  // Short lists repeat so the row never runs out before it loops.
+  const plates = []
+  while (plates.length < PLATES_PER_LOOP) plates.push(...clients)
+  return (
+    <div className={`ticker__line ticker__line--${dir}`}>
+      <div className="ticker__track">
+        {[0, 1].map((copy) => (
+          <ul key={copy} className="ticker__list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {plates.map((c, i) => (
+              <li key={i} className={`plate ${c.logo ? 'plate--named' : ''}`} aria-hidden={copy === 0 && i >= clients.length ? 'true' : undefined}>
+                {c.src ? <img src={c.src} alt={c.name} loading="lazy" decoding="async" /> : <span className="plate__name">{c.name}</span>}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Ticker() {
+  const half = Math.ceil(CLIENT_STRIP.length / 2)
+  return (
+    <section className="ticker" aria-label="Who we work with">
+      <LogoRow clients={CLIENT_STRIP.slice(0, half)} dir="right" />
+      <LogoRow clients={CLIENT_STRIP.slice(half)} dir="left" />
+    </section>
+  )
+}
+
+/** Clientele: the organisations Profile works for, straight under the hero.
+ *  Parked for now (see Home below); the client logos will move elsewhere. */
+// oxlint-disable-next-line no-unused-vars -- parked, see Home()
 function Clientele() {
   return (
     <section className="clientele" aria-labelledby="clientele-title">
@@ -389,12 +416,14 @@ export default function Home() {
         path="/"
         description="Profile, established 1988 in Islamabad: a parent company with five divisions for printing, facility management, architecture and interiors, corporate merchandise and events."
       />
+      <HomeIntro />
       <Hero />
-      <Clientele />
+      <Ticker />
       <QuickEnquiry />
       {/*
         Parked to keep the home page to two screens. Each section below is
         still built and styled; put a line back to bring it back.
+        <Clientele />  ("Trusted by institutions across the capital")
         <Businesses />
         <Explore />
         <HowWeWork />
