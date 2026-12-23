@@ -35,8 +35,8 @@ export default function QuickEnquiry() {
     <Section tone="white" className="quick" id="enquire">
       <div className="quick__grid">
         <div className="quick__intro">
-          <h2 className="h2 quick__title">Tell us what you need</h2>
-          <p className="quick__text">Leave a name and a number; we call you back within one working day.</p>
+          <h2 className="h2 quick__title">Got something in mind?</h2>
+          <p className="quick__text">Leave your number and the right team will call you back.</p>
           <p className="quick__direct">
             <a href={waLink()} target="_blank" rel="noopener noreferrer" onClick={() => logContactClick('whatsapp')}>
               <Icon name="whatsapp" size={17} />
@@ -54,7 +54,7 @@ export default function QuickEnquiry() {
             <ThankYou onReset={() => setState('idle')} />
           ) : (
             <form onSubmit={onSubmit} className="form quick__form">
-              <DivisionChips value={divisions} onChange={setDivisions} short label="Which division? (optional)" />
+              <DivisionChips value={divisions} onChange={setDivisions} short icons label="What's it about?" />
               <div className="quick__row">
                 <Field label="Your name" name="name" autoComplete="name" placeholder="Full name" required />
                 <PhoneField />
