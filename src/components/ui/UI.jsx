@@ -224,7 +224,14 @@ export function Quote({ text, name, org, light = false }) {
   )
 }
 
-export function Breadcrumb({ items, light = false }) {
+// `light` (the trail on dark heroes) is still passed by callers; unused while hidden.
+export function Breadcrumb({ items }) {
+  /* Hidden for now: the visible "Home / Divisions / ..." trail is commented
+     out on every page. To bring it back, restore this <nav> and its <ol> and
+     remove the fragment, and add `light = false` back to the props. The
+     search-engine data below is kept: visitors never
+     see it, and it still gives search results the page's path.
+
   return (
     <nav className={`breadcrumb ${light ? 'breadcrumb--light' : ''}`} aria-label="Breadcrumb">
       <ol>
@@ -234,6 +241,10 @@ export function Breadcrumb({ items, light = false }) {
           </li>
         ))}
       </ol>
+      <JsonLd
+  */
+  return (
+    <>
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -246,14 +257,14 @@ export function Breadcrumb({ items, light = false }) {
           })),
         }}
       />
-    </nav>
+    </>
   )
 }
 
 /* ---------- SEO (React 19 hoists these into <head>) ---------- */
 
 export function Seo({ title, description, path = '' }) {
-  const full = title ? `${title} | Profile, since 1988` : 'Profile | One trusted name behind your brand, since 1988'
+  const full = title ? `${title} | Profile, since 1988` : 'Profile | Everything your brand needs, under one roof, since 1988'
   return (
     <>
       <title>{full}</title>
