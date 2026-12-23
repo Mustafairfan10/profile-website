@@ -1,10 +1,10 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { Logo } from '../brand/Brand'
 import Icon from '../ui/Icon'
 import { Button } from '../ui/UI'
 import { CONTACT, SITE, SOCIAL } from '../../data/site'
 import { DIVISIONS, divisionPath } from '../../data/divisions'
-import { mailLink, telLink, waLink } from '../../lib/contact'
+import { mailLink, mapLink, telLink, waLink } from '../../lib/contact'
 import { logContactClick } from '../../lib/leads'
 import { openCookieSettings } from '../../lib/consent'
 
@@ -12,18 +12,22 @@ import { openCookieSettings } from '../../lib/consent'
 const YEAR = Math.max(new Date().getFullYear(), 2027)
 
 export default function Footer() {
+  // Home ends with its own enquiry form, so it skips the "work together" band.
+  const { pathname } = useLocation()
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-cta">
-          <h2 className="footer-cta__title">
-            Let&rsquo;s work together<span className="footer-cta__stop">.</span>
-          </h2>
-          <div className="footer-cta__actions">
-            <Button to="/contact" variant="primary" icon="arrow">Get in touch</Button>
-            <Button href={waLink()} variant="light" iconLeft="whatsapp" track="whatsapp">WhatsApp</Button>
+        {pathname !== '/' && (
+          <div className="footer-cta">
+            <h2 className="footer-cta__title">
+              Let&rsquo;s work together<span className="footer-cta__stop">.</span>
+            </h2>
+            <div className="footer-cta__actions">
+              <Button to="/contact" variant="primary" icon="arrow">Get in touch</Button>
+              <Button href={waLink()} variant="light" iconLeft="whatsapp" track="whatsapp">WhatsApp</Button>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="footer-cols">
           <div className="footer-brand">
@@ -63,7 +67,13 @@ export default function Footer() {
           <div>
             <h3 className="footer-h">Visit or call</h3>
             <ul className="footer-links footer-links--contact">
-              <li><Icon name="pin" size={15} /> <span>{CONTACT.addressLine}, {CONTACT.addressCity}</span></li>
+              <li>
+                <Icon name="pin" size={15} />{' '}
+                <a href={mapLink()} target="_blank" rel="noopener noreferrer">
+                  {CONTACT.addressLine}, {CONTACT.addressCity}
+                  <span className="visually-hidden"> (opens Google Maps in a new tab)</span>
+                </a>
+              </li>
               <li><Icon name="phone" size={15} /> <a href={telLink()} onClick={() => logContactClick('call')}>{CONTACT.phoneDisplay}</a></li>
               <li><Icon name="mail" size={15} /> <a href={mailLink()}>{CONTACT.email}</a></li>
               <li><Icon name="clock" size={15} /> <span>{CONTACT.hours}</span></li>
