@@ -59,13 +59,14 @@ export const DIVISIONS = [
       "Book a free site walk-through with our facilities team. We'll recommend the right staffing, schedule and scope.",
     formIntro: 'Tell us about the building, its size and the services you need.',
     whatsapp: "Hi Profile, I'd like a quote for facility management.",
+    // art: the service's drawing on its tile (CategoryTiles.jsx); image: its photograph elsewhere.
     offers: [
-      { name: 'Housekeeping and janitorial', image: 'window-clean', examples: 'Daily cleaning, deep cleans, washrooms' },
-      { name: 'Technical maintenance', image: 'technician', examples: 'Electrical, plumbing, HVAC upkeep' },
-      { name: 'Front desk and support staff', image: 'reception', examples: 'Reception, office assistants, runners' },
-      { name: 'Hygiene and pest control', image: 'technician-2', examples: 'Scheduled treatments, sanitisation' },
-      { name: 'Grounds and landscaping', image: 'lawn', examples: 'Lawns, planters, outdoor areas' },
-      { name: 'Office moves and setup', image: 'movers', examples: 'Relocation, furniture, fit-out support' },
+      { name: 'Housekeeping and janitorial', art: 'housekeeping', image: 'window-clean', examples: 'Daily cleaning, deep cleans, washrooms' },
+      { name: 'Technical maintenance', art: 'maintenance', image: 'technician', examples: 'Electrical, plumbing, HVAC upkeep' },
+      { name: 'Front desk and support staff', art: 'front-desk', image: 'reception', examples: 'Reception, office assistants, runners' },
+      { name: 'Hygiene and pest control', art: 'hygiene', image: 'technician-2', examples: 'Scheduled treatments, sanitisation' },
+      { name: 'Grounds and landscaping', art: 'grounds', image: 'lawn', examples: 'Lawns, planters, outdoor areas' },
+      { name: 'Office moves and setup', art: 'moves', image: 'movers', examples: 'Relocation, furniture, fit-out support' },
     ],
   },
   {
@@ -98,6 +99,25 @@ export const DIVISIONS = [
       { name: 'Custom joinery and furniture', image: 'joinery', examples: 'Built-ins, desks, display units' },
       { name: 'Project management', image: 'blueprint-ruler', examples: 'Site supervision, handover' },
     ],
+    /**
+     * The studio board (StudioIndex, StudioStreet.jsx): one line per studio
+     * model in assets/, the model shown beside its line from drawing to
+     * handover, then a last line (`final`) that brings all of them in
+     * together. `model` names the file in assets/; `name` is read out to
+     * screen readers; `service` and `examples` make the line; `image` is
+     * shown beside it only when the models cannot be.
+     * DRAFT: "Healthcare spaces" is not among the offers above:
+     * the client should confirm it, or the hospital's line can name another.
+     */
+    street: {
+      models: [
+        { model: 'meadow-apartments', name: 'Meadow Apartments', service: 'Residential interiors', examples: 'Homes, apartments, renovations', image: 'living' },
+        { model: 'sageworks-offices', name: 'Sageworks Offices', service: 'Office interiors', examples: 'Workspaces, boardrooms, receptions', image: 'office-wood' },
+        { model: 'harborlight-hospital', name: 'Harborlight Hospital', service: 'Healthcare spaces', examples: 'Clinics, hospitals, institutions', image: 'lobby' },
+        { model: 'cloudline-tower', name: 'Cloudline Tower', service: 'Architectural design', examples: 'Concepts, drawings, approvals', image: 'drawings' },
+      ],
+      final: { service: 'Project management', examples: 'Site supervision, handover', image: 'blueprint-ruler' },
+    },
   },
   {
     id: 'merch', icon: 'gift',
