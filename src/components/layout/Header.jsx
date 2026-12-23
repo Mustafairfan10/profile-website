@@ -5,7 +5,7 @@ import Icon from '../ui/Icon'
 import { Button } from '../ui/UI'
 import { NAV, CONTACT } from '../../data/site'
 import { DIVISIONS, divisionPath } from '../../data/divisions'
-import { telLink, mailLink, waLink } from '../../lib/contact'
+import { telLink, mailLink } from '../../lib/contact'
 import { useScrolled } from '../../lib/hooks'
 import { logContactClick } from '../../lib/leads'
 
@@ -74,6 +74,9 @@ export default function Header() {
   // The mobile menu is "open for a path": navigating anywhere closes it without an effect.
   const [menuPath, setMenuPath] = useState(null)
   const menu = menuPath === pathname
+  // Home, at the top: the header is see-through over the hero (white logo and
+  // links); it turns back into the white bar once the page scrolls.
+  const over = pathname === '/' && !scrolled && !menu
 
   useEffect(() => {
     document.documentElement.classList.toggle('menu-open', menu)
@@ -92,47 +95,44 @@ export default function Header() {
         ? pathname.startsWith('/gallery') || pathname.startsWith('/case-studies')
         : pathname.startsWith(to)
 
+  // The logo is the way home, so "Home" leaves the bar; the rest split in two.
+  const links = NAV.filter((n) => n.to !== '/')
+  const half = Math.ceil(links.length / 2)
+  const [navLeft, navRight] = [links.slice(0, half), links.slice(half)]
+  const navItem = (item) => (
+    <li key={item.to}>
+      {item.dropdown ? (
+        <DivisionsMenu active={isActive(item.to)} />
+      ) : (
+        <Link to={item.to} className={`nav__link ${isActive(item.to) ? 'is-active' : ''}`} aria-current={isActive(item.to) ? 'page' : undefined}>
+          {item.label}
+        </Link>
+      )}
+    </li>
+  )
+
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menu ? 'is-menu' : ''}`}>
+      <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${menu ? 'is-menu' : ''} ${pathname === '/' ? 'is-home' : ''} ${over ? 'is-over' : ''}`}>
         <div className="site-header__inner container">
-          <Link to="/" className="site-header__logo" aria-label="Profile, since 1988, home">
-            <Logo />
-          </Link>
-
+          {/* The logo in the centre, three links either side, each group drawn
+              toward it by a hairline ending in the thread's red diamond. On
+              phones only the logo shows here; the links live in the menu. */}
           <nav className="nav" aria-label="Main">
-            {NAV.map((item) =>
-              item.dropdown ? (
-                <DivisionsMenu key={item.to} active={isActive(item.to)} />
-              ) : (
-                <Link key={item.to} to={item.to} className={`nav__link ${isActive(item.to) ? 'is-active' : ''}`} aria-current={isActive(item.to) ? 'page' : undefined}>
-                  {item.label}
-                </Link>
-              ),
-            )}
-          </nav>
-
-          <div className="site-header__actions">
-            <Link to="/contact" className="hbtn hbtn--quote">
-              <span className="hbtn__roll" data-label="Get a quote">
-                <span>Get a quote</span>
-              </span>
+            <ul className="nav__side nav__side--l">
+              {navLeft.map(navItem)}
+              <li className="nav__rule" aria-hidden="true" />
+            </ul>
+            <Link to="/" className="site-header__logo" aria-label="Profile, since 1988, home">
+              <Logo className="site-header__mark" />
+              <Logo variant="light" className="site-header__mark site-header__mark--light" />
             </Link>
-            <a
-              className="hbtn hbtn--wa"
-              href={waLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with us on WhatsApp (opens in a new tab)"
-              onClick={() => logContactClick('whatsapp')}
-            >
-              <Icon name="whatsapp" size={19} />
-              <span className="hbtn__roll hbtn--wa-label" data-label="WhatsApp" aria-hidden="true">
-                <span>WhatsApp</span>
-              </span>
-            </a>
-          </div>
+            <ul className="nav__side nav__side--r">
+              <li className="nav__rule" aria-hidden="true" />
+              {navRight.map(navItem)}
+            </ul>
+          </nav>
 
           <button
             type="button"
