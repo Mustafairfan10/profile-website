@@ -29,16 +29,46 @@
 .hero__inner {
   position: relative;
   z-index: 2;
+  grid-area: 1 / 1;
+}
+
+.hero__dock {
+  grid-row: 2;
+}
+
+/* A hairline frame set in from the edges, around the promise (above the dock).
+   Wide screens only: below 1100px there is no room between the thread and the words. */
+.hero__frame {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: stretch;
+  /* Halfway between the red thread and the start of the words. */
+  margin: -24px calc((max(var(--gutter), (100% - var(--max)) / 2) + var(--thread-x)) / 2) 0;
+  border: 1px solid var(--on-dark-rule);
+  pointer-events: none;
+}
+
+@media (max-width: 1100px) {
+  .hero__frame {
+    display: none;
+  }
 }
 
 /* The promise on the left, over the dark side of the scrim. */
 .hero__copy {
-  max-width: 600px;
+  max-width: 820px;
 }
 
 .hero__title {
   margin-top: 24px;
   line-height: 1.18;
+}
+
+/* The second line: the same serif, in italic and silver. */
+.hero__title-soft {
+  font-style: italic;
+  color: var(--silver);
 }
 
 /* Room below the first line for the pen underline. */
@@ -48,8 +78,8 @@
 }
 
 .hero__sub {
-  max-width: 58ch;
-  margin-top: 28px;
+  max-width: 48ch;
+  margin-top: 26px;
   font-size: 19px;
   line-height: 1.65;
   color: var(--text-on-dark);
@@ -61,6 +91,108 @@
   align-items: center;
   gap: 18px 30px;
   margin-top: 36px;
+}
+
+/* ---------- The logo opening: home and merchandise (LogoIntro.jsx) ---------- */
+
+/* The logo large in the middle, then into its place in the header. The motion
+   itself is in LogoIntro.jsx; this sets the stage and holds the page still. */
+html.logo-intro-open {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* The flying logo stands in for the header's own until it lands. */
+html.logo-intro-open .site-header__logo {
+  opacity: 0;
+}
+
+/* The headline waits, then slides in as the logo lands. */
+html.logo-intro-open :is(.hero, .dhero) .line-reveal__line,
+html.logo-intro-open :is(.hero, .dhero) .line-reveal.is-visible .line-reveal__line {
+  transform: translateY(105%);
+  transition: none;
+}
+
+html.logo-intro-open :is(.hero, .dhero) .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: none;
+}
+
+.hi {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  transition: opacity 200ms var(--ease);
+}
+
+.hi.is-leaving {
+  opacity: 0;
+}
+
+.hi__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--pinstripe-soft), var(--navy-gradient);
+}
+
+.hi--stamp .hi__bg {
+  background: var(--grain), var(--paper-gradient);
+}
+
+.hi__logo {
+  position: relative;
+  width: min(340px, 62vw);
+  will-change: transform;
+}
+
+.hi__logo .logo {
+  display: block;
+}
+
+/* Land: the red thread drawn beneath the logo. */
+.hi__thread {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -26px;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hi__thread::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Stamp: the red logo inside the stamp's double rule; white only if it lands over a photo. */
+.hi__ink,
+.hi__light {
+  display: block;
+}
+
+.hi__light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hi__frame {
+  position: absolute;
+  inset: -26px -34px;
+  border: 4px double var(--red);
+  opacity: 0;
 }
 
 /* ---------- Hero: the reel ---------- */
@@ -106,32 +238,23 @@
     scale 9000ms linear;
 }
 
-/* The dock: full width, frosted, with one equal cell per business. */
+/* The index: the five businesses along the foot of the hero, set like a
+   contents line: each name in the heading serif on its own hairline; no
+   boxes. The one on screen fills its hairline red. */
 .hero__dock {
   position: relative;
   z-index: 2;
   margin-top: 28px;
   /* Room for the torn edge of the next sheet, which overlaps the hero's foot. */
   padding-bottom: 24px;
-  border-top: 1px solid var(--on-dark-rule);
-  background: var(--dock);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
-.hero__foot {
-  display: flex;
-  align-items: stretch;
-}
-
-.hero__bar {
-  flex: 1;
-  min-width: 0;
+  /* A soft shade under the index so it reads over any photograph. */
+  background: linear-gradient(to top, color-mix(in srgb, var(--navy) 82%, transparent), transparent);
 }
 
 .hero__bar-list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -139,124 +262,53 @@
 
 .hero__bar-list li {
   position: relative;
-  isolation: isolate;
   display: flex;
 }
 
-.hero__bar-list li.is-on {
-  background: var(--dock-on);
-}
-
-.hero__bar-list li + li {
-  border-left: 1px solid var(--on-dark-rule);
+.hero__bar-list li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--on-dark-edge);
 }
 
 .hero__bar-link {
   position: relative;
-  display: flex;
+  display: grid;
   flex: 1;
-  align-items: center;
-  gap: 10px;
-  min-height: 72px;
-  padding: 0 14px;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.3;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  padding: 18px 0 16px;
   color: var(--text-on-dark);
   text-decoration: none;
-  transition: color 180ms var(--ease);
-}
-
-.hero__bar-list li:first-child .hero__bar-link {
-  padding-left: 0;
-}
-
-/* Each business's mark in a small square tile; the one on screen goes red. */
-.hero__bar-tile {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--on-dark-rule);
-  color: var(--soft-white);
-  transition:
-    background-color 220ms var(--ease),
-    border-color 220ms var(--ease),
-    color 220ms var(--ease);
+  transition: color 220ms var(--ease);
 }
 
 .hero__bar-name {
-  flex: 1;
   min-width: 0;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.35;
 }
 
-/* The peek: a small photograph of the business slides up out of the dock
-   above the cell under the pointer, like a card drawn from a file. */
-.hero__peek {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: calc(100% + 12px);
-  padding: 6px;
-  background: var(--soft-white);
-  box-shadow: var(--shadow-lift);
-  opacity: 0;
-  translate: 0 14px;
-  rotate: -1.5deg;
-  pointer-events: none;
-  transition:
-    opacity 220ms var(--ease),
-    translate 320ms var(--ease-out),
-    rotate 320ms var(--ease-out);
-}
-
-.hero__peek img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-
-/* A small red tab ties the card back to its cell. */
-.hero__peek::after {
-  content: '';
-  position: absolute;
-  left: 24px;
-  bottom: -12px;
-  width: 2px;
-  height: 12px;
-  background: var(--red);
-}
-
-.hero__bar-list li:hover .hero__peek,
-.hero__bar-list li:focus-within .hero__peek {
-  opacity: 1;
-  translate: 0 0;
-  rotate: 0deg;
-}
-
-/* The arrow sits in the cell's corner, so the name keeps the width. */
+/* The arrow slides in beside the name on the business on screen. */
 .hero__bar-go {
-  position: absolute;
-  top: 12px;
-  right: 10px;
+  align-self: start;
+  margin: 4px 0 0 10px;
   color: var(--red);
   opacity: 0;
-  translate: -4px 4px;
+  translate: -6px 0;
   transition:
     opacity 200ms var(--ease),
-    translate 220ms var(--ease-out);
+    translate 260ms var(--ease-out);
 }
 
 .hero__bar-list li.is-on .hero__bar-link,
 .hero__bar-link:hover {
   color: var(--soft-white);
-}
-
-.hero__bar-list li.is-on .hero__bar-tile {
-  border-color: var(--red);
-  background: var(--red);
 }
 
 .hero__bar-list li.is-on .hero__bar-go,
@@ -268,13 +320,13 @@
 
 .hero__bar-link:focus-visible {
   outline: 2px solid var(--red);
-  outline-offset: -2px;
+  outline-offset: 4px;
 }
 
-/* The red line fills along the top of the business on screen, timing the next turn. */
+/* The red line fills along the hairline of the business on screen, timing the next turn. */
 .hero__bar-progress {
   position: absolute;
-  top: -1px;
+  top: 0;
   left: 0;
   right: 0;
   height: 2px;
@@ -284,7 +336,7 @@
   animation: reel-progress 6500ms linear forwards;
 }
 
-/* Held on one business (hovered, focused or paused): the line marks it whole. */
+/* Held on one business (hovered or focused): the line marks it whole. */
 .hero:not(.is-running) .hero__bar-progress {
   animation: none;
   scale: 1 1;
@@ -294,37 +346,6 @@
   to {
     scale: 1 1;
   }
-}
-
-.hero__pause {
-  display: grid;
-  flex: none;
-  place-items: center;
-  align-self: center;
-  width: 38px;
-  height: 38px;
-  margin-left: 18px;
-  padding: 0;
-  border: 1px solid var(--on-dark-rule);
-  background: transparent;
-  color: var(--soft-white);
-  cursor: pointer;
-  transition:
-    border-color 160ms var(--ease),
-    background-color 160ms var(--ease);
-}
-
-.hero__pause:hover {
-  border-color: var(--soft-white);
-}
-
-.hero__pause:active {
-  background-color: var(--on-dark-rule);
-}
-
-.hero__pause:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -340,15 +361,12 @@
   }
 
   .hero__bar-link,
-  .hero__bar-tile,
-  .hero__bar-go,
-  .hero__peek {
+  .hero__bar-go {
     transition: none;
   }
 
-  .hero__peek {
+  .hero__bar-go {
     translate: none;
-    rotate: none;
   }
 }
 
@@ -409,6 +427,144 @@
 
 .section.division-shop {
   padding: 80px 0;
+}
+
+/* ---------- Ticker: two rows of client logos ---------- */
+
+/* Under the hero (Home.jsx, Ticker): the top row drifts left to right, the
+   bottom right to left. Each logo sits on a small white plate with the corner
+   marks the tiles use; logos show in grey and take their colour on hover.
+   Same ground as the enquiry below it. */
+.ticker {
+  padding: 56px 0 0;
+  background: var(--grain), var(--soft-white);
+  overflow: hidden;
+}
+
+.ticker__line {
+  overflow: hidden;
+  padding-block: 4px;
+  mask-image: linear-gradient(90deg, transparent, var(--navy) 6%, var(--navy) 94%, transparent);
+}
+
+.ticker__line + .ticker__line {
+  margin-top: 12px;
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker-left 60s linear infinite;
+}
+
+.ticker__line--right .ticker__track {
+  animation-name: ticker-right;
+}
+
+.ticker:hover .ticker__track {
+  animation-play-state: paused;
+}
+
+.ticker__list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plate {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 210px;
+  height: 92px;
+  margin-right: 16px;
+  padding: 16px 22px;
+  background:
+    linear-gradient(var(--charcoal), var(--charcoal)) 0 0 / 10px 1px no-repeat,
+    linear-gradient(var(--charcoal), var(--charcoal)) 0 0 / 1px 10px no-repeat,
+    linear-gradient(var(--charcoal), var(--charcoal)) 100% 100% / 10px 1px no-repeat,
+    linear-gradient(var(--charcoal), var(--charcoal)) 100% 100% / 1px 10px no-repeat,
+    var(--white);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+
+.plate img {
+  max-width: 100%;
+  max-height: 52px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition:
+    filter 300ms var(--ease),
+    opacity 300ms var(--ease);
+}
+
+.plate:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+/* Until a client's logo file arrives, its name set in type. */
+.plate__name {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--steel);
+}
+
+.plate--named .plate__name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+@keyframes ticker-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ticker-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* The enquiry follows on the same ground, a little closer. */
+.ticker + .section.quick {
+  padding-top: 52px;
+}
+
+@media (max-width: 760px) {
+  .ticker {
+    padding-top: 40px;
+  }
+
+  .plate {
+    width: 160px;
+    height: 76px;
+    margin-right: 12px;
+  }
+
+  .plate img {
+    max-height: 42px;
+  }
+
+  .ticker + .section.quick {
+    padding-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+  }
 }
 
 /* ---------- Clientele ---------- */
@@ -1136,15 +1292,12 @@
 /* ---------- Responsive: home sections ---------- */
 
 @media (max-width: 1100px) {
-  .hero__bar-link {
-    gap: 8px;
-    padding: 0 10px;
-    font-size: 13.5px;
+  .hero__bar-list {
+    column-gap: 20px;
   }
 
-  .hero__bar-tile {
-    width: 30px;
-    height: 30px;
+  .hero__bar-name {
+    font-size: 15px;
   }
 
   .biz__link {
@@ -1297,34 +1450,24 @@
   }
 
   .hero__foot {
-    align-items: flex-start;
-    padding-block: 8px 16px;
+    padding-block: 4px 12px;
   }
 
   .hero__bar-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hero__bar-list li + li {
-    border-left: 0;
+    column-gap: 18px;
   }
 
   .hero__bar-list .hero__bar-link {
-    min-height: 56px;
-    padding: 0;
+    padding: 12px 0 10px;
   }
 
-  .hero__peek {
-    display: none;
+  .hero__bar-name {
+    font-size: 14.5px;
   }
 
   .hero__bar-go {
     display: none;
-  }
-
-  .hero__pause {
-    align-self: flex-start;
-    margin: 9px 0 0 12px;
   }
 
   .shop-row__title {
@@ -1479,10 +1622,31 @@
   color: var(--red);
 }
 
+/* The form on a sheet of white stock with corner marks, like the tiles. */
 .quick__panel {
   padding: 32px 36px;
-  border: 1px solid var(--line);
-  background: var(--soft-white);
+  background:
+    linear-gradient(var(--charcoal), var(--charcoal)) 0 0 / 12px 1px no-repeat,
+    linear-gradient(var(--charcoal), var(--charcoal)) 0 0 / 1px 12px no-repeat,
+    linear-gradient(var(--charcoal), var(--charcoal)) 100% 100% / 12px 1px no-repeat,
+    linear-gradient(var(--charcoal), var(--charcoal)) 100% 100% / 1px 12px no-repeat,
+    var(--white);
+  box-shadow: var(--shadow-print);
+}
+
+/* Division chips with their icons: the icon in red, the whole chip navy once picked. */
+.chips--icons .chip {
+  gap: 8px;
+  padding: 6px 14px 6px 12px;
+}
+
+.chips--icons .chip__icon {
+  color: var(--red);
+  transition: color 200ms var(--ease);
+}
+
+.chips--icons .chip.is-on .chip__icon {
+  color: var(--soft-white);
 }
 
 .quick__form {
