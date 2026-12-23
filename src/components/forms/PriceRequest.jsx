@@ -11,6 +11,25 @@ import { PriceRequestContext as Ctx } from './priceContext'
  * Every request becomes a lead with sourceType "price_request".
  */
 
+/* The detail fields, by kind of request: [name, label, placeholder,
+   inputMode]. Printed and branded goods ask for quantity and finish; a
+   building service asks about the site. The first three share a row. */
+const GOODS = (isPrint) => [
+  ['quantity', 'Quantity', 'e.g. 500', 'numeric'],
+  ['size', 'Size', 'e.g. A4'],
+  ['paper', isPrint ? 'Paper' : 'Material', isPrint ? 'e.g. 350gsm' : 'e.g. cotton'],
+  ['finish', 'Finish', isPrint ? 'Matte, gloss, foil…' : 'Print, embroidery…'],
+  ['budget', 'Budget (PKR)', 'Optional'],
+]
+const SITE_FIELDS = [
+  ['site', 'Building or site', 'e.g. head office, Blue Area'],
+  ['area', 'Area', 'e.g. 20,000 sq ft'],
+  ['frequency', 'How often', 'Daily, weekly…'],
+  ['start', 'Start date', 'e.g. 1 March'],
+  ['budget', 'Budget (PKR / month)', 'Optional'],
+]
+const fieldsFor = (division) => (division === 'facilities' ? SITE_FIELDS : GOODS(!division || division === 'print'))
+
 export function PriceRequestProvider({ children }) {
   const dialog = useRef(null)
   const [item, setItem] = useState(null) // { product, division }
@@ -34,6 +53,11 @@ export function PriceRequestProvider({ children }) {
     return () => d?.removeEventListener('close', onClose)
   }, [])
 
+  const fields = fieldsFor(item?.division)
+  const field = ([name, label, placeholder, inputMode]) => (
+    <Field key={name} label={label} name={name} placeholder={placeholder} inputMode={inputMode} />
+  )
+
   const onSubmit = async (e) => {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
@@ -46,11 +70,11 @@ export function PriceRequestProvider({ children }) {
         product: item?.product,
         name: data.get('name'),
         phone: data.get('phone'),
-        message: ['quantity', 'size', 'paper', 'finish', 'budget', 'notes']
+        message: [...fields.map(([k]) => k), 'notes']
           .map((k) => data.get(k) && `${k}: ${data.get(k)}`)
           .filter(Boolean)
           .join('\n'),
-        details: Object.fromEntries(['quantity', 'size', 'paper', 'finish', 'budget'].map((k) => [k, data.get(k)])),
+        details: Object.fromEntries(fields.map(([k]) => [k, data.get(k)])),
         file: data.get('file')?.size ? data.get('file') : null,
       })
       setState('done')
@@ -60,7 +84,6 @@ export function PriceRequestProvider({ children }) {
   }
 
   const div = item?.division && divisionById(item.division)
-  const isPrint = !item?.division || item.division === 'print'
 
   return (
     <Ctx.Provider value={open}>
@@ -89,16 +112,9 @@ export function PriceRequestProvider({ children }) {
                   <Field label="Full name" name="name" autoComplete="name" required />
                   <PhoneField />
                 </div>
-                <div className="form__row form__row--3">
-                  <Field label="Quantity" name="quantity" inputMode="numeric" placeholder="e.g. 500" />
-                  <Field label="Size" name="size" placeholder="e.g. A4" />
-                  <Field label={isPrint ? 'Paper' : 'Material'} name="paper" placeholder={isPrint ? 'e.g. 350gsm' : 'e.g. cotton'} />
-                </div>
-                <div className="form__row">
-                  <Field label="Finish" name="finish" placeholder={isPrint ? 'Matte, gloss, foil…' : 'Print, embroidery…'} />
-                  <Field label="Budget (PKR)" name="budget" placeholder="Optional" />
-                </div>
-                <FileField />
+                <div className="form__row form__row--3">{fields.slice(0, 3).map(field)}</div>
+                <div className="form__row">{fields.slice(3).map(field)}</div>
+                {item?.division !== 'facilities' && <FileField />}
                 <Honeypot />
                 {state === 'error' && <p className="form__error" role="alert">Something went wrong. Please try again.</p>}
                 <button type="submit" className="btn btn--primary btn--block" disabled={state === 'sending'}>
