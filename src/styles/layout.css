@@ -1,0 +1,1256 @@
+/* Layout: header, menus, red thread, sections, footer, mobile chrome. */
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--white);
+  transition: box-shadow 300ms var(--ease);
+}
+
+/* The header rules (brief §6.3): a fine red line over a silver hairline. */
+.site-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 3px;
+  background:
+    linear-gradient(var(--red), var(--red)) top / 100% 2px no-repeat,
+    var(--metal-line) bottom / 100% 1px no-repeat;
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-bar);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: var(--header-h);
+}
+
+.site-header__logo {
+  flex: none;
+  display: block;
+  width: 92px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 auto;
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 13px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--charcoal);
+  transition: color 200ms var(--ease);
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  bottom: 3px;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease);
+}
+
+.nav__link:hover {
+  color: var(--red);
+}
+
+.nav__link.is-active {
+  color: var(--navy);
+}
+
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-dd {
+  position: relative;
+}
+
+.nav-dd__chev {
+  transition: transform 260ms var(--ease);
+}
+
+.nav-dd.is-open .nav-dd__chev {
+  transform: rotate(180deg);
+}
+
+/* The divisions menu: a short, quiet list under the link. */
+.nav-dd__panel {
+  position: absolute;
+  top: calc(100% + 17px);
+  left: -12px;
+  width: 270px;
+  padding: 8px;
+  background: var(--soft-white);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--red);
+  box-shadow: var(--shadow-print);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 4px;
+  transition:
+    opacity 160ms var(--ease),
+    translate 200ms var(--ease),
+    visibility 0s linear 200ms;
+}
+
+/* Keeps hover alive across the gap. */
+.nav-dd__panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -19px;
+  height: 19px;
+}
+
+.nav-dd.is-open .nav-dd__panel {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+.nav-dd__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-dd__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy);
+  text-decoration: none;
+  transition:
+    background-color 140ms var(--ease),
+    color 140ms var(--ease);
+}
+
+.nav-dd__icon {
+  flex: none;
+  color: var(--steel);
+  transition: color 140ms var(--ease);
+}
+
+.nav-dd__item:hover,
+.nav-dd__item:focus-visible {
+  background: var(--white);
+  color: var(--red);
+}
+
+.nav-dd__item:hover .nav-dd__icon,
+.nav-dd__item:focus-visible .nav-dd__icon,
+.nav-dd__item.active .nav-dd__icon {
+  color: var(--red);
+}
+
+.nav-dd__item.active {
+  color: var(--red);
+}
+
+.nav-dd__item:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dd__panel,
+  .nav-dd__item,
+  .nav-dd__icon {
+    transition: none;
+  }
+
+  .nav-dd__panel {
+    translate: none;
+  }
+}
+
+.site-header__actions {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+  align-items: center;
+  gap: 10px;
+}
+
+/* WhatsApp, at the header's far right: a quiet outlined twin of the quote
+   button, the icon in WhatsApp green. */
+.hwa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--btn-edge);
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.hwa svg {
+  color: var(--wa-green);
+  transition: color 180ms var(--ease);
+}
+
+.hwa:hover {
+  border-color: var(--navy);
+  background: var(--btn-wash);
+}
+
+.hwa:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1320px) {
+  .hwa {
+    padding: 0;
+    width: 42px;
+    justify-content: center;
+  }
+
+  .hwa__label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hwa,
+  .hwa svg {
+    transition: none;
+  }
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0 10px;
+}
+
+.burger span {
+  display: block;
+  height: 1.5px;
+  background: var(--navy);
+  transition:
+    transform 300ms var(--ease),
+    opacity 200ms var(--ease);
+}
+
+.burger.is-open span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.burger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.is-open span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ---------- Mobile menu ---------- */
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow-y: auto;
+  background: var(--grain), var(--soft-white);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms var(--ease),
+    visibility 0s linear 300ms;
+}
+
+.mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.mobile-menu__inner {
+  padding-top: calc(var(--header-h) + 28px);
+  padding-bottom: 110px;
+}
+
+.mobile-menu__list li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out);
+  transition-delay: calc(80ms + var(--i) * 45ms);
+}
+
+.mobile-menu.is-open .mobile-menu__list li {
+  opacity: 1;
+  transform: none;
+}
+
+.mobile-menu__list a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--navy);
+}
+
+.mobile-menu__list a.is-active {
+  color: var(--red);
+}
+
+.mobile-menu__num {
+  width: 28px;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--red);
+}
+
+.mobile-menu__label {
+  margin-top: 36px;
+  margin-bottom: 6px;
+}
+
+.mobile-menu__divs a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.mobile-menu__divs a.is-active,
+.mobile-menu__divs a:hover {
+  color: var(--red);
+}
+
+.mobile-menu__divs svg {
+  color: var(--red);
+}
+
+.mobile-menu__foot {
+  display: grid;
+  gap: 12px;
+  margin-top: 34px;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+
+.mobile-menu__foot .btn {
+  margin-bottom: 8px;
+}
+
+/* ---------- Route progress ---------- */
+
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  width: 100%;
+  height: 2px;
+  background: var(--red);
+  transform-origin: left;
+  pointer-events: none;
+  animation: route-progress 700ms var(--ease-out) forwards;
+}
+
+@keyframes route-progress {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- The red thread (brief §6.1) ---------- */
+
+.site-main {
+  position: relative;
+}
+
+.red-thread {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--thread-x);
+  z-index: 3;
+  width: 2px;
+  pointer-events: none;
+}
+
+.red-thread__line {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.5px;
+  background: var(--red);
+  transform: scaleY(var(--p, 0));
+  transform-origin: top;
+  opacity: 0.85;
+}
+
+.red-thread__nib {
+  position: absolute;
+  top: 0;
+  left: 0.75px;
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+  transform: translate(-50%, var(--y, 0)) rotate(45deg);
+}
+
+.red-thread.is-static .red-thread__nib {
+  display: none;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  position: relative;
+  padding-block: var(--section-pad);
+}
+
+/* Three grounds, in the brief's ratio: soft white (most of the page),
+   paper for the reading chapters, navy for the frame. */
+.section--white {
+  background: var(--grain), var(--soft-white);
+}
+
+/* Charcoal: the working chapter (how we work), between paper and navy. */
+.section--charcoal {
+  background: var(--grain), var(--charcoal);
+  color: var(--silver);
+}
+
+.section--charcoal h2,
+.section--charcoal h3 {
+  color: var(--soft-white);
+}
+
+.section--charcoal .split-head__title {
+  color: var(--soft-white);
+}
+
+.section--charcoal .split-head__sub {
+  color: var(--silver);
+}
+
+.section--paper {
+  background: var(--grain), var(--paper-gradient);
+}
+
+.section--navy {
+  background: var(--pinstripe-soft), var(--navy-gradient);
+  color: var(--text-on-dark);
+}
+
+.section--navy h2,
+.section--navy h3 {
+  color: var(--head-on-dark);
+}
+
+/* Navy chapters open with the header's red and silver rule. */
+.section--navy::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(var(--red) 0 2px, var(--silver) 2px 3px);
+  opacity: 0.85;
+}
+
+/* Chapter numeral, set on the thread like a page number in the margin. */
+.chapter-marker {
+  position: absolute;
+  top: calc(var(--section-pad) + 2px);
+  left: var(--thread-x);
+  z-index: 4;
+  padding: 6px 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1;
+  color: var(--steel);
+  transform: translateX(-50%);
+  transition: color 600ms var(--ease);
+}
+
+.section--white .chapter-marker {
+  background: var(--soft-white);
+}
+
+.section--paper .chapter-marker {
+  background: var(--paper);
+}
+
+.section--navy .chapter-marker {
+  background: var(--navy);
+  color: var(--on-dark-soft);
+}
+
+.section.is-inked .chapter-marker {
+  color: var(--red);
+}
+
+.section--navy.is-inked .chapter-marker {
+  color: var(--silver);
+}
+
+.section-head {
+  margin-bottom: 60px;
+}
+
+.section-head--center {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-head__title {
+  margin-top: 0;
+}
+
+.section-head > .reveal + .section-head__title {
+  margin-top: 16px;
+}
+
+.section-head__sub {
+  max-width: 60ch;
+  margin-top: 18px;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.section-head--center .section-head__sub {
+  margin-inline: auto;
+}
+
+.section--navy .section-head__sub {
+  color: var(--text-on-dark);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  position: relative;
+  padding: 64px 0 24px;
+  background: var(--pinstripe);
+  color: var(--text-on-dark);
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(var(--red) 0 2px, var(--silver) 2px 3px);
+}
+
+.footer-cta {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--navy-border);
+  text-align: center;
+}
+
+.footer-cta__title {
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--head-on-dark);
+}
+
+.footer-cta__stop {
+  color: var(--red);
+}
+
+.footer-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Four centred columns: the brand, then where to go, then how to reach us. */
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.footer-brand {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.footer-brand__logo {
+  display: block;
+  width: 136px;
+}
+
+.footer-brand p {
+  max-width: 30ch;
+  margin: 14px 0 18px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.socials a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid var(--steel);
+  border-radius: 50%;
+  color: var(--silver);
+  isolation: isolate;
+  transition:
+    border-color 220ms var(--ease),
+    color 220ms var(--ease),
+    transform 220ms var(--ease);
+}
+
+/* Red fills the circle from the centre on hover. */
+.socials a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--red);
+  transform: scale(0);
+  transition: transform 260ms var(--ease);
+}
+
+.socials a:hover {
+  border-color: var(--red);
+  color: var(--soft-white);
+  transform: translateY(-3px);
+}
+
+.socials a:hover::before {
+  transform: none;
+}
+
+.socials a:focus-visible {
+  outline: 2px solid var(--soft-white);
+  outline-offset: 3px;
+  transition: none;
+}
+
+.footer-h {
+  margin-bottom: 14px;
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--head-on-dark);
+}
+
+.footer-links li {
+  margin-bottom: 7px;
+  font-size: 15px;
+}
+
+.footer-links a {
+  transition: color 200ms var(--ease);
+}
+
+.footer-links a:hover {
+  color: var(--head-on-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 4px;
+}
+
+/* Contact lines set flush left in one block, icons in a single column,
+   the block itself centred under its heading. */
+.footer-links--contact {
+  display: grid;
+  justify-content: center;
+  text-align: left;
+}
+
+.footer-links--contact li {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 30ch);
+  column-gap: 12px;
+  align-items: start;
+}
+
+.footer-links--contact svg {
+  margin-top: 4px;
+  color: var(--red);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--navy-border);
+  font-size: 14px;
+  text-align: center;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+}
+
+.footer-legal a,
+.footer-legal__btn {
+  display: inline-block;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--silver);
+  cursor: pointer;
+}
+
+.footer-copy,
+.footer-credit {
+  margin: 0;
+  color: var(--steel);
+}
+
+.footer-credit a {
+  font-weight: 600;
+  color: var(--soft-white);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 4px;
+}
+
+.footer-bottom a:hover,
+.footer-legal__btn:hover {
+  color: var(--soft-white);
+}
+
+.footer-legal a:focus-visible,
+.footer-legal__btn:focus-visible,
+.footer-credit a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ---------- Mobile bar ---------- */
+
+.mobile-bar {
+  display: none;
+}
+
+/* Back to top: a round button above the WhatsApp pill. */
+.site-main:focus {
+  outline: none;
+}
+
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 49;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--silver);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: var(--shadow-lift);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 240ms var(--ease),
+    transform 240ms var(--ease),
+    visibility 0s linear 240ms,
+    background-color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+.to-top.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 240ms var(--ease),
+    transform 240ms var(--ease),
+    visibility 0s,
+    background-color 200ms var(--ease),
+    border-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+.to-top svg {
+  display: block;
+  transition: transform 240ms var(--ease);
+}
+
+.to-top:hover {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--soft-white);
+}
+
+.to-top:hover svg {
+  transform: translateY(-3px);
+}
+
+.to-top:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+  transition: none;
+}
+
+.to-top:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .to-top,
+  .to-top.is-shown,
+  .to-top svg {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .site-header__inner {
+    gap: 18px;
+  }
+
+  .nav__link {
+    padding: 10px 9px;
+    font-size: 14.5px;
+  }
+
+  .nav__link::after {
+    left: 9px;
+    right: 9px;
+  }
+
+  .footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav,
+  .site-header__actions {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header__logo,
+  .site-header.is-scrolled .site-header__logo {
+    width: 80px;
+  }
+
+  /* The phone gutter is too narrow for margin numerals; the thread stays. */
+  .chapter-marker {
+    display: none;
+  }
+
+  .section-head {
+    margin-bottom: 40px;
+  }
+
+  .section-head__sub {
+    font-size: 16.5px;
+  }
+
+  .site-footer {
+    padding: 48px 0 calc(86px + env(safe-area-inset-bottom));
+  }
+
+  .footer-cta {
+    padding-bottom: 32px;
+  }
+
+  .footer-cta__title {
+    font-size: 32px;
+  }
+
+  .footer-cta__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .footer-cols {
+    gap: 28px 16px;
+    padding: 32px 0;
+  }
+
+  .footer-brand,
+  .footer-cols > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    gap: 4px 20px;
+  }
+
+
+  /* Above the quick-contact bar, on every page. */
+  .to-top {
+    right: 16px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  html.menu-open .to-top {
+    display: none;
+  }
+
+  .mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    box-shadow: var(--shadow-bar-up);
+  }
+
+  .mobile-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 58px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .mobile-bar a + a {
+    border-left: 1px solid var(--line-soft);
+  }
+
+  .mobile-bar svg {
+    color: var(--red);
+  }
+
+  .mobile-bar .mobile-bar__quote {
+    background: var(--red);
+    color: var(--soft-white);
+  }
+
+  html.menu-open .mobile-bar {
+    display: none;
+  }
+}
+
+/* ---------- Page loader (a page's code on its way, or offline) ---------- */
+
+.page-loader {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 60vh;
+  padding: 64px var(--gutter);
+  text-align: center;
+}
+
+.page-loader__thread {
+  position: relative;
+  display: block;
+  width: 160px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.page-loader__thread span {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform-origin: left;
+  animation: page-thread 1400ms cubic-bezier(0.6, 0.05, 0.3, 1) infinite;
+}
+
+.page-loader--offline .page-loader__thread span {
+  background: var(--steel);
+  animation-duration: 2800ms;
+}
+
+.page-loader__title {
+  font-family: var(--serif);
+  font-size: var(--fs-h3);
+  color: var(--navy);
+}
+
+.page-loader__text {
+  max-width: 44ch;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.page-loader__text a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes page-thread {
+  0% {
+    transform: translateX(-100%) scaleX(0.4);
+  }
+  60% {
+    transform: translateX(0) scaleX(1);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader__thread span {
+    animation: none;
+  }
+}
+
+/* ---------- Cookie banner ---------- */
+
+/* A slim bar at the foot of the page: it asks, it never blocks. */
+.cookie {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: grid;
+  gap: 16px;
+  width: min(440px, calc(100% - 48px));
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--red);
+  border-radius: 12px;
+  background: var(--grain), var(--white);
+  color: var(--charcoal);
+  box-shadow: var(--shadow-lift);
+  animation: cookie-in 360ms var(--ease-out) both;
+}
+
+.cookie__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.cookie__text a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px;
+}
+
+.cookie__text a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.cookie__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cookie__actions .btn {
+  min-height: 44px;
+  padding-inline: 0;
+}
+
+@keyframes cookie-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .cookie {
+    left: 12px;
+    right: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 18px;
+  }
+
+  .cookie__actions .btn {
+    flex: 1;
+  }
+
+  html.cookies-open .to-top {
+    display: none;
+  }
+}
+
+/* ---------- Torn pages ----------
+   Where the ground changes (paper to navy, navy to paper, charcoal), the lower
+   sheet is torn along its top edge and laid over the one above: a ragged edge
+   with a pale band of paper fibre, as if ripped from a ledger. The tear sits
+   in a transparent top border, so content does not move. */
+.hero + .clientele,
+.page-hero + .section,
+.dhero.press + .section,
+.dhero.shelf + .section,
+.section--navy + .section:not(.section--navy),
+.section--charcoal + .section:not(.section--charcoal),
+.section:not(.section--navy, .section--charcoal) + .section--navy,
+.section:not(.section--navy, .section--charcoal) + .section--charcoal,
+.site-main + .site-footer {
+  --tear: url('/images/torn-a.svg');
+  --tear-rim: url('/images/torn-a-rim.svg');
+  --tear-h: 24px;
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--tear-h) * -1);
+  border-top: var(--tear-h) solid transparent;
+  -webkit-mask:
+    var(--tear) top / 100% var(--tear-h) no-repeat,
+    linear-gradient(var(--mask-solid) 0 0) 0 var(--tear-h) / 100% calc(100% - var(--tear-h)) no-repeat;
+  mask:
+    var(--tear) top / 100% var(--tear-h) no-repeat,
+    linear-gradient(var(--mask-solid) 0 0) 0 var(--tear-h) / 100% calc(100% - var(--tear-h)) no-repeat;
+}
+
+/* Dark sheets tear on a different line from light ones. */
+.section:not(.section--navy, .section--charcoal) + .section--navy,
+.section:not(.section--navy, .section--charcoal) + .section--charcoal,
+.site-main + .site-footer {
+  --tear: url('/images/torn-b.svg');
+  --tear-rim: url('/images/torn-b-rim.svg');
+}
+
+/* The fibre band: the paper's pale core, showing along the tear. */
+.hero + .clientele::before,
+.page-hero + .section::before,
+.dhero.press + .section::before,
+.dhero.shelf + .section::before,
+.section--navy + .section:not(.section--navy)::before,
+.section--charcoal + .section:not(.section--charcoal)::before,
+.section:not(.section--navy, .section--charcoal) + .section--navy::before,
+.section:not(.section--navy, .section--charcoal) + .section--charcoal::before,
+.site-main + .site-footer::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--tear-h) * -1);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: var(--tear-h);
+  background: var(--white);
+  opacity: 1;
+  pointer-events: none;
+  -webkit-mask: var(--tear-rim) 0 0 / 100% 100% no-repeat;
+  mask: var(--tear-rim) 0 0 / 100% 100% no-repeat;
+}
+
+@media (max-width: 760px) {
+  .hero + .clientele,
+  .page-hero + .section,
+  .dhero.press + .section,
+  .dhero.shelf + .section,
+.dhero.press + .section,
+.dhero.shelf + .section,
+  .section--navy + .section:not(.section--navy),
+  .section--charcoal + .section:not(.section--charcoal),
+  .section:not(.section--navy, .section--charcoal) + .section--navy,
+  .section:not(.section--navy, .section--charcoal) + .section--charcoal,
+  .site-main + .site-footer {
+    --tear-h: 16px;
+  }
+}

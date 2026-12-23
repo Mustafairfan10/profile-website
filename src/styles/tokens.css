@@ -1,0 +1,140 @@
+/* Hallmark · v2.0.0 · redesign: full · theme: brand (Profile brief §5.1) · genre: editorial · shape: Chapters on a thread · hero: Stage, navy (/), Settled navy band (inner pages) · signature: the five divisions hung on one red thread · footer: a mast, the CTA over the columns · nav: white bar, wordmark left, links centred, one action
+   critique: a heritage company that read as a white template with a red accent; now the client's navy carries the frame (hero, numbers, footer), soft white carries the reading, red and silver mark what matters
+   balance: ~60% soft white and paper, ~30% navy, ~10% red and silver; red never fills a large area
+   waive 54, 67 (eyebrows, lockups) · the brief (§6.5, §6.7) names the red eyebrow and the PROFILE | CODE lockup as brand marks; eyebrows are set in sentence case, only the lockup keeps tracked capitals
+   waive 63 (seal ring text) · the 1988 seal's ring lettering is a brand mark, not a meta string
+   waive 24b · spacing follows the project's existing rhythm, not a 4px grid
+*/
+
+/* Design tokens. Every colour on the site comes from here. */
+:root {
+  /* ---- Client palette (brief §5.1), exact values ---- */
+  --navy: #14243a; /* primary: hero, dark sections, headings on light */
+  --red: #b21f2d; /* signature: thread, primary buttons, eyebrows, markers */
+  --red-hover: #8c1823;
+  /* Buttons: the hairline that sets the arrow apart, and the outline's quiet edge and wash. */
+  --btn-split: rgba(245, 245, 242, 0.26);
+  --btn-edge: rgba(20, 36, 58, 0.32);
+  --btn-wash: rgba(20, 36, 58, 0.06);
+  --btn-wash-dark: rgba(245, 245, 242, 0.1);
+  --charcoal: #25272a; /* body text */
+  --steel: #858a90; /* captions, secondary marks */
+  --soft-white: #f5f5f2; /* page background */
+  --silver: #c0c0c0; /* hairlines, rules, accents on navy */
+  --muted: #4f535a; /* paragraph text in cards */
+  --line: #d3d4d6; /* borders and dividers */
+  --text-on-dark: #c9ced6; /* body text on navy */
+  --navy-card: #1b2c44; /* panels and inputs on navy */
+  --navy-border: #2e4260;
+  --navy-border-2: #3a4b64;
+
+  /* ---- Derived from the palette ---- */
+  --navy-deep: #0c1726; /* gradient floor, footer */
+  --navy-mid: #22385a; /* gradient light */
+  --white: #fbfbf9; /* the client's white: cards, header, sheets */
+  --paper: #efeee9; /* paper end of the brief's paper gradient */
+  --line-soft: #e4e4e1;
+  --red-tint: #f6e8e9; /* error wash only */
+  --head-on-dark: #f5f5f2; /* headings on navy: the soft white */
+  --shadow-ink: rgba(20, 36, 58, 0.22);
+  --scrim: rgba(12, 23, 38, 0.62);
+  --on-dark-rule: rgba(192, 192, 192, 0.22); /* silver hairline on navy */
+  --on-dark-ghost: rgba(245, 245, 242, 0.08);
+  --on-dark-edge: rgba(245, 245, 242, 0.45);
+  --on-dark-soft: rgba(245, 245, 242, 0.5);
+  --scrim-soft: rgba(12, 23, 38, 0.35);
+  --cord: rgba(37, 39, 42, 0.45);
+  --red-ghost: rgba(178, 31, 45, 0.18);
+  --navy-ghost: rgba(20, 36, 58, 0.12);
+  --logo-red: #ed3237; /* the client's logo file, used only by the logo */
+  --logo-shadow: #373435;
+  --wa-green: #4fd38a; /* WhatsApp glyph only */
+  --nail-light: #f4f4f4;
+  --nail-dark: #8e9196;
+  --photo-corner: #2b2620;
+
+  /* ---- Brief gradients ---- */
+  --navy-gradient: radial-gradient(1200px 700px at 78% 18%, var(--navy-mid) 0%, var(--navy) 52%, var(--navy-deep) 100%);
+  --paper-gradient: linear-gradient(180deg, #f8f8f5 0%, var(--paper) 100%);
+  --dark-card: linear-gradient(160deg, #1d3150 0%, #12213a 100%);
+  --metal: linear-gradient(135deg, #8e9196 0%, #e9eaec 28%, #a8abb0 52%, #f2f3f4 72%, #9a9da2 100%);
+  /* Masks: the solid part of a torn-edge mask. */
+  --mask-solid: #000;
+  /* The shadow under a torn print. */
+  --cast-print: rgba(12, 23, 38, 0.22);
+  /* The hero reel's scrim: navy laid over the photograph, deepest under the words. */
+  --scrim-side: linear-gradient(90deg, rgba(14, 26, 43, 0.96) 0%, rgba(14, 26, 43, 0.88) 34%, rgba(20, 36, 58, 0.5) 62%, rgba(20, 36, 58, 0.22) 100%);
+  --scrim-foot: linear-gradient(0deg, rgba(10, 19, 32, 0.9) 0%, rgba(10, 19, 32, 0) 32%);
+  --scrim-phone: linear-gradient(180deg, rgba(14, 26, 43, 0.62) 0%, rgba(14, 26, 43, 0.86) 50%, rgba(10, 19, 32, 0.97) 100%);
+  /* The events stage: a spotlight over the dark house. */
+  --stage-scrim: radial-gradient(70% 60% at 50% 30%, rgba(20, 22, 26, 0.35) 0%, rgba(20, 22, 26, 0.82) 62%, rgba(14, 15, 18, 0.96) 100%);
+  /* A hairline on soft white, for the studio's drawing grid. */
+  --studio-grid: repeating-linear-gradient(90deg, rgba(37, 39, 42, 0.06) 0 1px, transparent 1px calc(100% / 12));
+  /* Brushed silver along a line: rules, hairlines, ring borders. */
+  --metal-line: linear-gradient(90deg, #8e9196 0%, #e9eaec 22%, #c0c0c0 46%, #f2f3f4 64%, #a8abb0 82%, #c0c0c0 100%);
+
+  /* ---- Texture ---- */
+  --grain: url('/images/paper-grain.webp');
+  --pinstripe: repeating-linear-gradient(90deg, #0e1929 0 3px, #101c2e 3px 6px);
+  --pinstripe-soft: repeating-linear-gradient(90deg, rgba(245, 245, 242, 0.022) 0 1px, transparent 1px 7px);
+  --hatch: repeating-linear-gradient(45deg, rgba(20, 36, 58, 0.05) 0 1px, transparent 1px 9px);
+
+  /* ---- Elevation: soft, paper-like ---- */
+  --shadow-print: 0 1px 2px rgba(20, 30, 45, 0.08), 0 10px 26px -8px rgba(20, 30, 45, 0.22);
+  --shadow-lift: 0 2px 4px rgba(20, 30, 45, 0.08), 0 22px 40px -12px rgba(20, 30, 45, 0.3);
+  --shadow-object: rgba(4, 10, 20, 0.45);
+  --shadow-nail: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-bar: 0 8px 22px -14px rgba(20, 30, 45, 0.35);
+  --shadow-bar-up: 0 -8px 20px -14px rgba(20, 30, 45, 0.35);
+  --shadow-deep: 0 30px 60px -20px rgba(4, 10, 20, 0.6);
+
+  /* ---- Type ---- */
+  --serif: 'Libre Baskerville', Baskerville, Georgia, serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', sans-serif;
+  --script: 'Pinyon Script', 'Libre Baskerville', Georgia, serif;
+  --fs-display: 54px;
+  --fs-h1: 50px;
+  --fs-h2: 40px;
+  --fs-h3: 23px;
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --fs-label: 14.5px;
+
+  /* ---- Layout ---- */
+  --max: 1200px;
+  --gutter: 64px;
+  --section-pad: 120px;
+  --thread-x: 26px;
+  --header-h: 68px;
+  --gap: 28px; /* the one column gap for card grids */
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --gutter: 44px;
+    --section-pad: 96px;
+    --fs-display: 48px;
+    --fs-h1: 43px;
+    --fs-h2: 34px;
+    --gap: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: 22px;
+    --section-pad: 72px;
+    --thread-x: 10px;
+    --fs-display: 35px;
+    --fs-h1: 34px;
+    --fs-h2: 28px;
+    --fs-h3: 20px;
+    --fs-body: 17px;
+    --header-h: 60px;
+    --gap: 16px;
+  }
+}

@@ -1,0 +1,92 @@
+import { Link } from 'react-router'
+import { Logo } from '../brand/Brand'
+import Icon from '../ui/Icon'
+import { Button } from '../ui/UI'
+import { CONTACT, SITE, SOCIAL } from '../../data/site'
+import { DIVISIONS, divisionPath } from '../../data/divisions'
+import { mailLink, telLink, waLink } from '../../lib/contact'
+import { logContactClick } from '../../lib/leads'
+import { openCookieSettings } from '../../lib/consent'
+
+// The brief fixes the copyright line to at least 2027 (launch year).
+const YEAR = Math.max(new Date().getFullYear(), 2027)
+
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-cta">
+          <h2 className="footer-cta__title">
+            Let&rsquo;s work together<span className="footer-cta__stop">.</span>
+          </h2>
+          <div className="footer-cta__actions">
+            <Button to="/contact" variant="primary" icon="arrow">Get in touch</Button>
+            <Button href={waLink()} variant="light" iconLeft="whatsapp" track="whatsapp">WhatsApp</Button>
+          </div>
+        </div>
+
+        <div className="footer-cols">
+          <div className="footer-brand">
+            <Link to="/" aria-label="Profile, home" className="footer-brand__logo">
+              <Logo />
+            </Link>
+            <p>{SITE.tagline}</p>
+            <ul className="socials">
+              {SOCIAL.map((s) => (
+                <li key={s.id}>
+                  <a href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer">
+                    <Icon name={s.id} size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="footer-h">Divisions</h3>
+            <ul className="footer-links">
+              {DIVISIONS.map((d) => (
+                <li key={d.id}><Link to={divisionPath(d)}>{d.name}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="footer-h">Company</h3>
+            <ul className="footer-links">
+              <li><Link to="/about">About Profile</Link></li>
+              <li><Link to="/gallery">Our work</Link></li>
+              <li><Link to="/products">Products</Link></li>
+              <li><Link to="/contact">Get a quote</Link></li>
+              {/* TODO (open item 5): Careers page or email */}
+              <li><a href={`${mailLink()}?subject=Careers`}>Careers</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="footer-h">Visit or call</h3>
+            <ul className="footer-links footer-links--contact">
+              <li><Icon name="pin" size={15} /> <span>{CONTACT.addressLine}, {CONTACT.addressCity}</span></li>
+              <li><Icon name="phone" size={15} /> <a href={telLink()} onClick={() => logContactClick('call')}>{CONTACT.phoneDisplay}</a></li>
+              <li><Icon name="mail" size={15} /> <a href={mailLink()}>{CONTACT.email}</a></li>
+              <li><Icon name="clock" size={15} /> <span>{CONTACT.hours}</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <ul className="footer-legal">
+            <li><Link to="/privacy">Privacy policy</Link></li>
+            <li><Link to="/terms">Terms of use</Link></li>
+            <li><Link to="/cookies">Cookie policy</Link></li>
+            <li><button type="button" className="footer-legal__btn" onClick={openCookieSettings}>Cookie settings</button></li>
+          </ul>
+          <p className="footer-copy">© 1988 to {YEAR} Profile. All rights reserved.</p>
+          <p className="footer-credit">
+            Powered by{' '}
+            <a href="https://divlynx.com" target="_blank" rel="noopener noreferrer">
+              Divlynx<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  )
+}
