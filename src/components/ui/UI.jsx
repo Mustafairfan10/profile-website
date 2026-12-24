@@ -18,13 +18,7 @@ export function Button({ to, href, variant = 'primary', icon, iconLeft, children
     <>
       {iconLeft && <Icon name={iconLeft} size={17} />}
       <span className="btn__label">
-        {typeof children === 'string' ? (
-          <span className="btn__roll" data-label={children}>
-            <span>{children}</span>
-          </span>
-        ) : (
-          children
-        )}
+        {children}
       </span>
       {icon && <Icon name={icon} size={16} className="btn__icon" />}
     </>

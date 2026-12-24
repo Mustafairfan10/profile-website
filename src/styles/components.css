@@ -2,16 +2,21 @@
 
 /* ---------- Buttons ---------- */
 
-/* Buttons: slim, flat and square-cornered. On hover the fill deepens, the
-   label rolls over to a fresh copy of itself and the arrow slides on;
-   pressed, the button seats a pixel down. */
+/* Buttons: slim, flat and square-cornered. On hover one flat fill sweeps in
+   from the left behind the label (transform only), the label changes colour
+   as it passes and the arrow nudges on; pressed, the button seats a pixel
+   down. Each variant names its fill and the label colour over it. */
 .btn {
+  --btn-fill: var(--navy);
+  --btn-on-fill: var(--soft-white);
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 42px;
   padding: 0;
+  overflow: hidden;
   border: 1px solid transparent;
   border-radius: 0;
   font-family: var(--sans);
@@ -22,9 +27,19 @@
   white-space: nowrap;
   transition:
     translate 120ms var(--ease-out),
-    background-color 200ms var(--ease),
-    color 200ms var(--ease),
-    border-color 200ms var(--ease);
+    color 260ms var(--ease),
+    border-color 260ms var(--ease);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 420ms var(--ease-out);
 }
 
 .btn:active {
@@ -38,29 +53,6 @@
   padding: 0 20px;
 }
 
-/* The rolling label: two stacked copies in a one-line window. */
-.btn__roll {
-  position: relative;
-  display: block;
-  height: 1.2em;
-  overflow: hidden;
-}
-
-.btn__roll > span,
-.btn__roll::after {
-  display: block;
-  transition: translate 280ms var(--ease-out);
-}
-
-.btn__roll::after {
-  content: attr(data-label);
-}
-
-.btn:hover .btn__roll > span,
-.btn:hover .btn__roll::after {
-  translate: 0 -100%;
-}
-
 /* A leading icon sits just inside the label. */
 .btn > svg:first-child {
   margin: 0 -12px 0 18px;
@@ -72,11 +64,7 @@
   width: 14px;
   height: 14px;
   margin: 0 18px 0 -10px;
-  transition: translate 260ms var(--ease-out);
-}
-
-.btn:hover .btn__icon {
-  translate: 2px -2px;
+  transition: translate 320ms var(--ease-out);
 }
 
 .btn:focus-visible {
@@ -93,81 +81,91 @@
   cursor: progress;
 }
 
+.btn:disabled::before {
+  content: none;
+}
+
+/* Red stock; on hover, soft white sweeps in under red ink. */
 .btn--primary {
+  --btn-fill: var(--soft-white);
+  --btn-on-fill: var(--red);
   border-color: var(--red);
   background: var(--red);
   color: var(--soft-white);
 }
 
-.btn--primary:hover {
-  border-color: var(--red-hover);
-  background: var(--red-hover);
-}
-
-/* The outline: navy ink on white stock. */
+/* The outline: navy ink on white stock, filled navy on hover. */
 .btn--outline {
   border-color: var(--navy);
   background: var(--white);
   color: var(--ink);
 }
 
-.btn--outline:hover {
-  background: var(--navy);
-  color: var(--soft-white);
-}
-
-.btn--light {
-  border-color: var(--soft-white);
-  background: transparent;
-  color: var(--soft-white);
-}
-
-.btn--light:hover {
-  background: var(--btn-wash-dark);
-}
-
-/* On dark grounds the outline turns light. */
+/* On dark grounds the outline turns light, and fills soft white. */
+.btn--light,
 .page-hero .btn--outline,
 .section--navy .btn--outline,
 .section--charcoal .btn--outline,
 .stage .btn--outline,
 .cta-panel--dark .btn--outline {
+  --btn-fill: var(--soft-white);
+  --btn-on-fill: var(--navy);
   border-color: var(--on-dark-edge);
   background: transparent;
   color: var(--soft-white);
 }
 
-.page-hero .btn--outline:hover,
-.section--navy .btn--outline:hover,
-.section--charcoal .btn--outline:hover,
-.stage .btn--outline:hover,
-.cta-panel--dark .btn--outline:hover {
-  border-color: var(--soft-white);
-  background: var(--btn-wash-dark);
-  color: var(--soft-white);
+/* Hover only where there is a pointer to hover with, so a tapped button on
+   a phone does not stay filled. */
+@media (hover: hover) {
+  .btn:hover::before {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+
+  .btn:hover {
+    color: var(--btn-on-fill);
+  }
+
+  .btn:hover .btn__icon {
+    translate: 3px -3px;
+  }
+
+  .btn--outline:hover {
+    border-color: var(--soft-white);
+  }
+
+  .btn--light:hover,
+  .page-hero .btn--outline:hover,
+  .section--navy .btn--outline:hover,
+  .section--charcoal .btn--outline:hover,
+  .stage .btn--outline:hover,
+  .cta-panel--dark .btn--outline:hover {
+    border-color: var(--soft-white);
+    color: var(--btn-on-fill);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .btn__icon,
-  .btn__roll > span,
-  .btn__roll::after {
+  .btn::before,
+  .btn__icon {
     transition: none;
   }
 
   .btn:hover .btn__icon {
     translate: none;
   }
-
-  .btn:hover .btn__roll > span,
-  .btn:hover .btn__roll::after {
-    translate: none;
-  }
 }
 
+/* The quiet button: no fill, only the ink turns red. */
 .btn--text {
   min-height: 40px;
   color: var(--ink);
+}
+
+.btn--text::before {
+  content: none;
 }
 
 .btn--text .btn__label {
@@ -1905,8 +1903,7 @@ a:hover .arrow-link svg {
 }
 
 /* The smallest phones (320 to 360px): a long label still fits the width,
-   with slimmer padding and a step smaller type; it stays on one line, as the
-   rolling label needs. */
+   with slimmer padding and a step smaller type, still on one line. */
 @media (max-width: 360px) {
   .btn {
     max-width: 100%;

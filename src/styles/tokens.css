@@ -14,7 +14,6 @@
   --red-hover: #8c1823;
   /* Buttons: the hairline that sets the arrow apart, and the outline's quiet edge and wash. */
   --btn-wash: rgba(20, 36, 58, 0.06);
-  --btn-wash-dark: rgba(245, 245, 242, 0.1);
   --charcoal: #25272a; /* body text */
   --steel: #858a90; /* captions, secondary marks */
   --soft-white: #f5f5f2; /* page background */

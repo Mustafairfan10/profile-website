@@ -8,8 +8,7 @@
 
 /* The hero: the promise on the left, the five divisions listed under it;
    on the right, bleeding off the page, a tilted wall of real work from every
-   division, drifting (HeroWall.jsx). The house cutaway (HeroHouse.jsx) is
-   parked; its rules stay below, marked, for when it comes back. */
+   division, drifting (HeroWall.jsx). */
 .hero {
   position: relative;
   padding: 24px 0 0;
@@ -358,10 +357,6 @@
   }
 }
 
-/* ---------- Hero: the house (HeroHouse.jsx) ---------- */
-
-/* Everything at work. Transform and opacity only; still with motion off. */
-
 /* ---------- The logo opening: home and merchandise (LogoIntro.jsx) ---------- */
 
 /* The logo large in the middle, then into its place in the header. The motion
@@ -379,7 +374,7 @@ html.logo-intro-open .site-header__logo {
 /* The headline waits, then slides in as the logo lands. */
 html.logo-intro-open :is(.hero, .dhero) .line-reveal__line,
 html.logo-intro-open :is(.hero, .dhero) .line-reveal.is-visible .line-reveal__line {
-  transform: translateY(105%);
+  transform: translateY(var(--line-drop));
   transition: none;
 }
 

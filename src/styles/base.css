@@ -341,6 +341,13 @@ em {
   transform: none;
 }
 
+/* How far a line or word waits below its mask: its own height plus more than
+   the deepest mask padding (the hero's 0.24em, for the pen underline), so no
+   glyph top shows before it rises. */
+:root {
+  --line-drop: calc(100% + 0.32em);
+}
+
 .line-reveal__mask {
   display: block;
   overflow: hidden;
@@ -353,7 +360,7 @@ em {
 }
 
 .js .line-reveal__line {
-  transform: translateY(105%);
+  transform: translateY(var(--line-drop));
   transition: transform 680ms var(--ease-out) var(--d, 0ms);
 }
 
@@ -372,7 +379,7 @@ em {
 }
 
 .js .line-reveal__word {
-  transform: translateY(105%);
+  transform: translateY(var(--line-drop));
   opacity: 0;
   transition:
     transform 620ms var(--ease-out) var(--d, 0ms),
@@ -382,6 +389,25 @@ em {
 .js .line-reveal.is-visible .line-reveal__word {
   transform: none;
   opacity: 1;
+}
+
+/* While the loading screen is up (html.booting, public/boot.js) every
+   opening animation holds, so it plays as the sheet tears open rather than
+   unseen beneath it. */
+.js.booting .line-reveal.is-visible .line-reveal__line,
+.js.booting .line-reveal.is-visible .line-reveal__word {
+  transform: translateY(var(--line-drop));
+  transition: none;
+}
+
+.js.booting .line-reveal.is-visible .line-reveal__word,
+.js.booting .reveal.is-visible {
+  opacity: 0;
+  transition: none;
+}
+
+.js.booting .reveal.is-visible {
+  transform: translateY(12px);
 }
 
 @media (prefers-reduced-motion: reduce) {
