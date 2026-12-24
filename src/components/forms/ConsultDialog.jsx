@@ -9,7 +9,7 @@ import { closeDrawer, onDrawerCancel } from '../../lib/drawer'
 
 /**
  * A division's enquiry form as a dialog instead of a page section (used on
- * the print, merch, architecture and facilities pages). Anything that links to #enquire opens it: the hero's
+ * the print, merch, architecture, facilities and events pages). Anything that links to #enquire opens it: the hero's
  * order button, "Book a free consultation", and links from other pages such
  * as blog posts. Same styles as the price request dialog.
  */
