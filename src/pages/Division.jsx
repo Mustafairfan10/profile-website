@@ -1,6 +1,6 @@
 import { useParams } from 'react-router'
 import { ArrowLink, Button, JsonLd, Photo, Reveal, Section, SectionHead, Seo } from '../components/ui/UI'
-import { CtaPanel, DivisionIndex, OfferCard } from '../components/sections/Blocks'
+import { CtaPanel, DivisionIndex, OfferCard, ProgrammeCard } from '../components/sections/Blocks'
 import { CareHero, PressHero, ShelfHero, StageHero, StudioHero, StudioIndex } from '../components/sections/DivisionHeroes'
 import LeadForm from '../components/forms/LeadForm'
 import ConsultDialog from '../components/forms/ConsultDialog'
@@ -9,6 +9,7 @@ import { CASE_STUDIES, PRODUCTS, categoryBySlug } from '../data/catalogue'
 import ProductTile from '../components/sections/ProductTile'
 import PressIntro from '../components/sections/PressIntro'
 import { MerchIntro } from '../components/sections/LogoIntro'
+import StudioIntro from '../components/sections/StudioIntro'
 import CategoryTiles from '../components/sections/CategoryTiles'
 import MerchDoodles, { DoodleDefs } from '../components/sections/MerchDoodles'
 import { SITE } from '../data/site'
@@ -19,7 +20,8 @@ import NotFound from './NotFound'
  * Each division's register: its hero, how its services are laid out, the
  * ground of the services and story sections, whether its sheets tear
  * (print and merchandise, made of paper) or meet on a clean line, and an
- * optional Intro that opens the page (print: the press, merch: the stamp).
+ * optional Intro that opens the page (print: the press, merch: the stamp,
+ * architecture: the studio, in three versions to choose from; StudioIntro.jsx).
  * Print and merch also lay out their services as category tiles into the
  * catalogue (tiles), show a short shop rail of hand-picked products
  * (shopPicks) instead of the first eight, take enquiries in a dialog rather
@@ -62,6 +64,7 @@ const VIBES = {
   // index: one line per studio model, each model shown beside its line (StudioIndex).
   spaces: {
     Hero: StudioHero,
+    Intro: StudioIntro,
     index: true,
     enquiry: 'dialog',
     others: false, // as on print and merch
@@ -113,7 +116,24 @@ const VIBES = {
     caseTone: 'navy',
     torn: true,
   },
-  events: { Hero: StageHero, offersTone: 'charcoal', caseTone: 'navy', torn: false },
+  // Events keeps its own stage hero, but takes the others' palette and shape
+  // below it: paper ground, its services as programme cards (programme:
+  // ProgrammeCard, compact and numbered like a running order) with "Not sure
+  // what you need?" under them, enquiries in the dialog (no "Tell us what you
+  // need" section), no other divisions, and its case study as the short band.
+  // DRAFT: the band shows the first case study tagged 'events' (UNDP's
+  // report launch) until the client names the events case study to feature.
+  events: {
+    Hero: StageHero,
+    programme: true,
+    enquiry: 'dialog',
+    others: false,
+    caseBand: true,
+    consultBand: false,
+    offersTone: 'paper',
+    caseTone: 'navy',
+    torn: false,
+  },
 }
 
 export default function Division() {
@@ -128,7 +148,7 @@ export default function Division() {
   const vibe = VIBES[d.id] || VIBES.print
   const { Hero } = vibe
   // Only a division's own entry brings these, never the fallback above.
-  const { Intro, tiles, services, shopPicks, enquiry, others = true, caseBand, consultBand = true, doodles } = VIBES[d.id] || {}
+  const { Intro, tiles, services, programme, shopPicks, enquiry, others = true, caseBand, consultBand = true, doodles } = VIBES[d.id] || {}
   // "Not sure what you need?": a band of its own, or (with tiles) the row under
   // the tiles, so it never sits alone between two sections.
   const consult = (
@@ -166,6 +186,16 @@ export default function Division() {
 
       {vibe.index ? (
         <StudioIndex d={d} />
+      ) : programme ? (
+        <Section tone={vibe.offersTone} className="offers offers--programme">
+          <SectionHead title={d.offerTitle} />
+          <ol className="programme">
+            {d.offers.map((o, i) => (
+              <ProgrammeCard key={o.name} no={i + 1} {...o} division={d.id} delay={(i % 3) * 90} />
+            ))}
+          </ol>
+          <div className="ptiles__help">{consult}</div>
+        </Section>
       ) : tiles ? (
         <Section tone={vibe.offersTone} className="offers offers--tiles">
           <MerchDoodles items={doodles?.offers} />
