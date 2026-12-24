@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router'
 import { Logo } from '../brand/Brand'
 import Icon from '../ui/Icon'
 import { Button } from '../ui/UI'
-import { CONTACT, SITE, SOCIAL } from '../../data/site'
+import { CONTACT, NAV, SITE, SOCIAL } from '../../data/site'
 import { DIVISIONS, divisionPath } from '../../data/divisions'
 import { mailLink, mapLink, telLink, waLink } from '../../lib/contact'
 import { logContactClick } from '../../lib/leads'
@@ -60,13 +60,11 @@ export default function Footer() {
           </div>
           <div>
             <h3 className="footer-h">Company</h3>
-            <ul className="footer-links">
-              <li><Link to="/about">About Profile</Link></li>
-              <li><Link to="/our-work">How we do</Link></li>
-              <li><Link to="/products">Products</Link></li>
-              <li><Link to="/contact">Get a quote</Link></li>
-              {/* TODO (open item 5): Careers page or email */}
-              <li><a href={`${mailLink()}?subject=Careers`}>Careers</a></li>
+            <ul className="footer-links footer-links--split">
+              {/* The header's own links and names (data/site.js NAV), Home aside. */}
+              {NAV.filter((n) => n.to !== '/').map((n) => (
+                <li key={n.to}><Link to={n.to}>{n.label}</Link></li>
+              ))}
             </ul>
           </div>
           <div>

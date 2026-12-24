@@ -928,6 +928,16 @@
   text-underline-offset: 4px;
 }
 
+/* The company links in two columns, read down: four, then three. */
+.footer-links--split {
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  justify-content: start;
+  column-gap: 36px;
+}
+
 /* Contact lines with their icons in a single column. */
 .footer-links--contact {
   display: grid;
@@ -1194,6 +1204,10 @@
     padding: 32px 0;
   }
 
+  .footer-links--split {
+    column-gap: 18px;
+  }
+
   .footer-brand,
   .footer-cols > :last-child {
     grid-column: 1 / -1;
@@ -1447,6 +1461,19 @@
 
   html.cookies-open .to-top {
     display: none;
+  }
+}
+
+/* The smallest phones: the divisions and the company links each take a
+   full row, the company links still in their two columns. */
+@media (max-width: 400px) {
+  .footer-cols > :nth-child(2),
+  .footer-cols > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .footer-links--split {
+    column-gap: 36px;
   }
 }
 

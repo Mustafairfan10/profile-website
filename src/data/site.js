@@ -21,13 +21,13 @@ export const CONTACT = {
   whatsappDisplay: '+92 300 000 0000',
   whatsappNumber: '923000000000', // digits only, used by wa.me
   email: 'info@profile.com.pk', // TODO
-  // Non-breaking hyphens keep '45-Fayyaz' and 'Fazal-e-Haq' each on one line.
-  addressLine: '45‑Fayyaz Plaza, Fazal‑e‑Haq Road, Blue Area',
+  // Non-breaking hyphens keep 'Fazal-e-Haq' and 'G-6/2' each on one line.
+  addressLine: 'Fazal‑e‑Haq Road, Block E, G‑6/2, Blue Area',
   addressCity: 'Islamabad, Pakistan',
   // TODO: confirm the opening time and working days; the listing shows only the 5 pm close.
   hours: 'Open until 5:00 pm',
-  // What the map searches for: the office building by name.
-  mapQuery: 'Fayyaz Plaza, Fazal-e-Haq Road, Blue Area, Islamabad, Pakistan',
+  // What the map searches for: the full postal address.
+  mapQuery: 'Fazal-e-Haq Road, Block E, G-6/2, Blue Area, Islamabad 44000, Pakistan',
 }
 
 export const SOCIAL = [
