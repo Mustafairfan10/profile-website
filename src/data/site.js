@@ -21,13 +21,13 @@ export const CONTACT = {
   whatsappDisplay: '+92 300 000 0000',
   whatsappNumber: '923000000000', // digits only, used by wa.me
   email: 'info@profile.com.pk', // TODO
-  // Non-breaking hyphens keep the sector code (G-6/2) on one line.
-  addressLine: 'Fazal‑e‑Haq Road, Block E, G‑6/2, Blue Area',
-  addressCity: 'Islamabad 44000, Pakistan',
+  // Non-breaking hyphens keep '45-Fayyaz' and 'Fazal-e-Haq' each on one line.
+  addressLine: '45‑Fayyaz Plaza, Fazal‑e‑Haq Road, Blue Area',
+  addressCity: 'Islamabad, Pakistan',
   // TODO: confirm the opening time and working days; the listing shows only the 5 pm close.
   hours: 'Open until 5:00 pm',
-  // Google plus code for the office: pins the exact building on the map.
-  mapQuery: 'P39F+56 Islamabad, Pakistan',
+  // What the map searches for: the office building by name.
+  mapQuery: 'Fayyaz Plaza, Fazal-e-Haq Road, Blue Area, Islamabad, Pakistan',
 }
 
 export const SOCIAL = [
@@ -38,14 +38,16 @@ export const SOCIAL = [
   { id: 'youtube', label: 'YouTube', href: 'https://youtube.com' },
 ]
 
+// side: which half of the bar a link sits in, either side of the logo.
 export const NAV = [
   { label: 'Home', to: '/' },
-  { label: 'Divisions', to: '/divisions', dropdown: true },
-  { label: 'Products', to: '/products' },
-  { label: 'Our work', to: '/gallery' },
-  { label: 'Blog', to: '/blog' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Who we are', to: '/about', side: 'l' },
+  { label: 'What we do', to: '/products', dropdown: true, side: 'l' },
+  { label: 'How we do', to: '/our-work', side: 'l' },
+  { label: 'Meet the team', to: '/team', side: 'r' },
+  { label: 'Gallery', to: '/gallery', side: 'r' },
+  { label: 'Blog', to: '/blog', side: 'r' },
+  { label: 'Contact', to: '/contact', side: 'r' },
 ]
 
 export const STATS = [
@@ -162,3 +164,16 @@ export const TIMELINE = [
 
 /** Lead "source" options for the contact form (brief §9.7). */
 export const HEARD_FROM = ['Google', 'Instagram', 'Facebook', 'LinkedIn', 'A referral', 'Existing client', 'Other']
+
+/* Meet the team: the organogram, by role. TODO: names and photographs from
+   the client; until then each role shows "Name to be confirmed". */
+export const TEAM = {
+  lead: { role: 'Chief Executive', note: 'Leads the parent company and its five divisions' },
+  office: [
+    { role: 'Operations', note: 'Planning, purchasing and delivery across divisions' },
+    { role: 'Client service', note: 'Your one point of contact, from brief to handover' },
+    { role: 'Finance and administration', note: 'Quotes, billing and contracts' },
+  ],
+  // One head per division, in the site's division order (data/divisions.js).
+  divisionRole: (d) => `Head of ${d.label}`,
+}

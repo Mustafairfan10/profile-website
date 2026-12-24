@@ -2,51 +2,40 @@
 
 /* ---------- Buttons ---------- */
 
-/* Buttons: square blocks set on a hard print shadow, like type locked up on
-   a press bed. On hover the block lifts off its shadow, the label rolls over
-   to a fresh copy of itself and the arrow swings; pressed, it seats flat. An
-   arrow, when there is one, sits in its own end cell behind a hairline. */
+/* Buttons: slim, flat and square-cornered. On hover the fill deepens, the
+   label rolls over to a fresh copy of itself and the arrow slides on;
+   pressed, the button seats a pixel down. */
 .btn {
-  --lift: 0px;
-  --shade: var(--navy);
   position: relative;
   display: inline-flex;
-  align-items: stretch;
+  align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 42px;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 0;
   font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 14.5px;
+  font-weight: 600;
   line-height: 1.2;
   text-align: center;
   white-space: nowrap;
-  box-shadow: calc(4px + var(--lift)) calc(4px + var(--lift)) 0 var(--shade);
-  translate: calc(var(--lift) * -1) calc(var(--lift) * -1);
   transition:
-    translate 180ms var(--ease-out),
-    box-shadow 180ms var(--ease-out),
+    translate 120ms var(--ease-out),
     background-color 200ms var(--ease),
     color 200ms var(--ease),
     border-color 200ms var(--ease);
 }
 
-.btn:hover {
-  --lift: 2px;
-}
-
 .btn:active {
-  --lift: -4px;
-  transition-duration: 80ms;
+  translate: 0 1px;
 }
 
 .btn__label {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 22px;
+  gap: 8px;
+  padding: 0 20px;
 }
 
 /* The rolling label: two stacked copies in a one-line window. */
@@ -72,39 +61,34 @@
   translate: 0 -100%;
 }
 
-/* A leading icon sits inside the label cell. */
+/* A leading icon sits just inside the label. */
 .btn > svg:first-child {
-  align-self: center;
-  margin: 0 -12px 0 20px;
+  margin: 0 -12px 0 18px;
 }
 
+/* The arrow follows the label on the same line. */
 .btn__icon {
-  box-sizing: content-box;
   flex: none;
-  align-self: stretch;
-  width: 16px;
-  height: auto;
-  padding: 0 15px;
-  border-left: 1px solid var(--btn-split);
-  transition: rotate 260ms var(--ease-out);
+  width: 14px;
+  height: 14px;
+  margin: 0 18px 0 -10px;
+  transition: translate 260ms var(--ease-out);
 }
 
 .btn:hover .btn__icon {
-  rotate: 45deg;
+  translate: 2px -2px;
 }
 
 .btn:focus-visible {
   outline: 2px solid var(--red);
-  outline-offset: 6px;
+  outline-offset: 3px;
 }
 
 .btn:disabled,
 .btn:disabled:hover {
-  --lift: 0px;
   background: var(--line);
-  border-color: var(--line);
-  color: var(--muted);
-  box-shadow: none;
+  border-color: var(--ink-line);
+  color: var(--ink-muted);
   translate: none;
   cursor: progress;
 }
@@ -120,24 +104,19 @@
   background: var(--red-hover);
 }
 
-/* The outline: navy ink on white stock, its shadow in silver. */
+/* The outline: navy ink on white stock. */
 .btn--outline {
-  --shade: var(--silver);
   border-color: var(--navy);
   background: var(--white);
-  color: var(--navy);
-}
-
-.btn--outline .btn__icon {
-  border-left-color: var(--btn-edge);
+  color: var(--ink);
 }
 
 .btn--outline:hover {
-  --shade: var(--navy);
+  background: var(--navy);
+  color: var(--soft-white);
 }
 
 .btn--light {
-  --shade: var(--red);
   border-color: var(--soft-white);
   background: transparent;
   color: var(--soft-white);
@@ -147,14 +126,13 @@
   background: var(--btn-wash-dark);
 }
 
-/* On dark grounds the outline turns light, its shadow red. */
+/* On dark grounds the outline turns light. */
 .page-hero .btn--outline,
 .section--navy .btn--outline,
 .section--charcoal .btn--outline,
 .stage .btn--outline,
 .cta-panel--dark .btn--outline {
-  --shade: var(--red);
-  border-color: var(--soft-white);
+  border-color: var(--on-dark-edge);
   background: transparent;
   color: var(--soft-white);
 }
@@ -164,18 +142,9 @@
 .section--charcoal .btn--outline:hover,
 .stage .btn--outline:hover,
 .cta-panel--dark .btn--outline:hover {
+  border-color: var(--soft-white);
   background: var(--btn-wash-dark);
   color: var(--soft-white);
-}
-
-/* On navy, the red button's shadow turns silver so it still reads. */
-.page-hero .btn--primary,
-.section--navy .btn--primary,
-.section--charcoal .btn--primary,
-.stage .btn--primary,
-.site-footer .btn--primary,
-.cta-panel--dark .btn--primary {
-  --shade: var(--silver);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -187,7 +156,7 @@
   }
 
   .btn:hover .btn__icon {
-    rotate: none;
+    translate: none;
   }
 
   .btn:hover .btn__roll > span,
@@ -197,10 +166,8 @@
 }
 
 .btn--text {
-  min-height: 44px;
-  color: var(--navy);
-  box-shadow: none;
-  translate: none;
+  min-height: 40px;
+  color: var(--ink);
 }
 
 .btn--text .btn__label {
@@ -208,7 +175,7 @@
 }
 
 .btn--text:hover {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .btn--block {
@@ -224,7 +191,7 @@
   font-family: var(--sans);
   font-size: 16px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
   background: linear-gradient(var(--red), var(--red)) 0 100% / 0 1px no-repeat;
   transition:
     color 220ms var(--ease),
@@ -232,7 +199,7 @@
 }
 
 .arrow-link svg {
-  color: var(--red);
+  color: var(--ink-accent);
   transition: transform 260ms var(--ease);
 }
 
@@ -244,7 +211,7 @@
 
 .arrow-link:hover,
 a:hover .arrow-link {
-  color: var(--red);
+  color: var(--ink-accent);
   background-size: 100% 1px;
 }
 
@@ -272,7 +239,7 @@ a:hover .arrow-link svg {
 }
 
 .lockup__name {
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .lockup__pipe {
@@ -282,7 +249,7 @@ a:hover .arrow-link svg {
 }
 
 .lockup__code {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .lockup--xs {
@@ -308,13 +275,13 @@ a:hover .arrow-link svg {
 }
 
 .seal--red {
-  color: var(--red);
+  color: var(--ink-accent);
   opacity: 0.9;
   mix-blend-mode: multiply;
 }
 
 .seal--navy {
-  color: var(--navy);
+  color: var(--ink);
   opacity: 0.85;
   mix-blend-mode: multiply;
 }
@@ -429,7 +396,7 @@ a:hover .arrow-link svg {
   font-family: var(--serif);
   font-size: 14px;
   font-style: italic;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* ---------- Film ---------- */
@@ -540,7 +507,7 @@ a:hover .arrow-link svg {
   font-family: var(--serif);
   font-size: 96px;
   line-height: 0.9;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .quote blockquote p {
@@ -548,7 +515,7 @@ a:hover .arrow-link svg {
   font-size: 25px;
   font-style: italic;
   line-height: 1.55;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .quote figcaption {
@@ -558,7 +525,7 @@ a:hover .arrow-link svg {
   justify-content: center;
   margin-top: 26px;
   font-size: 15.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .quote__rule {
@@ -569,7 +536,7 @@ a:hover .arrow-link svg {
 }
 
 .quote strong {
-  color: var(--navy);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -593,7 +560,7 @@ a:hover .arrow-link svg {
   flex-wrap: wrap;
   gap: 4px 0;
   font-size: 13.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .breadcrumb li + li::before {
@@ -603,11 +570,11 @@ a:hover .arrow-link svg {
 }
 
 .breadcrumb a:hover {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .breadcrumb [aria-current] {
-  color: var(--navy);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -643,7 +610,7 @@ a:hover .arrow-link svg {
 
 .dindex__list {
   position: relative;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
 }
 
 /* The red thread, running down through the numerals. */
@@ -660,7 +627,7 @@ a:hover .arrow-link svg {
 
 .dindex__item {
   position: relative;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .dindex__link {
@@ -670,7 +637,7 @@ a:hover .arrow-link svg {
   align-items: center;
   gap: 24px;
   padding: 26px 8px 26px 0;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .dindex__num {
@@ -680,13 +647,13 @@ a:hover .arrow-link svg {
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   border-radius: 50%;
   background: var(--soft-white);
   font-family: var(--serif);
   font-size: 15px;
   font-style: italic;
-  color: var(--red);
+  color: var(--ink-accent);
   transition:
     background-color 260ms var(--ease),
     border-color 260ms var(--ease),
@@ -711,11 +678,11 @@ a:hover .arrow-link svg {
 
 .dindex__short {
   font-size: 16px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .dindex__go {
-  color: var(--steel);
+  color: var(--ink-soft);
   transition:
     transform 260ms var(--ease),
     color 260ms var(--ease);
@@ -728,11 +695,11 @@ a:hover .arrow-link svg {
 }
 
 .dindex__item.is-on .dindex__name {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .dindex__item.is-on .dindex__go {
-  color: var(--red);
+  color: var(--ink-accent);
   transform: translate(3px, -3px);
 }
 
@@ -800,7 +767,7 @@ a:hover .arrow-link svg {
   font-family: var(--serif);
   font-size: 15px;
   font-style: italic;
-  color: var(--steel);
+  color: var(--ink-soft);
 }
 
 /* ---------- Case study card ---------- */
@@ -809,7 +776,7 @@ a:hover .arrow-link svg {
   display: grid;
   height: 100%;
   background: var(--white);
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   transition:
     box-shadow 400ms var(--ease),
     border-color 400ms var(--ease);
@@ -821,7 +788,7 @@ a:hover .arrow-link svg {
 }
 
 .case-card__link:hover .case-card__title {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .case-card__body {
@@ -834,20 +801,20 @@ a:hover .arrow-link svg {
 .case-card__meta {
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .case-card__title {
   font-family: var(--serif);
   font-size: 22px;
   line-height: 1.3;
-  color: var(--navy);
+  color: var(--ink);
   transition: color 200ms var(--ease);
 }
 
 .case-card__text {
   font-size: 16px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .case-card__body .arrow-link {
@@ -898,7 +865,7 @@ a:hover .arrow-link svg {
   display: flex;
   flex-direction: column;
   background: var(--white);
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   transition:
     box-shadow 400ms var(--ease),
     border-color 400ms var(--ease);
@@ -926,7 +893,7 @@ a:hover .arrow-link svg {
 .offer__text {
   flex: 1;
   font-size: 15.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* ---------- CTA panel ---------- */
@@ -938,7 +905,7 @@ a:hover .arrow-link svg {
   gap: 32px;
   padding: 46px 52px;
   background: var(--white);
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   outline: 1px solid var(--line-soft);
   outline-offset: -9px;
 }
@@ -956,7 +923,7 @@ a:hover .arrow-link svg {
 .cta-panel__text {
   max-width: 56ch;
   margin-top: 10px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .cta-panel__actions {
@@ -1022,11 +989,11 @@ a:hover .arrow-link svg {
 .chips legend {
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .field__req {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .field input,
@@ -1057,7 +1024,7 @@ a:hover .arrow-link svg {
 .search input::placeholder {
   font-family: var(--sans);
   font-size: 16px;
-  color: var(--steel);
+  color: var(--ink-soft);
   text-shadow: none;
 }
 
@@ -1120,7 +1087,7 @@ a:hover .arrow-link svg {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: var(--muted);
+  color: var(--ink-muted);
   font-weight: 500;
   transform-origin: 0 50%;
   scale: 1.1;
@@ -1140,7 +1107,7 @@ a:hover .arrow-link svg {
   translate: 0 calc((var(--float-h) + var(--field-h)) / -2);
   scale: 1;
   max-width: 100%;
-  color: var(--navy);
+  color: var(--ink);
   font-weight: 600;
   cursor: default;
 }
@@ -1158,7 +1125,7 @@ a:hover .arrow-link svg {
 
 .field__hint {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .file-drop {
@@ -1170,14 +1137,14 @@ a:hover .arrow-link svg {
   padding: 12px 16px;
   border: 1px dashed var(--steel);
   font-size: 15px;
-  color: var(--muted);
+  color: var(--ink-muted);
   cursor: pointer;
   transition: border-color 200ms var(--ease);
 }
 
 .file-drop svg {
   flex: none;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .file-drop span {
@@ -1215,10 +1182,10 @@ a:hover .arrow-link svg {
   gap: 9px;
   min-height: 40px;
   padding: 6px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   background: var(--white);
   font-size: 14.5px;
-  color: var(--charcoal);
+  color: var(--ink-body);
   transition:
     border-color 200ms var(--ease),
     background-color 200ms var(--ease),
@@ -1264,7 +1231,7 @@ a:hover .arrow-link svg {
 
 .form__note {
   font-size: 13.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* Spam trap: kept out of sight and out of the tab order. */
@@ -1284,13 +1251,13 @@ a:hover .arrow-link svg {
 .thanks h3 {
   margin-top: 6px;
   font-size: 30px;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .thanks p {
   max-width: 36ch;
   margin: 10px auto 22px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* ---------- The success doodle (forms/Fields.jsx) ----------
@@ -1307,7 +1274,7 @@ a:hover .arrow-link svg {
 }
 
 .ty__ink {
-  stroke: var(--navy);
+  stroke: var(--ink);
   stroke-width: 2;
 }
 
@@ -1317,7 +1284,7 @@ a:hover .arrow-link svg {
 }
 
 .ty circle.ty__ink {
-  fill: var(--navy);
+  fill: var(--ink);
   stroke: none;
 }
 
@@ -1339,7 +1306,7 @@ a:hover .arrow-link svg {
 
 /* Dots: zero-length dashes with round caps. */
 .ty__dots {
-  stroke: var(--navy);
+  stroke: var(--ink);
   stroke-width: 2.4;
   stroke-dasharray: 0 7;
 }
@@ -1351,7 +1318,7 @@ a:hover .arrow-link svg {
 
 .ty__paper {
   fill: var(--white);
-  stroke: var(--navy);
+  stroke: var(--ink);
   stroke-width: 1.8;
 }
 
@@ -1460,7 +1427,7 @@ a:hover .arrow-link svg {
   flex-direction: row-reverse;
   align-items: stretch;
   min-width: 260px;
-  color: var(--muted);
+  color: var(--ink-muted);
   cursor: text;
 }
 
@@ -1533,9 +1500,9 @@ a:hover .arrow-link svg {
   justify-items: center;
   gap: 18px;
   padding: 56px 24px;
-  border: 1px dashed var(--line);
+  border: 1px dashed var(--ink-line);
   text-align: center;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* ---------- Side drawer (price request, consultation) ----------
@@ -2024,9 +1991,9 @@ a:hover .arrow-link svg {
 }
 
 @media (max-width: 760px) {
+  /* A full finger's height on phones. */
   .btn {
-    min-height: 48px;
-    padding: 0 22px;
+    min-height: 44px;
   }
 
   .form__row,
@@ -2120,7 +2087,7 @@ a:hover .arrow-link svg {
   position: absolute;
   top: calc(var(--float-h, 0px) + (var(--field-h, 44px) - 14px) / 2);
   right: 2px;
-  color: var(--navy);
+  color: var(--ink);
   pointer-events: none;
   animation: field-note 200ms var(--ease-out);
 }
@@ -2148,18 +2115,18 @@ a:hover .arrow-link svg {
   margin-top: 14px;
   font-size: var(--fs-small);
   text-align: center;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .consult-dialog__direct a {
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .consult-dialog__direct a:hover {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 /* ---------- Sketch icons (Sketch.jsx) ----------

@@ -4,7 +4,7 @@
 
 .ab-open {
   padding: 40px 0 88px;
-  background: var(--grain), var(--paper-gradient);
+  background: var(--pinstripe-soft), var(--navy-gradient);
 }
 
 .ab-open__head {
@@ -22,7 +22,7 @@
 .ab-open__title {
   font-size: clamp(42px, 6vw, 84px);
   line-height: 1.04;
-  color: var(--navy);
+  color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -37,7 +37,7 @@
   font-family: var(--serif);
   font-size: 19px;
   line-height: 1.7;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 /* The margin drawing beside the opening words (PressSketch.jsx). */
@@ -56,7 +56,7 @@
 
 .ps-line {
   fill: none;
-  stroke: var(--navy);
+  stroke: var(--ink);
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -139,7 +139,7 @@
   font-family: var(--serif);
   font-size: 15px;
   font-style: italic;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* ---------- About: the story ---------- */
@@ -159,7 +159,7 @@
 .ab-essay__title {
   font-size: clamp(32px, 3.4vw, 46px);
   line-height: 1.14;
-  color: var(--navy);
+  color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -179,7 +179,7 @@
   max-width: 62ch;
   font-size: 19px;
   line-height: 1.8;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 .ab-essay__text > p + p {
@@ -190,7 +190,7 @@
   font-family: var(--serif);
   font-size: 22px;
   line-height: 1.7;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .ab-quote {
@@ -212,14 +212,14 @@
   font-family: var(--serif);
   font-size: clamp(26px, 2.8vw, 36px);
   line-height: 1.35;
-  color: var(--navy);
+  color: var(--ink);
   text-wrap: balance;
 }
 
 .ab-quote footer {
   margin-top: 16px;
   font-size: 15px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* ---------- About: mission and vision ---------- */
@@ -249,14 +249,14 @@
 
 .ab-purpose__col + .ab-purpose__col {
   padding: 48px 0 8px 56px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--ink-line);
 }
 
 .ab-purpose__label {
   font-family: var(--sans);
   font-size: 16px;
   font-weight: 600;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .ab-purpose__statement {
@@ -264,7 +264,7 @@
   font-family: var(--serif);
   font-size: clamp(23px, 2.3vw, 30px);
   line-height: 1.45;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .ab-purpose__detail {
@@ -272,7 +272,7 @@
   margin-top: 20px;
   font-size: 17px;
   line-height: 1.7;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 /* ---------- About: the chapters ---------- */
@@ -283,7 +283,7 @@
 
 .ab-chapters__title {
   font-size: clamp(32px, 3.6vw, 48px);
-  color: var(--navy);
+  color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -327,7 +327,7 @@
 }
 
 .road__edge {
-  stroke: var(--navy);
+  stroke: var(--ink);
   stroke-width: 1.8;
 }
 
@@ -373,7 +373,7 @@
   width: 50px;
   height: 60px;
   padding-bottom: 8px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   border-radius: 25px 25px 3px 3px;
   background: linear-gradient(var(--red) 0 40%, var(--white) 40%);
   box-shadow: var(--shadow-print);
@@ -402,7 +402,7 @@
   font-family: var(--serif);
   font-size: 18px;
   line-height: 1;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .stop__card {
@@ -444,13 +444,13 @@
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .stop__title {
   font-size: 19px;
   line-height: 1.3;
-  color: var(--navy);
+  color: var(--ink);
   overflow-wrap: break-word;
 }
 
@@ -458,7 +458,7 @@
   margin: 0;
   font-size: 15.5px;
   line-height: 1.65;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 /* The road draws itself on from the first stone to the last; each stone and
@@ -532,7 +532,7 @@
 .ab-letter__title {
   font-size: clamp(30px, 3vw, 42px);
   line-height: 1.15;
-  color: var(--navy);
+  color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -542,7 +542,7 @@
   margin: 0;
   font-size: 17px;
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .ab-letter__seal {
@@ -803,7 +803,7 @@
 
   .ab-purpose__col + .ab-purpose__col {
     margin-top: 28px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--ink-line);
   }
 
   .tenets {
@@ -860,7 +860,7 @@
 .ct-desk {
   position: relative;
   padding: 40px 0 112px;
-  background: var(--grain), var(--paper-gradient);
+  background: var(--pinstripe-soft), var(--navy-gradient);
 }
 
 .ct-desk__grid {
@@ -874,7 +874,7 @@
 .ct-desk__title {
   font-size: clamp(42px, 5.4vw, 76px);
   line-height: 1.06;
-  color: var(--navy);
+  color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -885,7 +885,7 @@
   padding-top: 22px;
   border-top: 2px solid var(--red);
   font-size: 19px;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 .ct-desk__actions {
@@ -969,10 +969,10 @@
   place-items: start end;
   padding: 20px 22px;
   width: min(72%, 400px);
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   background: var(--grain), var(--white);
   box-shadow: var(--shadow-print);
-  color: var(--navy);
+  color: var(--ink);
   rotate: 5deg;
 }
 
@@ -1091,7 +1091,7 @@
   gap: 24px;
   margin-bottom: 26px;
   padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
   box-shadow: 0 3px 0 -2px var(--red);
 }
 
@@ -1102,7 +1102,7 @@
 
 .ct-letter .letter__title {
   font-size: clamp(24px, 2.4vw, 32px);
-  color: var(--navy);
+  color: var(--ink);
   text-align: right;
 }
 
@@ -1181,7 +1181,7 @@
 
 .ct-map__title {
   font-size: clamp(30px, 3vw, 40px);
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .ct-map__where {
@@ -1189,7 +1189,7 @@
   font-size: 18px;
   font-style: normal;
   line-height: 1.6;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 .ct-map__facts {
@@ -1198,7 +1198,7 @@
   width: 100%;
   margin: 0;
   padding-top: 18px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
 }
 
 .ct-map__facts div {
@@ -1209,13 +1209,13 @@
 
 .ct-map__facts dt {
   font-size: 14px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .ct-map__facts dd {
   margin: 0;
   font-size: 15.5px;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .ct-map__facts a {
@@ -1226,7 +1226,7 @@
 }
 
 .ct-map__facts a:hover {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .ct-map__facts a:focus-visible {
@@ -1279,10 +1279,10 @@
   align-items: center;
   gap: 10px;
   padding-bottom: 14px;
-  border-bottom: 2px solid var(--line);
+  border-bottom: 2px solid var(--ink-line);
   font-size: 14px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .stepper__n {
@@ -1298,7 +1298,7 @@
 
 .stepper li.is-current {
   border-bottom-color: var(--red);
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .stepper li.is-current .stepper__n {
@@ -1309,7 +1309,7 @@
 
 .stepper li.is-done {
   border-bottom-color: var(--navy);
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .stepper li.is-done .stepper__n {
@@ -1332,7 +1332,7 @@
   margin-bottom: 16px;
   font-family: var(--serif);
   font-size: 20px;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 /* Five compact tiles on one line, so Continue sits right under the choice. */
@@ -1350,7 +1350,7 @@
   gap: 12px;
   min-height: 108px;
   padding: 14px 12px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   background: var(--soft-white);
   text-align: left;
   cursor: pointer;
@@ -1362,14 +1362,14 @@
 .div-pick__icon {
   display: grid;
   place-items: center;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .div-pick__name {
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--navy);
+  color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -1382,7 +1382,7 @@
   place-items: center;
   width: 20px;
   height: 20px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   color: transparent;
   transition:
     background-color 180ms var(--ease),
@@ -1404,7 +1404,7 @@
 }
 
 .div-pick.is-on .div-pick__icon {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .div-pick.is-on .div-pick__tick {
@@ -1430,7 +1430,7 @@
 
 .quote-form__hint {
   font-size: 14px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 

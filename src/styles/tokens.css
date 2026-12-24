@@ -1,6 +1,6 @@
 /* Hallmark · v2.0.0 · redesign: full · theme: brand (Profile brief §5.1) · genre: editorial · shape: Chapters on a thread · hero: Stage, navy (/), Settled navy band (inner pages) · signature: the five divisions hung on one red thread · footer: a mast, the CTA over the columns · nav: white bar, wordmark left, links centred, one action
-   critique: a heritage company that read as a white template with a red accent; now the client's navy carries the frame (hero, numbers, footer), soft white carries the reading, red and silver mark what matters
-   balance: ~60% soft white and paper, ~30% navy, ~10% red and silver; red never fills a large area
+   critique: a heritage company that read as a white template with a red accent; now the page is the client's navy with white type, the header and footer are white paper, forms and cards sit on white panels, red and silver mark what matters
+   balance: navy ground with white type; white paper for the header, footer, forms and cards; red and silver mark what matters; red never fills a large area
    waive 54, 67 (eyebrows, lockups) · the brief (§6.5, §6.7) names the red eyebrow and the PROFILE | CODE lockup as brand marks; eyebrows are set in sentence case, only the lockup keeps tracked capitals
    waive 63 (seal ring text) · the 1988 seal's ring lettering is a brand mark, not a meta string
    waive 24b · spacing follows the project's existing rhythm, not a 4px grid
@@ -13,8 +13,6 @@
   --red: #b21f2d; /* signature: thread, primary buttons, eyebrows, markers */
   --red-hover: #8c1823;
   /* Buttons: the hairline that sets the arrow apart, and the outline's quiet edge and wash. */
-  --btn-split: rgba(245, 245, 242, 0.26);
-  --btn-edge: rgba(20, 36, 58, 0.32);
   --btn-wash: rgba(20, 36, 58, 0.06);
   --btn-wash-dark: rgba(245, 245, 242, 0.1);
   --charcoal: #25272a; /* body text */
@@ -53,8 +51,24 @@
   --nail-dark: #8e9196;
   --photo-corner: #2b2620;
 
+  /* ---- Ink: the colours type and rules take from where they sit ----
+     Dark ink here, for white paper (header, footer, panels, dialogs); the
+     navy page sets light ink on body (base.css), and every white panel sets
+     dark ink back (base.css, "Panels"). Components use --ink-*, never a fixed
+     text colour, so each reads on whatever it sits on. */
+  --ink: var(--navy); /* headings, strong type */
+  --ink-body: var(--charcoal); /* paragraphs */
+  --ink-muted: var(--muted); /* secondary type */
+  --ink-soft: var(--steel); /* captions, numerals */
+  --ink-line: var(--line); /* rules and borders */
+  --ink-accent: var(--red); /* red type: links, markers */
+
   /* ---- Brief gradients ---- */
-  --navy-gradient: radial-gradient(1200px 700px at 78% 18%, var(--navy-mid) 0%, var(--navy) 52%, var(--navy-deep) 100%);
+  /* Lit from the top right, and settling to plain navy at its top and foot,
+     so every band meets the next in one colour. */
+  --navy-gradient:
+    linear-gradient(180deg, var(--navy) 0%, transparent 16%, transparent 78%, var(--navy) 100%),
+    radial-gradient(1200px 700px at 78% 18%, var(--navy-mid) 0%, var(--navy) 52%, var(--navy-deep) 100%);
   --paper-gradient: linear-gradient(180deg, #f8f8f5 0%, var(--paper) 100%);
   --dark-card: linear-gradient(160deg, #1d3150 0%, #12213a 100%);
   --metal: linear-gradient(135deg, #8e9196 0%, #e9eaec 28%, #a8abb0 52%, #f2f3f4 72%, #9a9da2 100%);
@@ -67,9 +81,8 @@
   /* the events hero with its film playing: lighter, so the film shows */
   --stage-scrim-film: radial-gradient(60% 55% at 50% 45%, rgba(12, 23, 38, 0.5) 0%, rgba(12, 23, 38, 0.42) 55%, rgba(12, 23, 38, 0.78) 100%);
   /* A hairline on soft white, for the studio's drawing grid. */
-  --studio-grid: repeating-linear-gradient(90deg, rgba(37, 39, 42, 0.06) 0 1px, transparent 1px calc(100% / 12));
+  --studio-grid: repeating-linear-gradient(90deg, rgba(245, 245, 242, 0.05) 0 1px, transparent 1px calc(100% / 12));
   /* Brushed silver along a line: rules, hairlines, ring borders. */
-  --metal-line: linear-gradient(90deg, #8e9196 0%, #e9eaec 22%, #c0c0c0 46%, #f2f3f4 64%, #a8abb0 82%, #c0c0c0 100%);
 
   /* ---- Texture ---- */
   --grain: url('/images/paper-grain.webp');
@@ -108,7 +121,7 @@
   --gutter: 64px;
   --section-pad: 120px;
   --thread-x: 26px;
-  --header-h: 76px;
+  --header-h: 48px;
   --gap: 28px; /* the one column gap for card grids */
 
   /* ---- Motion ---- */
@@ -138,7 +151,7 @@
     --fs-h2: 28px;
     --fs-h3: 22px;
     --fs-body: 16.5px;
-    --header-h: 60px;
+    --header-h: 50px;
     --gap: 16px;
   }
 }

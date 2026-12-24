@@ -84,6 +84,74 @@ function RouteProgress() {
   return key ? <span key={key} className="route-progress" aria-hidden="true" /> : null
 }
 
+/**
+ * A still copy of the page being left (its main content and footer, as they
+ * sit on screen now), for the tear to rip. Ids, frames, film and scripts are
+ * left out, and nothing in it moves.
+ */
+function snapshotPage() {
+  const main = document.getElementById('main')
+  if (!main) return null
+  const page = document.createElement('div')
+  page.className = 'page-turn__page'
+  page.style.top = `${main.getBoundingClientRect().top}px`
+  page.append(main.cloneNode(true))
+  const foot = main.nextElementSibling
+  if (foot?.classList.contains('site-footer')) page.append(foot.cloneNode(true))
+  page.querySelectorAll('iframe, video, script, noscript').forEach((n) => n.remove())
+  page.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'))
+  return page
+}
+
+/** The two halves of the torn page, each holding its own copy of it. */
+function TornPage({ shot, onDone }) {
+  const left = useRef(null)
+  const right = useRef(null)
+  useLayoutEffect(() => {
+    if (!shot) return
+    const l = left.current
+    const r = right.current
+    l.replaceChildren(shot)
+    r.replaceChildren(shot.cloneNode(true))
+    return () => {
+      l.replaceChildren()
+      r.replaceChildren()
+    }
+  }, [shot])
+  return (
+    <div className="page-turn" aria-hidden="true" inert>
+      <div className="page-turn__half page-turn__half--l">
+        <span className="page-turn__fibre" />
+        <div className="page-turn__face" ref={left} />
+      </div>
+      <div className="page-turn__half page-turn__half--r" onAnimationEnd={(e) => e.target === e.currentTarget && onDone()}>
+        <span className="page-turn__fibre" />
+        <div className="page-turn__face" ref={right} />
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Changing page tears the old one in two: the rip runs down from the top
+ * along a ragged line, paper fibre showing, then both halves curl and fall
+ * away to show the new page. Transform and opacity only, never in the way of
+ * a click, and skipped for readers who ask for less motion.
+ */
+function PageTurn() {
+  const { pathname } = useLocation()
+  const [seen, setSeen] = useState(pathname)
+  const [turn, setTurn] = useState(null)
+  if (pathname !== seen) {
+    setSeen(pathname)
+    // Taken while the old page is still on screen: the new one has not been
+    // committed yet.
+    if (!prefersReducedMotion()) setTurn({ id: (turn?.id || 0) + 1, shot: snapshotPage() })
+  }
+  if (!turn) return null
+  return <TornPage key={turn.id} shot={turn.shot} onDone={() => setTurn(null)} />
+}
+
 /** Shown while a page's code is on its way: the brand's thread, filling. */
 function PageLoader() {
   return (
@@ -214,6 +282,7 @@ export default function Layout() {
       <ScrollManager />
       <Header />
       <RouteProgress />
+      <PageTurn />
       <main id="main" ref={main} className="site-main" key={pathname} tabIndex={-1}>
         <RedThread host={main} />
         <PageBoundary>

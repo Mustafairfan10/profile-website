@@ -125,13 +125,6 @@ function Intro() {
         stage.current.animate([{ opacity: 1 }, { offset: 0.35, opacity: 0 }, { opacity: 0 }], timing),
         bg.current.animate([{ opacity: 1 }, { offset: 0.2, opacity: 1 }, { opacity: 0 }], timing),
       )
-      // The header is navy at the top of the page and shows the white logo
-      // there: the red one turns white on the way up, so it lands as itself.
-      const light = target.querySelector('.site-header__mark--light')
-      const white = el.querySelector('.si__fly-light')
-      if (light && white && parseFloat(getComputedStyle(light).opacity) > 0.5) {
-        runs.push(white.animate([{ opacity: 0 }, { offset: 0.4, opacity: 0 }, { offset: 0.85, opacity: 1 }, { opacity: 1 }], timing))
-      }
       runs[0].finished.then(() => !done && finish()).catch(() => {})
     }, flyAt)
     return () => {
@@ -182,7 +175,6 @@ function Intro() {
       {/* The logo that flies to the header, laid over the scene's. */}
       <div ref={fly} className="si__fly" aria-hidden="true">
         <Logo />
-        <Logo variant="light" className="si__fly-light" />
       </div>
     </div>,
     document.body,

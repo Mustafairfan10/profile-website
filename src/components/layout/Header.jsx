@@ -10,7 +10,8 @@ import { telLink, mailLink } from '../../lib/contact'
 import { useScrolled } from '../../lib/hooks'
 import { logContactClick } from '../../lib/leads'
 
-function DivisionsMenu({ active }) {
+/* "What we do": the five divisions, then every product. */
+function DivisionsMenu({ label, active }) {
   const [open, setOpen] = useState(false)
   const wrap = useRef(null)
   const closeTimer = useRef()
@@ -51,7 +52,7 @@ function DivisionsMenu({ active }) {
         aria-controls="divisions-menu"
         onClick={() => (isOpen ? setOpen(false) : show())}
       >
-        Divisions <Icon name="chevron" size={12} className="nav-dd__chev" />
+        {label} <Icon name="chevron" size={12} className="nav-dd__chev" />
       </button>
       <div className="nav-dd__panel" id="divisions-menu">
         <ul className="nav-dd__list">
@@ -64,6 +65,9 @@ function DivisionsMenu({ active }) {
             </li>
           ))}
         </ul>
+        <Link to="/products" className="nav-dd__all" onClick={() => setOpen(false)}>
+          All products <Icon name="arrow" size={13} />
+        </Link>
       </div>
     </div>
   )
@@ -86,21 +90,20 @@ export default function Header() {
     }
   }, [menu])
 
-  const isActive = (to) =>
-    to === '/'
-      ? pathname === '/'
-      : to === '/gallery'
-        ? pathname.startsWith('/gallery') || pathname.startsWith('/case-studies')
-        : pathname.startsWith(to)
+  const isActive = (to) => {
+    if (to === '/') return pathname === '/'
+    if (to === '/our-work') return pathname.startsWith('/our-work') || pathname.startsWith('/case-studies')
+    if (to === '/products') return pathname.startsWith('/products') || pathname.startsWith('/divisions')
+    return pathname.startsWith(to)
+  }
 
-  // The logo is the way home, so "Home" leaves the bar; the rest split in two.
-  const links = NAV.filter((n) => n.to !== '/')
-  const half = Math.ceil(links.length / 2)
-  const [navLeft, navRight] = [links.slice(0, half), links.slice(half)]
+  // The logo is the way home, so "Home" leaves the bar; the rest sit either side of it.
+  const navLeft = NAV.filter((n) => n.side === 'l')
+  const navRight = NAV.filter((n) => n.side === 'r')
   const navItem = (item) => (
     <li key={item.to}>
       {item.dropdown ? (
-        <DivisionsMenu active={isActive(item.to)} />
+        <DivisionsMenu label={item.label} active={isActive(item.to)} />
       ) : (
         <Link to={item.to} className={`nav__link ${isActive(item.to) ? 'is-active' : ''}`} aria-current={isActive(item.to) ? 'page' : undefined}>
           {item.label}
@@ -123,9 +126,7 @@ export default function Header() {
               <li className="nav__rule" aria-hidden="true" />
             </ul>
             <Link to="/" className="site-header__logo" aria-label="Profile, since 1988, home">
-              {/* Navy bar: the white logo; white bar: the red one. They cross-fade. */}
-              <Logo variant="light" className="site-header__mark site-header__mark--light" />
-              <Logo className="site-header__mark site-header__mark--color" />
+              <Logo className="site-header__mark" />
             </Link>
             <ul className="nav__side nav__side--r">
               <li className="nav__rule" aria-hidden="true" />
@@ -150,10 +151,10 @@ export default function Header() {
         <div className="mobile-menu__inner container">
           <nav aria-label="Mobile">
             <ol className="mobile-menu__list">
-              {NAV.filter((n) => !n.dropdown).map((item, i) => (
+              {NAV.map((item, i) => (
                 <li key={item.to} style={{ '--i': i }}>
                   <Link to={item.to} className={isActive(item.to) ? 'is-active' : ''}>
-                    <span className="mobile-menu__num">{['I', 'II', 'III', 'IV', 'V', 'VI'][i]}</span>
+                    <span className="mobile-menu__num">{['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][i]}</span>
                     {item.label}
                   </Link>
                 </li>

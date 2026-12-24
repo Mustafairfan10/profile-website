@@ -1,228 +1,131 @@
-import { useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '../components/ui/Icon'
-import { ArrowLink, Breadcrumb, LineReveal, Reveal, Section, Seo } from '../components/ui/UI'
-import QuoteSection from '../components/forms/QuoteSection'
-import { CASE_STUDIES, GALLERY } from '../data/catalogue'
+import { PageHero } from '../components/sections/Blocks'
+import { Breadcrumb, Section, Seo } from '../components/ui/UI'
+import { GALLERY } from '../data/catalogue'
 import { DIVISIONS, divisionById } from '../data/divisions'
 import { imageSrc, imageSrcSet } from '../lib/images'
 
-// Divisions in the site's own order, each with its project count and first photograph; divisions without work are left out.
-const INDEX = DIVISIONS.map((d) => {
-  const items = GALLERY.filter((g) => g.division === d.id)
-  return { division: d, count: items.length, cover: items[0]?.image }
-}).filter((x) => x.count)
+/* Every photograph on the site, once: the projects first, then each
+   division's services. Each carries its division for the filter. */
+const PHOTOS = (() => {
+  const seen = new Set()
+  const out = []
+  const add = (p) => {
+    if (!p.image || seen.has(p.image)) return
+    seen.add(p.image)
+    out.push(p)
+  }
+  GALLERY.forEach((g) => add({ image: g.image, title: g.title, note: g.client, division: g.division }))
+  DIVISIONS.forEach((d) => d.offers.forEach((o) => add({ image: o.image, title: o.name, note: o.examples, division: d.id })))
+  return out
+})()
 
-const pad = (n) => String(n).padStart(2, '0')
+const COUNTS = Object.fromEntries(DIVISIONS.map((d) => [d.id, PHOTOS.filter((p) => p.division === d.id).length]))
 
-function Img({ name, sizes, eager = false }) {
+/* The viewer: one photograph large, with its caption; arrows step through
+   the photographs shown, Escape closes (the dialog's own behaviour). */
+function Viewer({ photos, index, onIndex, onClose }) {
+  const ref = useRef(null)
+  const open = index !== null
+  const photo = open ? photos[index] : null
+
+  useEffect(() => {
+    const d = ref.current
+    if (!d) return
+    if (open && !d.open) d.showModal()
+    if (!open && d.open) d.close()
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'ArrowRight') onIndex((index + 1) % photos.length)
+      if (e.key === 'ArrowLeft') onIndex((index - 1 + photos.length) % photos.length)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, index, photos.length, onIndex])
+
   return (
-    <img
-      src={imageSrc(name)}
-      srcSet={imageSrcSet(name)}
-      sizes={sizes}
-      alt=""
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-    />
-  )
-}
-
-/* Case studies: one large photograph with a navy caption, and the list beside
-   it. Pointing at, focusing or choosing a title brings its project forward. */
-function Featured() {
-  const [active, setActive] = useState(0)
-  const c = CASE_STUDIES[active]
-
-  return (
-    <div className="wk-feature">
-      <div className="wk-feature__stage" id="wk-feature-stage">
-        {CASE_STUDIES.map((cs, i) => (
-          <span key={cs.slug} className={`wk-feature__photo ${i === active ? 'is-on' : ''}`} aria-hidden="true">
-            <Img name={cs.image} sizes="(max-width: 900px) 100vw, 60vw" />
-          </span>
-        ))}
-        <div className="wk-feature__card" key={c.slug} aria-live="polite">
-          <p className="wk-feature__client">
-            <span>{c.client}</span>
-            <span className="wk-feature__divs">{c.divisions.map((id) => divisionById(id)?.label).filter(Boolean).join(', ')}</span>
-          </p>
-          <h3 className="wk-feature__title">{c.title}</h3>
-          <p className="wk-feature__sum">{c.summary}</p>
-          <ArrowLink to={`/case-studies/${c.slug}`} className="wk-feature__go">
-            Read the case study
-          </ArrowLink>
-        </div>
-      </div>
-
-      <ol className="wk-feature__list">
-        {CASE_STUDIES.map((cs, i) => (
-          <li key={cs.slug}>
-            <button
-              type="button"
-              className={`wk-feature__item ${i === active ? 'is-on' : ''}`}
-              aria-pressed={i === active}
-              aria-controls="wk-feature-stage"
-              onClick={() => setActive(i)}
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-            >
-              <span className="wk-feature__n">{pad(i + 1)}</span>
-              <span className="wk-feature__item-text">
-                <span className="wk-feature__item-title">{cs.title}</span>
-                <span className="wk-feature__item-client">{cs.client}</span>
-              </span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </div>
-  )
-}
-
-function WorkCard({ item, index, eager }) {
-  const to = item.caseStudy ? `/case-studies/${item.caseStudy}` : null
-  const division = divisionById(item.division)
-  const body = (
-    <>
-      <span className="wk-card__media">
-        <Img name={item.image} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 45vw, 380px" eager={eager} />
-        <span className="wk-card__veil" aria-hidden="true">
-          <span className="wk-card__veil-div">{division?.label}</span>
-          {to && (
-            <span className="wk-card__veil-go">
-              Read the case study <Icon name="arrow" size={14} />
+    <dialog
+      ref={ref}
+      className="viewer"
+      aria-label={photo ? photo.title : 'Photograph'}
+      onClose={onClose}
+      onClick={(e) => e.target === ref.current && onClose()}
+    >
+      {photo && (
+        <figure className="viewer__figure" key={photo.image}>
+          <img src={imageSrc(photo.image)} srcSet={imageSrcSet(photo.image)} sizes="(max-width: 900px) 100vw, 80vw" alt={photo.title} />
+          <figcaption className="viewer__caption">
+            <span className="viewer__title">{photo.title}</span>
+            <span className="viewer__note">
+              {photo.note}, {divisionById(photo.division)?.label}
             </span>
-          )}
-        </span>
-        {to && <span className="wk-card__tag">Case study</span>}
-      </span>
-      <span className="wk-card__text">
-        <span className="wk-card__title">{item.title}</span>
-        <span className="wk-card__client">{item.client}</span>
-      </span>
-    </>
-  )
-  return (
-    <li className="wk-card" style={{ '--i': index }}>
-      {to ? (
-        <Link to={to} className="wk-card__inner is-link">
-          {body}
-        </Link>
-      ) : (
-        <div className="wk-card__inner">{body}</div>
+            <span className="viewer__count">
+              {index + 1} of {photos.length}
+            </span>
+          </figcaption>
+        </figure>
       )}
-    </li>
+      <button type="button" className="viewer__btn viewer__btn--close" onClick={onClose} aria-label="Close">
+        <Icon name="close" size={18} />
+      </button>
+      <button type="button" className="viewer__btn viewer__btn--prev" onClick={() => onIndex((index - 1 + photos.length) % photos.length)} aria-label="Previous photograph">
+        <Icon name="chevron" size={18} />
+      </button>
+      <button type="button" className="viewer__btn viewer__btn--next" onClick={() => onIndex((index + 1) % photos.length)} aria-label="Next photograph">
+        <Icon name="chevron" size={18} />
+      </button>
+    </dialog>
   )
 }
 
 export default function Gallery() {
   const [filter, setFilter] = useState('all')
-  const archive = useRef(null)
-  const shown = filter === 'all' ? GALLERY : GALLERY.filter((g) => g.division === filter)
-
-  // From the opening's index: choose the division, then bring the archive into view.
-  const jumpTo = (id) => {
-    setFilter(id)
-    const el = archive.current
-    if (!el) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    // The heading's scroll margin keeps it clear of the fixed header.
-    const top = el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0)
-    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
-  }
+  const [index, setIndex] = useState(null)
+  const shown = filter === 'all' ? PHOTOS : PHOTOS.filter((p) => p.division === filter)
 
   return (
     <>
       <Seo
-        title="Our work since 1988"
+        title="Gallery"
         path="/gallery"
-        description="Printing, interiors, facility management, merchandise and events work for organisations in Islamabad and Rawalpindi, since 1988."
+        description="Photographs of Profile's work across printing, facility management, interiors, merchandise and events in Islamabad and Rawalpindi."
       />
-      <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Our work' }]} />
+      <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Gallery' }]} />
+      <PageHero lines={['The gallery.']} sub={`${PHOTOS.length} photographs from our five divisions. Choose one to see it large.`} className="page-hero--compact" />
 
-      {/* The opening, on paper: the title, then one photograph per division, each opening its work below. */}
-      <section className="wk-hero">
-        <div className="container">
-          <div className="wk-hero__head">
-            <LineReveal as="h1" className="wk-hero__title" lines={['Our work,', 'division by division.']} />
-            <Reveal as="p" delay={160} className="wk-hero__sub">
-              {GALLERY.length} projects, from annual reports to head-office fit-outs. Choose a division to see its work.
-            </Reveal>
-          </div>
-
-          <nav aria-label="Jump to a division's work">
-            <ol className="wk-hero__cols">
-              {INDEX.map(({ division: d, count, cover }, i) => (
-                <li key={d.id} className="wk-hero__col" style={{ '--i': i }}>
-                  <button type="button" className="wk-hero__room" onClick={() => jumpTo(d.id)}>
-                    <span className="wk-hero__media">
-                      <Img name={cover} sizes="(max-width: 900px) 60vw, 240px" eager />
-                    </span>
-                    <span className="wk-hero__label">
-                      <span className="wk-hero__room-n">{pad(i + 1)}</span>
-                      <span className="wk-hero__room-name">{d.label}</span>
-                      <span className="wk-hero__room-count">
-                        {count} {count === 1 ? 'project' : 'projects'}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </div>
-      </section>
-
-      <Section tone="white" className="wk-cases" aria-label="Case studies">
-        <header className="wk-cases__head">
-          <LineReveal as="h2" className="wk-cases__title" lines={['Told in full']} />
-          <Reveal as="p" delay={120} className="wk-cases__sub">
-            {CASE_STUDIES.length} projects with the whole story: what was asked, what we did and how it went.
-          </Reveal>
-        </header>
-        <Featured />
-      </Section>
-
-      <Section tone="paper" className="wk" aria-labelledby="wk-archive-title">
-        <header ref={archive} className="wk__head">
-          <h2 id="wk-archive-title" className="wk__title">
-            Every project
-          </h2>
-          <p className="wk__count" aria-live="polite">
-            Showing {shown.length} of {GALLERY.length}
-          </p>
-        </header>
-
-        <div className="wk__bar">
-          <div className="tabs wk__tabs" role="group" aria-label="Filter by division">
-            <button type="button" className={`tabs__btn ${filter === 'all' ? 'is-on' : ''}`} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
-              All work <span className="tabs__n">{GALLERY.length}</span>
+      <Section tone="white" className="gal" aria-label="Photographs">
+        <div className="tabs gal__tabs" role="group" aria-label="Filter by division">
+          <button type="button" className={`tabs__btn ${filter === 'all' ? 'is-on' : ''}`} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
+            All <span className="tabs__n">{PHOTOS.length}</span>
+          </button>
+          {DIVISIONS.map((d) => (
+            <button type="button" key={d.id} className={`tabs__btn ${filter === d.id ? 'is-on' : ''}`} aria-pressed={filter === d.id} onClick={() => setFilter(d.id)}>
+              {d.label} <span className="tabs__n">{COUNTS[d.id]}</span>
             </button>
-            {INDEX.map(({ division: d, count }) => (
-              <button
-                type="button"
-                key={d.id}
-                className={`tabs__btn ${filter === d.id ? 'is-on' : ''}`}
-                aria-pressed={filter === d.id}
-                onClick={() => setFilter(d.id)}
-              >
-                {d.label} <span className="tabs__n">{count}</span>
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
 
-        {/* Keyed by the filter, so a new choice deals its cards in one by one. */}
-        <ul className="wk-grid" key={filter}>
-          {shown.map((g, i) => (
-            <WorkCard key={g.id} item={g} index={i} eager={i < 3} />
+        {/* Keyed by the filter, so a new choice deals its photographs in. */}
+        <ul className="gal__grid" key={filter}>
+          {shown.map((p, i) => (
+            <li key={p.image} className="gal__item" style={{ '--i': Math.min(i, 12) }}>
+              <button type="button" className="gal__btn" onClick={() => setIndex(i)} aria-label={`${p.title}: view large`}>
+                <img src={imageSrc(p.image)} srcSet={imageSrcSet(p.image)} sizes="(max-width: 760px) 50vw, 30vw" alt="" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+                <span className="gal__cap" aria-hidden="true">
+                  <span className="gal__title">{p.title}</span>
+                  <span className="gal__div">{divisionById(p.division)?.label}</span>
+                </span>
+              </button>
+            </li>
           ))}
         </ul>
       </Section>
 
-      {/* The same quote request as the Contact page. */}
-      <QuoteSection />
+      <Viewer photos={shown} index={index} onIndex={setIndex} onClose={() => setIndex(null)} />
     </>
   )
 }

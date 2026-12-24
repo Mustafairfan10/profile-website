@@ -308,7 +308,7 @@ function SelectedWork() {
     <Section tone="white" className="picks">
       <header className="picks__head">
         <LineReveal as="h2" lines={['Selected work']} className="split-head__title" />
-        <ArrowLink to="/gallery">See all our work</ArrowLink>
+        <ArrowLink to="/our-work">See all our work</ArrowLink>
       </header>
 
       <div className="picks__grid">

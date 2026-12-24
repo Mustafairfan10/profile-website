@@ -2,43 +2,49 @@
 
 /* ---------- Header ---------- */
 
-/* At the top of the page the bar is navy, the logo and links in white; once
-   the page scrolls (or the phone menu opens over it) it turns to white paper
-   with the red logo and charcoal links. --bar-* carry the two states. */
+/* The bar is white paper on every page, the red logo in the centre and
+   charcoal links either side; once the page scrolls it lifts with a shadow. */
 .site-header {
-  --bar-link: var(--text-on-dark);
-  --bar-link-on: var(--soft-white);
-  --bar-burger: var(--soft-white);
-  --bar-link-hover: var(--white);
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  background: var(--navy);
-  transition:
-    background-color 300ms var(--ease),
-    box-shadow 300ms var(--ease);
-}
-
-.site-header.is-scrolled,
-.site-header.is-menu {
   --bar-link: var(--charcoal);
   --bar-link-on: var(--navy);
   --bar-burger: var(--navy);
   --bar-link-hover: var(--red);
+  position: sticky;
+  top: 0;
+  z-index: 60;
   background: var(--white);
+  transition: box-shadow 300ms var(--ease);
 }
 
-/* The header rules (brief §6.3): a fine red line over a silver hairline. */
+/* The header rule (brief §6.3), as torn paper: the white bar is ripped
+   along its foot, and a red sheet under it shows through with a ragged
+   edge of its own. Two passes of the same tear, one mirrored, so the edges
+   never line up. */
+.site-header::before,
 .site-header::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -3px;
-  height: 3px;
-  background:
-    linear-gradient(var(--red), var(--red)) top / 100% 2px no-repeat,
-    var(--metal-line) bottom / 100% 1px no-repeat;
+  pointer-events: none;
+  -webkit-mask: url('/images/torn-rule.svg') 0 0 / 100% 100% no-repeat;
+  mask: url('/images/torn-rule.svg') 0 0 / 100% 100% no-repeat;
+}
+
+/* The white paper's torn foot, over the red. */
+.site-header::before {
+  z-index: 1;
+  bottom: -9px;
+  height: 14px;
+  background: var(--white);
+  transform: scaleX(-1);
+}
+
+/* The red sheet beneath. */
+.site-header::after {
+  bottom: -15px;
+  height: 20px;
+  background: var(--red);
 }
 
 .site-header.is-scrolled {
@@ -56,39 +62,15 @@
   position: relative;
   flex: none;
   display: block;
-  width: 92px;
-}
-
-/* In the centre of the bar the logo is the anchor: a size up. */
-@media (min-width: 961px) {
-  .nav .site-header__logo {
-    width: 114px;
-  }
+  width: 72px;
 }
 
 .site-header__mark {
   display: block;
-  transition: opacity 300ms var(--ease);
-}
-
-/* The two logos share one place; only the one for the bar's colour shows. */
-.site-header__mark--color {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-
-.site-header:is(.is-scrolled, .is-menu) .site-header__mark--light {
-  opacity: 0;
-}
-
-.site-header:is(.is-scrolled, .is-menu) .site-header__mark--color {
-  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header,
-  .site-header__mark {
+  .site-header {
     transition: none;
   }
 }
@@ -153,35 +135,12 @@
   transition: color 200ms var(--ease);
 }
 
-.nav__link::after {
-  content: '';
-  position: absolute;
-  left: 13px;
-  right: 13px;
-  bottom: 3px;
-  height: 2px;
-  background: var(--red);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 300ms var(--ease);
-}
-
 .nav__link:hover {
   color: var(--bar-link-hover, var(--red));
 }
 
-/* On the navy bar, red type would sink: hover lights the link white and
-   draws the red underline instead. */
-.site-header:not(.is-scrolled, .is-menu) .nav__link:hover::after {
-  transform: scaleX(1);
-}
-
 .nav__link.is-active {
   color: var(--bar-link-on, var(--navy));
-}
-
-.nav__link.is-active::after {
-  transform: scaleX(1);
 }
 
 .nav-dd {
@@ -201,10 +160,10 @@
   position: absolute;
   top: calc(100% + 17px);
   left: -12px;
-  width: 270px;
+  width: 300px;
   padding: 8px;
   background: var(--soft-white);
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   border-top: 2px solid var(--red);
   box-shadow: var(--shadow-print);
   opacity: 0;
@@ -247,33 +206,41 @@
   padding: 0 12px;
   font-size: 15px;
   font-weight: 500;
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: none;
   transition:
     background-color 140ms var(--ease),
     color 140ms var(--ease);
 }
 
+/* The division names in capitals, as the client asked: lightly spaced. */
+.nav-dd__name {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .nav-dd__icon {
   flex: none;
-  color: var(--steel);
+  color: var(--ink-soft);
   transition: color 140ms var(--ease);
 }
 
 .nav-dd__item:hover,
 .nav-dd__item:focus-visible {
   background: var(--white);
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .nav-dd__item:hover .nav-dd__icon,
 .nav-dd__item:focus-visible .nav-dd__icon,
 .nav-dd__item.active .nav-dd__icon {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .nav-dd__item.active {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .nav-dd__item:focus-visible {
@@ -281,10 +248,40 @@
   outline-offset: -2px;
 }
 
+/* Under the divisions: every product, on its own rule. */
+.nav-dd__all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border-top: 1px solid var(--ink-line);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 140ms var(--ease);
+}
+
+.nav-dd__all svg {
+  color: var(--ink-accent);
+}
+
+.nav-dd__all:hover {
+  color: var(--ink-accent);
+}
+
+.nav-dd__all:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav-dd__panel,
   .nav-dd__item,
-  .nav-dd__icon {
+  .nav-dd__icon,
+  .nav-dd__all {
     transition: none;
   }
 
@@ -373,11 +370,11 @@
   border-bottom: 1px solid var(--line-soft);
   font-family: var(--serif);
   font-size: 28px;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .mobile-menu__list a.is-active {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .mobile-menu__num {
@@ -385,7 +382,7 @@
   font-family: var(--serif);
   font-size: 14px;
   font-style: italic;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .mobile-menu__label {
@@ -401,16 +398,16 @@
   border-bottom: 1px solid var(--line-soft);
   font-size: 16.5px;
   font-weight: 600;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 .mobile-menu__divs a.is-active,
 .mobile-menu__divs a:hover {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .mobile-menu__divs svg {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .mobile-menu__foot {
@@ -418,7 +415,7 @@
   gap: 12px;
   margin-top: 34px;
   font-size: 15.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .mobile-menu__foot .btn {
@@ -452,6 +449,152 @@
   100% {
     transform: scaleX(1);
     opacity: 0;
+  }
+}
+
+/* ---------- Page tear: the page being left is ripped in two ----------
+   A still copy of the old page sits over the new one. The rip opens from the
+   top down along a ragged line, paper fibre showing; then the halves curl
+   and fall away. Transform and opacity only. */
+
+.page-turn {
+  --tear-ms: 1050ms;
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1600px;
+}
+
+.page-turn__half {
+  position: absolute;
+  inset: 0;
+  /* Hinged at the foot of the tear, so the rip opens from the top. */
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  animation: var(--tear-ms) linear both;
+}
+
+.page-turn__half--l {
+  animation-name: page-tear-l;
+}
+
+.page-turn__half--r {
+  animation-name: page-tear-r;
+}
+
+.page-turn__fibre,
+.page-turn__face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The white core of the paper, showing along the rip. */
+.page-turn__fibre {
+  background: var(--soft-white);
+}
+
+.page-turn__face {
+  background: var(--navy);
+}
+
+.page-turn__half--l .page-turn__fibre {
+  clip-path: polygon(0 0, calc(50% - 0.0px) 0%, calc(50% - 0.7px) 1.25%, calc(50% + 0.4px) 2.5%, calc(50% + 2.6px) 3.75%, calc(50% - 3.8px) 5%, calc(50% - 7.3px) 6.25%, calc(50% - 2.7px) 7.5%, calc(50% - 1.6px) 8.75%, calc(50% - 4.6px) 10%, calc(50% - 6.4px) 11.25%, calc(50% - 3.9px) 12.5%, calc(50% - 3.0px) 13.75%, calc(50% - 3.0px) 15%, calc(50% - 3.8px) 16.25%, calc(50% - 2.1px) 17.5%, calc(50% - 3.5px) 18.75%, calc(50% - 5.1px) 20%, calc(50% - 1.9px) 21.25%, calc(50% - 3.2px) 22.5%, calc(50% - 0.9px) 23.75%, calc(50% + 2.7px) 25%, calc(50% - 0.7px) 26.25%, calc(50% - 3.0px) 27.5%, calc(50% - 0.1px) 28.75%, calc(50% - 5.8px) 30%, calc(50% - 2.8px) 31.25%, calc(50% - 3.0px) 32.5%, calc(50% + 2.6px) 33.75%, calc(50% + 6.7px) 35%, calc(50% + 7.0px) 36.25%, calc(50% + 1.4px) 37.5%, calc(50% + 7.1px) 38.75%, calc(50% + 5.0px) 40%, calc(50% + 8.2px) 41.25%, calc(50% + 7.0px) 42.5%, calc(50% + 6.7px) 43.75%, calc(50% + 6.4px) 45%, calc(50% + 2.8px) 46.25%, calc(50% + 1.7px) 47.5%, calc(50% + 6.3px) 48.75%, calc(50% - 1.6px) 50%, calc(50% + 0.8px) 51.25%, calc(50% + 0.2px) 52.5%, calc(50% + 2.6px) 53.75%, calc(50% + 2.5px) 55%, calc(50% + 2.5px) 56.25%, calc(50% + 3.3px) 57.5%, calc(50% + 6.8px) 58.75%, calc(50% + 5.7px) 60%, calc(50% + 10.2px) 61.25%, calc(50% + 12.7px) 62.5%, calc(50% + 11.9px) 63.75%, calc(50% + 15.9px) 65%, calc(50% + 18.1px) 66.25%, calc(50% + 19.7px) 67.5%, calc(50% + 19.8px) 68.75%, calc(50% + 19.5px) 70%, calc(50% + 21.2px) 71.25%, calc(50% + 23.5px) 72.5%, calc(50% + 17.8px) 73.75%, calc(50% + 16.4px) 75%, calc(50% + 19.4px) 76.25%, calc(50% + 19.1px) 77.5%, calc(50% + 20.4px) 78.75%, calc(50% + 21.2px) 80%, calc(50% + 23.2px) 81.25%, calc(50% + 22.2px) 82.5%, calc(50% + 19.4px) 83.75%, calc(50% + 16.9px) 85%, calc(50% + 19.2px) 86.25%, calc(50% + 14.9px) 87.5%, calc(50% + 21.1px) 88.75%, calc(50% + 16.3px) 90%, calc(50% + 16.3px) 91.25%, calc(50% + 19.4px) 92.5%, calc(50% + 18.6px) 93.75%, calc(50% + 19.5px) 95%, calc(50% + 17.1px) 96.25%, calc(50% + 20.6px) 97.5%, calc(50% + 16.8px) 98.75%, calc(50% + 14.4px) 100%, 0 100%);
+}
+
+.page-turn__half--l .page-turn__face {
+  clip-path: polygon(0 0, calc(50% - 4.9px) 0%, calc(50% - 3.9px) 1.25%, calc(50% - 5.7px) 2.5%, calc(50% - 5.1px) 3.75%, calc(50% - 7.9px) 5%, calc(50% - 11.2px) 6.25%, calc(50% - 8.7px) 7.5%, calc(50% - 6.6px) 8.75%, calc(50% - 8.1px) 10%, calc(50% - 10.0px) 11.25%, calc(50% - 7.1px) 12.5%, calc(50% - 8.7px) 13.75%, calc(50% - 10.0px) 15%, calc(50% - 9.8px) 16.25%, calc(50% - 10.0px) 17.5%, calc(50% - 8.2px) 18.75%, calc(50% - 11.3px) 20%, calc(50% - 6.6px) 21.25%, calc(50% - 7.1px) 22.5%, calc(50% - 5.9px) 23.75%, calc(50% - 4.6px) 25%, calc(50% - 5.5px) 26.25%, calc(50% - 10.0px) 27.5%, calc(50% - 7.3px) 28.75%, calc(50% - 9.7px) 30%, calc(50% - 6.6px) 31.25%, calc(50% - 6.2px) 32.5%, calc(50% - 4.6px) 33.75%, calc(50% - 1.0px) 35%, calc(50% + 1.9px) 36.25%, calc(50% - 1.9px) 37.5%, calc(50% + 1.9px) 38.75%, calc(50% + 1.0px) 40%, calc(50% + 1.4px) 41.25%, calc(50% + 1.3px) 42.5%, calc(50% - 0.1px) 43.75%, calc(50% - 1.5px) 45%, calc(50% - 2.6px) 46.25%, calc(50% - 4.7px) 47.5%, calc(50% - 1.7px) 48.75%, calc(50% - 5.0px) 50%, calc(50% - 3.8px) 51.25%, calc(50% - 3.6px) 52.5%, calc(50% - 5.4px) 53.75%, calc(50% - 4.9px) 55%, calc(50% - 2.5px) 56.25%, calc(50% - 2.6px) 57.5%, calc(50% + 1.8px) 58.75%, calc(50% + 1.4px) 60%, calc(50% + 6.1px) 61.25%, calc(50% + 5.2px) 62.5%, calc(50% + 6.6px) 63.75%, calc(50% + 11.4px) 65%, calc(50% + 10.3px) 66.25%, calc(50% + 13.4px) 67.5%, calc(50% + 15.5px) 68.75%, calc(50% + 16.4px) 70%, calc(50% + 14.6px) 71.25%, calc(50% + 16.4px) 72.5%, calc(50% + 12.4px) 73.75%, calc(50% + 10.4px) 75%, calc(50% + 11.6px) 76.25%, calc(50% + 12.3px) 77.5%, calc(50% + 14.2px) 78.75%, calc(50% + 16.3px) 80%, calc(50% + 17.4px) 81.25%, calc(50% + 14.9px) 82.5%, calc(50% + 11.7px) 83.75%, calc(50% + 12.1px) 85%, calc(50% + 13.6px) 86.25%, calc(50% + 11.3px) 87.5%, calc(50% + 15.8px) 88.75%, calc(50% + 13.0px) 90%, calc(50% + 12.9px) 91.25%, calc(50% + 14.4px) 92.5%, calc(50% + 12.2px) 93.75%, calc(50% + 12.0px) 95%, calc(50% + 13.0px) 96.25%, calc(50% + 12.8px) 97.5%, calc(50% + 9.6px) 98.75%, calc(50% + 7.6px) 100%, 0 100%);
+}
+
+.page-turn__half--r .page-turn__fibre {
+  clip-path: polygon(calc(50% - 9.8px) 0%, calc(50% - 7.1px) 1.25%, calc(50% - 11.9px) 2.5%, calc(50% - 12.9px) 3.75%, calc(50% - 12.1px) 5%, calc(50% - 15.1px) 6.25%, calc(50% - 14.7px) 7.5%, calc(50% - 11.6px) 8.75%, calc(50% - 11.7px) 10%, calc(50% - 13.6px) 11.25%, calc(50% - 10.2px) 12.5%, calc(50% - 14.5px) 13.75%, calc(50% - 16.9px) 15%, calc(50% - 15.8px) 16.25%, calc(50% - 17.9px) 17.5%, calc(50% - 12.9px) 18.75%, calc(50% - 17.4px) 20%, calc(50% - 11.2px) 21.25%, calc(50% - 11.1px) 22.5%, calc(50% - 10.8px) 23.75%, calc(50% - 12.0px) 25%, calc(50% - 10.3px) 26.25%, calc(50% - 17.0px) 27.5%, calc(50% - 14.5px) 28.75%, calc(50% - 13.6px) 30%, calc(50% - 10.3px) 31.25%, calc(50% - 9.4px) 32.5%, calc(50% - 11.8px) 33.75%, calc(50% - 8.6px) 35%, calc(50% - 3.3px) 36.25%, calc(50% - 5.3px) 37.5%, calc(50% - 3.4px) 38.75%, calc(50% - 3.0px) 40%, calc(50% - 5.4px) 41.25%, calc(50% - 4.3px) 42.5%, calc(50% - 6.9px) 43.75%, calc(50% - 9.4px) 45%, calc(50% - 8.1px) 46.25%, calc(50% - 11.1px) 47.5%, calc(50% - 9.7px) 48.75%, calc(50% - 8.3px) 50%, calc(50% - 8.5px) 51.25%, calc(50% - 7.5px) 52.5%, calc(50% - 13.4px) 53.75%, calc(50% - 12.2px) 55%, calc(50% - 7.4px) 56.25%, calc(50% - 8.4px) 57.5%, calc(50% - 3.3px) 58.75%, calc(50% - 2.9px) 60%, calc(50% + 1.9px) 61.25%, calc(50% - 2.3px) 62.5%, calc(50% + 1.2px) 63.75%, calc(50% + 6.9px) 65%, calc(50% + 2.5px) 66.25%, calc(50% + 7.2px) 67.5%, calc(50% + 11.2px) 68.75%, calc(50% + 13.4px) 70%, calc(50% + 7.9px) 71.25%, calc(50% + 9.3px) 72.5%, calc(50% + 7.1px) 73.75%, calc(50% + 4.4px) 75%, calc(50% + 3.9px) 76.25%, calc(50% + 5.5px) 77.5%, calc(50% + 8.0px) 78.75%, calc(50% + 11.3px) 80%, calc(50% + 11.7px) 81.25%, calc(50% + 7.7px) 82.5%, calc(50% + 3.9px) 83.75%, calc(50% + 7.3px) 85%, calc(50% + 8.0px) 86.25%, calc(50% + 7.7px) 87.5%, calc(50% + 10.5px) 88.75%, calc(50% + 9.7px) 90%, calc(50% + 9.5px) 91.25%, calc(50% + 9.3px) 92.5%, calc(50% + 5.7px) 93.75%, calc(50% + 4.4px) 95%, calc(50% + 9.0px) 96.25%, calc(50% + 5.0px) 97.5%, calc(50% + 2.4px) 98.75%, calc(50% + 0.8px) 100%, 100% 100%, 100% 0);
+}
+
+.page-turn__half--r .page-turn__face {
+  clip-path: polygon(calc(50% - 4.9px) 0%, calc(50% - 3.9px) 1.25%, calc(50% - 5.7px) 2.5%, calc(50% - 5.1px) 3.75%, calc(50% - 7.9px) 5%, calc(50% - 11.2px) 6.25%, calc(50% - 8.7px) 7.5%, calc(50% - 6.6px) 8.75%, calc(50% - 8.1px) 10%, calc(50% - 10.0px) 11.25%, calc(50% - 7.1px) 12.5%, calc(50% - 8.7px) 13.75%, calc(50% - 10.0px) 15%, calc(50% - 9.8px) 16.25%, calc(50% - 10.0px) 17.5%, calc(50% - 8.2px) 18.75%, calc(50% - 11.3px) 20%, calc(50% - 6.6px) 21.25%, calc(50% - 7.1px) 22.5%, calc(50% - 5.9px) 23.75%, calc(50% - 4.6px) 25%, calc(50% - 5.5px) 26.25%, calc(50% - 10.0px) 27.5%, calc(50% - 7.3px) 28.75%, calc(50% - 9.7px) 30%, calc(50% - 6.6px) 31.25%, calc(50% - 6.2px) 32.5%, calc(50% - 4.6px) 33.75%, calc(50% - 1.0px) 35%, calc(50% + 1.9px) 36.25%, calc(50% - 1.9px) 37.5%, calc(50% + 1.9px) 38.75%, calc(50% + 1.0px) 40%, calc(50% + 1.4px) 41.25%, calc(50% + 1.3px) 42.5%, calc(50% - 0.1px) 43.75%, calc(50% - 1.5px) 45%, calc(50% - 2.6px) 46.25%, calc(50% - 4.7px) 47.5%, calc(50% - 1.7px) 48.75%, calc(50% - 5.0px) 50%, calc(50% - 3.8px) 51.25%, calc(50% - 3.6px) 52.5%, calc(50% - 5.4px) 53.75%, calc(50% - 4.9px) 55%, calc(50% - 2.5px) 56.25%, calc(50% - 2.6px) 57.5%, calc(50% + 1.8px) 58.75%, calc(50% + 1.4px) 60%, calc(50% + 6.1px) 61.25%, calc(50% + 5.2px) 62.5%, calc(50% + 6.6px) 63.75%, calc(50% + 11.4px) 65%, calc(50% + 10.3px) 66.25%, calc(50% + 13.4px) 67.5%, calc(50% + 15.5px) 68.75%, calc(50% + 16.4px) 70%, calc(50% + 14.6px) 71.25%, calc(50% + 16.4px) 72.5%, calc(50% + 12.4px) 73.75%, calc(50% + 10.4px) 75%, calc(50% + 11.6px) 76.25%, calc(50% + 12.3px) 77.5%, calc(50% + 14.2px) 78.75%, calc(50% + 16.3px) 80%, calc(50% + 17.4px) 81.25%, calc(50% + 14.9px) 82.5%, calc(50% + 11.7px) 83.75%, calc(50% + 12.1px) 85%, calc(50% + 13.6px) 86.25%, calc(50% + 11.3px) 87.5%, calc(50% + 15.8px) 88.75%, calc(50% + 13.0px) 90%, calc(50% + 12.9px) 91.25%, calc(50% + 14.4px) 92.5%, calc(50% + 12.2px) 93.75%, calc(50% + 12.0px) 95%, calc(50% + 13.0px) 96.25%, calc(50% + 12.8px) 97.5%, calc(50% + 9.6px) 98.75%, calc(50% + 7.6px) 100%, 100% 100%, 100% 0);
+}
+
+.page-turn__page {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+/* The copy is a still: nothing in it plays again. */
+.page-turn__page *,
+.page-turn__page *::before,
+.page-turn__page *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Each half dims a little as it lifts away from the light. */
+.page-turn__face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  animation: page-tear-dim var(--tear-ms) linear both;
+}
+
+.page-turn__half--l .page-turn__face::after {
+  background: linear-gradient(90deg, transparent 15%, var(--cast-print) 50%);
+}
+
+.page-turn__half--r .page-turn__face::after {
+  background: linear-gradient(270deg, transparent 15%, var(--cast-print) 50%);
+}
+
+@keyframes page-tear-l {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.3, 1);
+  }
+  32% {
+    transform: translate3d(-4px, 0, 0) rotate(-1.8deg) rotateY(0deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-16%, 62%, 0) rotate(-13deg) rotateY(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes page-tear-r {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) rotateY(0deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.3, 1);
+  }
+  36% {
+    transform: translate3d(4px, 0, 0) rotate(1.6deg) rotateY(0deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(15%, 66%, 0) rotate(11deg) rotateY(22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes page-tear-dim {
+  0%,
+  32% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
 
@@ -502,10 +645,28 @@
   padding-block: var(--section-pad);
 }
 
+/* Where one band meets the next there is no ruled edge: navy on both sides
+   and a ragged rip between them, a thread of paper fibre over its shadow.
+   The rip sits in a transparent top border pulled up over the band above,
+   so nothing below it moves. */
+:is(.site-main, .vibe) > :is(section, article) ~ section {
+  --seam-h: 20px;
+  position: relative;
+  margin-top: calc(var(--seam-h) * -1);
+  border-top: var(--seam-h) solid transparent;
+  border-image: url('/images/torn-seam.svg') 100% 0 0 / var(--seam-h) 0 0 / 0 stretch;
+}
+
+@media (max-width: 760px) {
+  :is(.site-main, .vibe) > :is(section, article) ~ section {
+    --seam-h: 14px;
+  }
+}
+
 /* Three grounds, in the brief's ratio: soft white (most of the page),
    paper for the reading chapters, navy for the frame. */
 .section--white {
-  background: var(--grain), var(--soft-white);
+  background: var(--pinstripe-soft), var(--navy);
 }
 
 /* Charcoal: the working chapter (how we work), between paper and navy. */
@@ -528,7 +689,7 @@
 }
 
 .section--paper {
-  background: var(--grain), var(--paper-gradient);
+  background: var(--pinstripe-soft), var(--navy);
 }
 
 .section--navy {
@@ -539,18 +700,6 @@
 .section--navy h2,
 .section--navy h3 {
   color: var(--head-on-dark);
-}
-
-/* Navy chapters open with the header's red and silver rule. */
-.section--navy::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(var(--red) 0 2px, var(--silver) 2px 3px);
-  opacity: 0.85;
 }
 
 /* Chapter numeral, set on the thread like a page number in the margin. */
@@ -564,17 +713,17 @@
   font-size: 13px;
   font-style: italic;
   line-height: 1;
-  color: var(--steel);
+  color: var(--ink-soft);
   transform: translateX(-50%);
   transition: color 600ms var(--ease);
 }
 
 .section--white .chapter-marker {
-  background: var(--soft-white);
+  background: var(--navy);
 }
 
 .section--paper .chapter-marker {
-  background: var(--paper);
+  background: var(--navy);
 }
 
 .section--navy .chapter-marker {
@@ -583,7 +732,7 @@
 }
 
 .section.is-inked .chapter-marker {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .section--navy.is-inked .chapter-marker {
@@ -612,7 +761,7 @@
   max-width: 60ch;
   margin-top: 18px;
   font-size: 18px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .section-head--center .section-head__sub {
@@ -625,21 +774,12 @@
 
 /* ---------- Footer ---------- */
 
+/* The footer is white paper on every page, like the header. */
 .site-footer {
   position: relative;
-  padding: 64px 0 24px;
-  background: var(--pinstripe);
-  color: var(--text-on-dark);
-}
-
-.site-footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(var(--red) 0 2px, var(--silver) 2px 3px);
+  padding: 56px 0 0;
+  background: var(--grain), var(--white);
+  color: var(--ink-body);
 }
 
 .footer-cta {
@@ -647,18 +787,18 @@
   justify-items: center;
   gap: 20px;
   padding-bottom: 40px;
-  border-bottom: 1px solid var(--navy-border);
+  border-bottom: 1px solid var(--ink-line);
   text-align: center;
 }
 
 .footer-cta__title {
   font-size: 40px;
   line-height: 1.1;
-  color: var(--head-on-dark);
+  color: var(--ink);
 }
 
 .footer-cta__stop {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .footer-cta__actions {
@@ -674,7 +814,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 32px;
-  padding: 40px 0;
+  padding: 40px 0 32px;
   text-align: left;
 }
 
@@ -730,9 +870,9 @@
   width: 40px;
   height: 40px;
   overflow: hidden;
-  border: 1px solid var(--steel);
+  border: 1px solid var(--ink-line);
   border-radius: 50%;
-  color: var(--silver);
+  color: var(--ink);
   isolation: isolate;
   transition:
     border-color 220ms var(--ease),
@@ -763,7 +903,7 @@
 }
 
 .socials a:focus-visible {
-  outline: 2px solid var(--soft-white);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
   transition: none;
 }
@@ -772,7 +912,7 @@
   margin-bottom: 14px;
   font-family: var(--serif);
   font-size: 17px;
-  color: var(--head-on-dark);
+  color: var(--ink);
 }
 
 .footer-links li {
@@ -785,7 +925,7 @@
 }
 
 .footer-links a:hover {
-  color: var(--head-on-dark);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--red);
   text-underline-offset: 4px;
@@ -804,12 +944,12 @@
   align-items: start;
 }
 
-/* Plain line icons in silver: red sinks into the navy, silver reads. */
+/* Plain line icons in red on the white paper. */
 .footer-links--contact svg {
   width: 18px;
   height: 18px;
   margin-top: 3px;
-  color: var(--silver);
+  color: var(--ink-accent);
 }
 
 .footer-links--contact svg * {
@@ -822,10 +962,10 @@
   align-items: center;
   /* Edge to edge, on the same lines as the columns above. */
   justify-content: space-between;
-  gap: 6px 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--navy-border);
-  font-size: 14px;
+  gap: 2px 28px;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--ink-line);
+  font-size: 13.5px;
   text-align: left;
 }
 
@@ -839,18 +979,18 @@
 .footer-legal a,
 .footer-legal__btn {
   display: inline-block;
-  padding: 6px 0;
+  padding: 3px 0;
   border: 0;
   background: none;
   font: inherit;
-  color: var(--silver);
+  color: var(--ink-muted);
   cursor: pointer;
 }
 
 .footer-copy,
 .footer-credit {
   margin: 0;
-  color: var(--steel);
+  color: var(--ink-muted);
 }
 
 /* Copyright and credit read together on the left; the legal links sit on the
@@ -876,7 +1016,7 @@
 
 .footer-credit a {
   font-weight: 600;
-  color: var(--soft-white);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--red);
   text-underline-offset: 4px;
@@ -884,7 +1024,7 @@
 
 .footer-bottom a:hover,
 .footer-legal__btn:hover {
-  color: var(--soft-white);
+  color: var(--ink-accent);
 }
 
 .footer-legal a:focus-visible,
@@ -917,7 +1057,7 @@
   border: 1px solid var(--silver);
   border-radius: 50%;
   background: var(--white);
-  color: var(--navy);
+  color: var(--ink);
   box-shadow: var(--shadow-lift);
   cursor: pointer;
   opacity: 0;
@@ -991,11 +1131,6 @@
     font-size: 14px;
   }
 
-  .nav__link::after {
-    left: 9px;
-    right: 9px;
-  }
-
   .nav__side--l {
     margin-left: -9px;
   }
@@ -1028,11 +1163,6 @@
 }
 
 @media (max-width: 760px) {
-  .site-header__logo,
-  .site-header.is-scrolled .site-header__logo {
-    width: 80px;
-  }
-
   /* The phone gutter is too narrow for margin numerals; the thread stays. */
   .chapter-marker {
     display: none;
@@ -1098,7 +1228,7 @@
     grid-template-columns: 1fr 1fr 1.3fr;
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--white);
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--ink-line);
     box-shadow: var(--shadow-bar-up);
   }
 
@@ -1110,7 +1240,7 @@
     min-height: 58px;
     font-size: 14.5px;
     font-weight: 600;
-    color: var(--navy);
+    color: var(--ink);
   }
 
   .mobile-bar a + a {
@@ -1118,7 +1248,7 @@
   }
 
   .mobile-bar svg {
-    color: var(--red);
+    color: var(--ink-accent);
   }
 
   .mobile-bar .mobile-bar__quote {
@@ -1168,17 +1298,17 @@
 .page-loader__title {
   font-family: var(--serif);
   font-size: var(--fs-h3);
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .page-loader__text {
   max-width: 44ch;
   font-size: 16px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .page-loader__text a {
-  color: var(--red);
+  color: var(--ink-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1213,11 +1343,11 @@
   gap: 16px;
   width: min(440px, calc(100% - 48px));
   padding: 22px 24px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   border-top: 3px solid var(--red);
   border-radius: 12px;
   background: var(--grain), var(--white);
-  color: var(--charcoal);
+  color: var(--ink-body);
   box-shadow: var(--shadow-lift);
   animation: cookie-in 360ms var(--ease-out) both;
 }
@@ -1229,7 +1359,7 @@
 }
 
 .cookie__text a {
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--red);
   text-underline-offset: 3px;
@@ -1282,23 +1412,14 @@
   }
 }
 
-/* ---------- Torn pages ----------
-   Where the ground changes (paper to navy, navy to paper, charcoal), the lower
-   sheet is torn along its top edge and laid over the one above: a ragged edge
-   with a pale band of paper fibre, as if ripped from a ledger. The tear sits
-   in a transparent top border, so content does not move. */
-.hero + :is(.clientele, .ticker),
-.page-hero + .section,
-.dhero.press + .section,
-.ct-desk + .section,
-.dhero.shelf + .section,
-.section--navy + .section:not(.section--navy),
-.section--charcoal + .section:not(.section--charcoal),
-.section:not(.section--navy, .section--charcoal) + .section--navy,
-.section:not(.section--navy, .section--charcoal) + .section--charcoal,
+/* ---------- Torn page ----------
+   Where the navy page meets the white footer, the footer is torn along its
+   top edge and laid over the page: a ragged edge with a pale band of paper
+   fibre, as if ripped from a ledger. The tear sits in a transparent top
+   border, so content does not move. */
 .site-main + .site-footer {
-  --tear: url('/images/torn-a.svg');
-  --tear-rim: url('/images/torn-a-rim.svg');
+  --tear: url('/images/torn-b.svg');
+  --tear-rim: url('/images/torn-b-rim.svg');
   --tear-h: 24px;
   position: relative;
   z-index: 1;
@@ -1312,50 +1433,7 @@
     linear-gradient(var(--mask-solid) 0 0) 0 var(--tear-h) / 100% calc(100% - var(--tear-h)) no-repeat;
 }
 
-/* Dark sheets tear on a different line from light ones. */
-.ct-desk + .section,
-.section:not(.section--navy, .section--charcoal) + .section--navy,
-.section:not(.section--navy, .section--charcoal) + .section--charcoal,
-.site-main + .site-footer {
-  --tear: url('/images/torn-b.svg');
-  --tear-rim: url('/images/torn-b-rim.svg');
-}
-
-/* The fibre band: the paper's pale core, showing along the tear. */
-.hero + :is(.clientele, .ticker)::before,
-.page-hero + .section::before,
-.dhero.press + .section::before,
-.ct-desk + .section::before,
-.dhero.shelf + .section::before,
-.section--navy + .section:not(.section--navy)::before,
-.section--charcoal + .section:not(.section--charcoal)::before,
-.section:not(.section--navy, .section--charcoal) + .section--navy::before,
-.section:not(.section--navy, .section--charcoal) + .section--charcoal::before,
-.site-main + .site-footer::before {
-  content: '';
-  position: absolute;
-  top: calc(var(--tear-h) * -1);
-  left: 0;
-  right: 0;
-  z-index: 2;
-  height: var(--tear-h);
-  background: var(--white);
-  opacity: 1;
-  pointer-events: none;
-  -webkit-mask: var(--tear-rim) 0 0 / 100% 100% no-repeat;
-  mask: var(--tear-rim) 0 0 / 100% 100% no-repeat;
-}
-
 @media (max-width: 760px) {
-  .hero + :is(.clientele, .ticker),
-  .page-hero + .section,
-  .dhero.press + .section,
-  .ct-desk + .section,
-  .dhero.shelf + .section,
-  .section--navy + .section:not(.section--navy),
-  .section--charcoal + .section:not(.section--charcoal),
-  .section:not(.section--navy, .section--charcoal) + .section--navy,
-  .section:not(.section--navy, .section--charcoal) + .section--charcoal,
   .site-main + .site-footer {
     --tear-h: 16px;
   }

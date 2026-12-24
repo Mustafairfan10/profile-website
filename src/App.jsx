@@ -6,7 +6,9 @@ import Home from './pages/Home'
 // Inner pages are split into their own chunks so the home page loads fast.
 const About = lazy(() => import('./pages/About'))
 const Division = lazy(() => import('./pages/Division'))
+const OurWork = lazy(() => import('./pages/OurWork'))
 const Gallery = lazy(() => import('./pages/Gallery'))
+const Team = lazy(() => import('./pages/Team'))
 const CaseStudy = lazy(() => import('./pages/CaseStudy'))
 const Products = lazy(() => import('./pages/Products'))
 const Contact = lazy(() => import('./pages/Contact'))
@@ -25,7 +27,9 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="divisions/:slug" element={<Division />} />
+          <Route path="our-work" element={<OurWork />} />
           <Route path="gallery" element={<Gallery />} />
+          <Route path="team" element={<Team />} />
           <Route path="case-studies/:slug" element={<CaseStudy />} />
           <Route path="products" element={<Products />} />
           <Route path="products/:category" element={<Products />} />

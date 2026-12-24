@@ -13,13 +13,13 @@
 .hero {
   position: relative;
   padding: 24px 0 0;
-  background: var(--soft-white);
-  color: var(--charcoal);
+  background: var(--pinstripe-soft), var(--navy-gradient);
+  color: var(--ink-body);
   overflow: hidden;
 }
 
 .hero h1 {
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .hero {
@@ -62,13 +62,13 @@
   margin-top: clamp(14px, 2.6vh, 24px);
   font-size: 18.5px;
   line-height: 1.65;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 /* The promise in the line: set in navy, a weight up. */
 .hero__sub strong {
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .hero__actions {
@@ -88,7 +88,7 @@
   font-family: var(--serif);
   font-size: 15px;
   font-style: italic;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .hero__hint svg {
@@ -124,19 +124,21 @@
   grid-template-columns: 30px minmax(0, 1fr);
   align-items: baseline;
   padding: 9px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
   font-family: var(--sans);
-  font-size: 16px;
-  font-weight: 500;
+  /* Capitals, set as the division names are in the menu. */
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   line-height: 1.35;
-  white-space: nowrap;
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: none;
   transition: color 200ms var(--ease);
 }
 
 .hero__room:hover {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .hero__room:focus-visible {
@@ -147,7 +149,7 @@
 .hero__room-n {
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 /* ---------- Hero: the wall (HeroWall.jsx) ----------
@@ -287,27 +289,27 @@
 .wall__n {
   font-family: var(--serif);
   font-size: 15px;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .wall__label {
   font-family: var(--serif);
   font-size: 20px;
   line-height: 1.22;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .wall__short {
   font-size: 14px;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .wall__go {
   position: absolute;
   right: 16px;
   bottom: 16px;
-  color: var(--red);
+  color: var(--ink-accent);
   transition: translate 200ms var(--ease);
 }
 
@@ -1025,7 +1027,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: clamp(34px, 4.4vw, 54px);
   font-weight: 500;
   line-height: 1.1;
-  color: var(--navy);
+  color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -1035,7 +1037,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   max-width: 480px;
   font-size: 17px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .split-head__aside {
@@ -1061,7 +1063,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: 32px;
   font-weight: 500;
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .section.division-shop {
@@ -1076,8 +1078,8 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
    Same ground as the enquiry below it. */
 .ticker {
   padding: 56px 0 0;
-  background: var(--grain), var(--soft-white);
   overflow: hidden;
+  background: var(--pinstripe-soft), var(--navy);
 }
 
 /* The heading over the two rows, centred between short red rules (as the
@@ -1091,7 +1093,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: clamp(19px, 2vw, 24px);
   line-height: 1.3;
   text-align: center;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .ticker__title::before,
@@ -1170,13 +1172,13 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: 17px;
   line-height: 1.3;
   text-align: center;
-  color: var(--steel);
+  color: var(--ink-soft);
 }
 
 .plate--named .plate__name {
   font-size: 22px;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 @keyframes ticker-left {
@@ -1229,8 +1231,8 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 
 .clientele {
   padding: 30px 0;
-  background: var(--grain), var(--soft-white);
-  border-bottom: 1px solid var(--line);
+  background: var(--pinstripe-soft), var(--navy-card);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .clientele__inner {
@@ -1249,7 +1251,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: 18px;
   font-weight: 500;
   line-height: 1.35;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 /* A slow marquee: the names drift left and loop. */
@@ -1280,12 +1282,12 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 22px;
   white-space: nowrap;
-  color: var(--steel);
+  color: var(--ink-soft);
 }
 
 .clientele__list li.is-logo {
   font-weight: 700;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 @keyframes marquee {
@@ -1329,7 +1331,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 }
 
 .biz__row {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .biz__link {
@@ -1338,7 +1340,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   align-items: center;
   gap: 32px;
   padding: 26px 8px;
-  color: var(--charcoal);
+  color: var(--ink-body);
   text-decoration: none;
   transition: background-color 200ms var(--ease);
 }
@@ -1354,7 +1356,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   background:
     linear-gradient(var(--white), var(--white)) padding-box,
     var(--metal) border-box;
-  color: var(--navy);
+  color: var(--ink);
   transition: color 200ms var(--ease);
 }
 
@@ -1382,13 +1384,13 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 28px;
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .biz__text {
   font-size: 16px;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .biz__offers {
@@ -1401,7 +1403,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   padding-left: 16px;
   font-size: 15px;
   line-height: 1.45;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 .biz__offer::before {
@@ -1421,7 +1423,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   height: 52px;
   border: 1px solid var(--silver);
   border-radius: 50%;
-  color: var(--navy);
+  color: var(--ink);
   transition: background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
 }
 
@@ -1430,7 +1432,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 }
 
 .biz__link:hover .biz__num {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .biz__link:hover .biz__go {
@@ -1470,12 +1472,12 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   margin: 18px 0 28px;
   font-size: 16.5px;
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .finder__tabs {
   display: grid;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
 }
 
 .finder__tab {
@@ -1486,7 +1488,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   width: 100%;
   padding: 16px 14px 16px 18px;
   border: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
   background: transparent;
   font: inherit;
   text-align: left;
@@ -1510,18 +1512,18 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   grid-row: span 2;
   align-self: center;
   display: grid;
-  color: var(--steel);
+  color: var(--ink-soft);
 }
 
 .finder__tab-name {
   font-size: 16.5px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .finder__tab-count {
   font-size: 13.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .finder__tab:hover {
@@ -1558,7 +1560,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   gap: 12px 24px;
   padding-bottom: 20px;
   margin-bottom: 28px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .finder__panel-title {
@@ -1567,7 +1569,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: 28px;
   font-weight: 500;
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .finder__items {
@@ -1661,7 +1663,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 56px;
   line-height: 1;
-  color: var(--steel);
+  color: var(--ink-soft);
 }
 
 .howwe__title {
@@ -1707,7 +1709,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 
 .picks__lead-link,
 .picks__entry-link {
-  color: var(--charcoal);
+  color: var(--ink-body);
   text-decoration: none;
 }
 
@@ -1733,21 +1735,21 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .picks__client {
   font-size: 14px;
   font-weight: 700;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .picks__lead-title {
   font-family: var(--serif);
   font-size: clamp(28px, 3vw, 38px);
   line-height: 1.15;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .picks__summary {
   max-width: 56ch;
   font-size: 17px;
   line-height: 1.65;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .picks__more {
@@ -1760,11 +1762,11 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   border-bottom: 1px solid var(--red);
   font-size: 15.5px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .picks__more svg {
-  color: var(--red);
+  color: var(--ink-accent);
   transition: translate 200ms var(--ease);
 }
 
@@ -1776,7 +1778,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 }
 
 .picks__entry {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .picks__entry:first-child .picks__entry-link {
@@ -1813,7 +1815,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 22px;
   line-height: 1.25;
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-color: transparent;
   text-underline-offset: 5px;
@@ -1823,7 +1825,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .picks__divs {
   font-size: 14px;
   line-height: 1.5;
-  color: var(--steel);
+  color: var(--ink-soft);
 }
 
 .picks__lead-link:hover img,
@@ -1893,7 +1895,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   max-width: 560px;
   font-size: 17.5px;
   line-height: 1.7;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 /* The path from the first press to today, along one line. */
@@ -1932,7 +1934,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   display: block;
   font-family: var(--serif);
   font-size: 22px;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .story2__what {
@@ -1940,7 +1942,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   margin-top: 6px;
   font-size: 14.5px;
   line-height: 1.45;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* ---------- Responsive: home sections ---------- */
@@ -2141,12 +2143,12 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .lead__text {
   max-width: 44ch;
   margin-top: 20px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .lead__direct {
   margin-top: 34px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
 }
 
 .lead__direct a,
@@ -2158,23 +2160,23 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   border-bottom: 1px solid var(--line-soft);
   font-size: 16.5px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .lead__direct a:hover {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .lead__direct svg {
   flex: none;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .lead__direct small {
   display: block;
   font-size: 14px;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .lead__sign {
@@ -2184,12 +2186,12 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .lead__sign .script {
   display: block;
   font-size: 24px;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .lead__sign small {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* The form card: white paper under a red rule, a header line, then three
@@ -2215,19 +2217,19 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   justify-content: space-between;
   gap: 4px 20px;
   padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .lead__head-title {
   font-family: var(--serif);
   font-size: 22px;
   line-height: 1.25;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .lead__head-note {
   font-size: 14px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .lead__part {
@@ -2249,7 +2251,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--sans);
   font-size: 15px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .lead__legend {
@@ -2269,13 +2271,13 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 13px;
   font-weight: 400;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .lead__optional {
   font-size: 13px;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .lead__send {
@@ -2309,7 +2311,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .quick__text {
   max-width: 40ch;
   margin-top: 14px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .quick__direct {
@@ -2325,13 +2327,13 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   gap: 8px;
   min-height: 44px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: none;
   transition: color 160ms var(--ease);
 }
 
 .quick__direct a:hover {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .quick__direct a:focus-visible {
@@ -2340,7 +2342,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 }
 
 .quick__direct svg {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 /* The form on a sheet of white stock, hung by its top edge. */
@@ -2459,14 +2461,14 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
    the name; a picked tile turns navy under a red line. */
 .chips--icons legend {
   font-size: 14px;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 .chips--icons .chips__row {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
 }
 
 .chips--icons .chip {
@@ -2481,11 +2483,11 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   background: transparent;
   font-size: 14px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .chips--icons .chip + .chip {
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--ink-line);
 }
 
 .chips--icons .chip::before {
@@ -2506,7 +2508,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 }
 
 .chips--icons .chip__icon {
-  color: var(--red);
+  color: var(--ink-accent);
   transition: color 200ms var(--ease);
 }
 
@@ -2564,11 +2566,11 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .quick__note {
   margin-top: -4px;
   font-size: 13.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .quick__note a {
-  color: var(--navy);
+  color: var(--ink);
   text-underline-offset: 3px;
 }
 
@@ -2632,8 +2634,8 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   }
 
   .chips--icons .chip {
-    border-right: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--ink-line);
+    border-bottom: 1px solid var(--ink-line);
   }
 
   .chips--icons .chips__row {
@@ -2853,7 +2855,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   height: 100%;
   padding: 4% 4% 0;
   background: var(--white);
-  color: var(--navy);
+  color: var(--ink);
   text-decoration: none;
   box-shadow: 0 1px 0 var(--navy-ghost), 0 22px 40px -18px rgba(5, 10, 20, 0.7);
 }
@@ -2895,7 +2897,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .deck__cat {
   font-family: var(--sans);
   font-size: 12px;
-  color: var(--steel);
+  color: var(--ink-soft);
 }
 
 .deck__name {
@@ -3030,7 +3032,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .mini-story dt {
   font-size: 16px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .mini-story dt span {
@@ -3038,13 +3040,13 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .mini-story dd {
   margin-top: 6px;
   font-size: 16px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .divisions--more .dindex {
@@ -3057,14 +3059,14 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 15px;
   font-style: italic;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .letter__salutation {
   margin-top: 20px;
   font-family: var(--serif);
   font-size: 21px;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .letter__p {
@@ -3072,27 +3074,27 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 17px;
   line-height: 1.85;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 .letter__signoff {
   margin-top: 30px;
   font-family: var(--serif);
   font-style: italic;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .letter__signature {
   margin-top: 4px;
   font-size: 30px;
   line-height: 1.1;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .letter__role {
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* ---------- Products ---------- */
@@ -3110,8 +3112,8 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   justify-content: space-between;
   gap: 24px;
   padding-top: 8px;
-  background: var(--soft-white);
-  border-bottom: 1px solid var(--line);
+  background: var(--navy);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .shop__tabs {
@@ -3135,7 +3137,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: 15.5px;
   font-weight: 600;
   white-space: nowrap;
-  color: var(--muted);
+  color: var(--ink-muted);
   transition:
     color 200ms var(--ease),
     border-color 200ms var(--ease);
@@ -3146,15 +3148,15 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: 12.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--steel);
+  color: var(--ink-soft);
 }
 
 .shop__tab:hover {
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .shop__tab.is-on {
-  color: var(--navy);
+  color: var(--ink);
   border-bottom-color: var(--red);
 }
 
@@ -3173,13 +3175,13 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   padding-left: 14px;
   border-left: 2px solid var(--red);
   font-size: 15.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .shop__guess strong {
   font-family: var(--serif);
   font-weight: 400;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .shop__guess-use {
@@ -3189,7 +3191,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font: inherit;
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--red);
+  color: var(--ink-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
@@ -3220,11 +3222,11 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   gap: 8px;
   min-height: 40px;
   padding: 6px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-line);
   background: var(--white);
   font-size: 14.5px;
   white-space: nowrap;
-  color: var(--charcoal);
+  color: var(--ink-body);
   transition:
     border-color 200ms var(--ease),
     background-color 200ms var(--ease),
@@ -3257,7 +3259,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 
 .shop__count {
   font-size: 14.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .products {
@@ -3316,7 +3318,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   width: 36px;
   height: 36px;
   background: var(--soft-white);
-  color: var(--navy);
+  color: var(--ink);
   opacity: 0;
   translate: 0 -4px;
   transition:
@@ -3349,12 +3351,12 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: 16.5px;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .product__spec {
   font-size: 14.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .product__cta {
@@ -3365,7 +3367,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   background: linear-gradient(var(--red), var(--red)) 0 calc(100% - 6px) / 0 1px no-repeat;
   font-size: 14.5px;
   font-weight: 600;
-  color: var(--red);
+  color: var(--ink-accent);
   cursor: pointer;
   transition: background-size 260ms var(--ease-out);
 }
@@ -3401,7 +3403,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   flex-wrap: wrap;
   gap: 4px 28px;
   margin-bottom: 48px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 .tabs__btn {
@@ -3415,7 +3417,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   background: none;
   font-size: 15px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--ink-muted);
   white-space: nowrap;
   cursor: pointer;
   transition: color 160ms var(--ease);
@@ -3438,15 +3440,15 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: 12.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--steel);
+  color: var(--ink-soft);
 }
 
 .tabs__btn:hover {
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .tabs__btn.is-on {
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .tabs__btn.is-on::after {
@@ -3464,7 +3466,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 
 .wk-hero {
   padding: 56px 0 88px;
-  background: var(--grain), var(--paper-gradient);
+  background: var(--pinstripe-soft), var(--navy-gradient);
 }
 
 .wk-hero__head {
@@ -3478,7 +3480,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .wk-hero__title {
   font-size: clamp(38px, 4.2vw, 56px);
   line-height: 1.08;
-  color: var(--navy);
+  color: var(--ink);
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -3493,7 +3495,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 18px;
   line-height: 1.7;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 .wk-hero__sub::before {
@@ -3558,7 +3560,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   column-gap: 10px;
   row-gap: 2px;
   padding: 14px 14px 16px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
   background: var(--white);
 }
 
@@ -3581,7 +3583,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
-  color: var(--red);
+  color: var(--ink-accent);
   transition: color 300ms var(--ease);
 }
 
@@ -3589,13 +3591,13 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--navy);
+  color: var(--ink);
   transition: color 300ms var(--ease);
 }
 
 .wk-hero__room-count {
   font-size: 14px;
-  color: var(--muted);
+  color: var(--ink-muted);
   transition: color 300ms var(--ease);
 }
 
@@ -3643,14 +3645,14 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .wk-cases__title {
   font-size: clamp(30px, 3.2vw, 40px);
   line-height: 1.15;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .wk-cases__sub {
   max-width: 48ch;
   justify-self: end;
   font-size: 17px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .wk-feature {
@@ -3745,7 +3747,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 }
 
 .wk-feature__list li:first-child .wk-feature__item {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
 }
 
 .wk-feature__item {
@@ -3756,7 +3758,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   width: 100%;
   padding: 24px 22px;
   border: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ink-line);
   background: none;
   text-align: left;
   cursor: pointer;
@@ -3780,7 +3782,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
-  color: var(--steel);
+  color: var(--ink-soft);
   transition: color 300ms var(--ease);
 }
 
@@ -3793,13 +3795,13 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 20px;
   line-height: 1.3;
-  color: var(--navy);
+  color: var(--ink);
   transition: color 300ms var(--ease);
 }
 
 .wk-feature__item-client {
   font-size: 14.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
   transition: color 300ms var(--ease);
 }
 
@@ -3839,13 +3841,13 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .wk__title {
   font-size: clamp(28px, 3vw, 36px);
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .wk__count {
   font-size: 15px;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 /* The filter stays in reach while scrolling; the chosen division is navy. */
@@ -3854,7 +3856,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   top: var(--header-h);
   z-index: 5;
   padding-top: 10px;
-  background: var(--grain), var(--paper);
+  background: var(--navy-card);
 }
 
 .wk__tabs {
@@ -3956,7 +3958,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 }
 
 .wk-card__veil-go svg {
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .wk-card__tag {
@@ -3981,14 +3983,14 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 18px;
   line-height: 1.35;
-  color: var(--navy);
+  color: var(--ink);
   background: linear-gradient(var(--red), var(--red)) 0 100% / 0 1px no-repeat;
   transition: background-size 320ms var(--ease-out);
 }
 
 .wk-card__client {
   font-size: 14.5px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .wk-card__inner:hover .wk-card__veil,
@@ -4301,7 +4303,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .story-block__label {
   font-size: 16px;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .story-block__label span {
@@ -4309,7 +4311,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 .story-block__title {
@@ -4319,7 +4321,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 
 .story-block__text {
   margin-top: 14px;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .case-numbers .stat:first-child {
@@ -4436,7 +4438,6 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 
   .hero__room {
     padding: 12px 0;
-    white-space: normal;
   }
 
   .hero__hint {
@@ -4759,7 +4760,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   position: sticky;
   top: calc(var(--header-h) + 24px);
   display: grid;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--ink-line);
 }
 
 .legal__nav a {
@@ -4768,18 +4769,18 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   padding: 10px 0 10px 18px;
   border-left: 2px solid transparent;
   font-size: 16px;
-  color: var(--muted);
+  color: var(--ink-muted);
   text-decoration: none;
 }
 
 .legal__nav a:hover {
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .legal__nav a[aria-current='page'] {
   border-left-color: var(--red);
   font-weight: 600;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .legal__nav a:focus-visible {
@@ -4790,7 +4791,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 .legal__part + .legal__part {
   margin-top: 40px;
   padding-top: 40px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ink-line);
 }
 
 .legal__part h2 {
@@ -4798,14 +4799,14 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
   font-family: var(--serif);
   font-size: 26px;
   font-weight: 500;
-  color: var(--navy);
+  color: var(--ink);
 }
 
 .legal__part p,
 .legal__part li {
   font-size: 17px;
   line-height: 1.7;
-  color: var(--charcoal);
+  color: var(--ink-body);
 }
 
 .legal__part p {
@@ -4851,7 +4852,7 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
     flex-wrap: wrap;
     gap: 4px 20px;
     border-left: 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--ink-line);
   }
 
   .legal__nav a {
@@ -4999,5 +5000,477 @@ html.logo-intro-open :is(.hero, .dhero) .reveal {
 
   to {
     scale: 1 1;
+  }
+}
+
+/* ---------- Gallery (pages/Gallery.jsx) ---------- */
+
+.gal__tabs {
+  margin-bottom: 32px;
+}
+
+/* A wall of photographs: a steady grid, every seventh one standing tall. */
+.gal__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 210px;
+  grid-auto-flow: dense;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gal__item:nth-child(7n + 1) {
+  grid-row: span 2;
+}
+
+.gal__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--navy-card);
+  cursor: zoom-in;
+}
+
+.gal__btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 800ms var(--ease-out);
+}
+
+/* The caption rises on a white slip from the foot of the photograph. */
+.gal__cap {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--red);
+  background: var(--white);
+  text-align: left;
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    opacity 300ms var(--ease),
+    translate 400ms var(--ease-out);
+}
+
+.gal__title {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--navy);
+}
+
+.gal__div {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gal__btn:hover img,
+.gal__btn:focus-visible img {
+  scale: 1.05;
+}
+
+.gal__btn:hover .gal__cap,
+.gal__btn:focus-visible .gal__cap {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.gal__btn:focus-visible {
+  outline: 2px solid var(--soft-white);
+  outline-offset: 3px;
+}
+
+/* The viewer */
+.viewer {
+  width: min(1100px, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.viewer::backdrop {
+  background: var(--scrim);
+}
+
+.viewer__figure {
+  display: grid;
+  margin: 0;
+  background: var(--white);
+  box-shadow: var(--shadow-lift);
+}
+
+.viewer__figure img {
+  display: block;
+  width: 100%;
+  max-height: calc(94vh - 90px);
+  object-fit: contain;
+  background: var(--navy-deep);
+}
+
+.viewer__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 14px 20px;
+  border-top: 3px solid var(--red);
+}
+
+.viewer__title {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--navy);
+}
+
+.viewer__note {
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.viewer__count {
+  margin-left: auto;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.viewer__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--navy);
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+.viewer__btn:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--soft-white);
+}
+
+.viewer__btn:focus-visible {
+  outline: 2px solid var(--soft-white);
+  outline-offset: 2px;
+}
+
+.viewer__btn--close {
+  top: -56px;
+  right: 0;
+}
+
+.viewer__btn--prev,
+.viewer__btn--next {
+  top: calc(50% - 50px);
+}
+
+.viewer__btn--prev {
+  left: -62px;
+  rotate: 90deg;
+}
+
+.viewer__btn--next {
+  right: -62px;
+  rotate: -90deg;
+}
+
+/* ---------- Meet the team: the organogram (pages/Team.jsx) ---------- */
+
+.org {
+  --org-line: var(--on-dark-edge);
+}
+
+.org__tier {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org__tier--lead {
+  grid-template-columns: minmax(0, 340px);
+  justify-content: center;
+}
+
+.org__tier--office {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.org__tier--divs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* The lines: a stem down from each tier's centre to a rail across the next,
+   and a short drop from the rail to every card. */
+.org__tier--office,
+.org__tier--divs {
+  padding-top: 28px;
+}
+
+.org__tier--office::before,
+.org__tier--divs::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(100% / var(--n) / 2);
+  right: calc(100% / var(--n) / 2);
+  border-top: 1px solid var(--org-line);
+}
+
+.org__tier--office {
+  --n: 3;
+}
+
+.org__tier--divs {
+  --n: 5;
+}
+
+.org__tier--office > li::before,
+.org__tier--divs > li::before {
+  content: '';
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  height: 28px;
+  border-left: 1px solid var(--org-line);
+}
+
+.org__label {
+  display: grid;
+  justify-items: center;
+  padding: 0;
+}
+
+/* A stem through the label, from the tier above to the rail below. */
+.org__label::before,
+.org__label::after {
+  content: '';
+  width: 1px;
+  height: 22px;
+  background: var(--org-line);
+}
+
+.org__label span {
+  padding: 6px 14px;
+  border: 1px solid var(--org-line);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.org-card {
+  position: relative;
+}
+
+.org-card__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  height: 100%;
+  padding: 18px 18px 20px;
+  border-top: 3px solid var(--red);
+  background: var(--white);
+  box-shadow: var(--shadow-print);
+  color: inherit;
+  text-decoration: none;
+  transition: translate 300ms var(--ease-out);
+}
+
+.org-card__inner.is-link:hover {
+  translate: 0 -4px;
+}
+
+.org-card__inner.is-link:focus-visible {
+  outline: 2px solid var(--soft-white);
+  outline-offset: 3px;
+}
+
+/* Where the photograph will go: a ring with the division's mark, or a P. */
+.org-card__face {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px dashed var(--steel);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.org-card__initial {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--red);
+}
+
+.org-card__text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.org-card__role {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--navy);
+  overflow-wrap: break-word;
+}
+
+.org-card__name {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--steel);
+}
+
+.org-card__note {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* The lead: the larger card, the photograph ring a size up. */
+.org-card--lead .org-card__inner {
+  padding: 22px 22px 24px;
+}
+
+.org-card--lead .org-card__face {
+  width: 66px;
+  height: 66px;
+}
+
+.org-card--lead .org-card__role {
+  font-size: 21px;
+}
+
+/* On five narrow columns, the photograph sits above the words. */
+.org__tier--divs .org-card__inner {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+.org__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 24px;
+  margin-top: 56px;
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--ink);
+}
+
+/* ---------- Gallery and organogram: motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .gal__item {
+    animation: wk-deal 560ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+
+  .viewer__figure {
+    animation: fade-up 360ms var(--ease-out) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gal__btn img,
+  .gal__cap,
+  .viewer__btn,
+  .org-card__inner {
+    transition: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .gal__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .org__tier--divs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* With the divisions on two rows, one rail no longer joins them: the
+     stem ends at the label and each card stands on its own. */
+  .org__tier--divs::before,
+  .org__tier--divs > li::before {
+    display: none;
+  }
+
+  .org__tier--divs {
+    padding-top: 0;
+  }
+
+  .viewer__btn--prev {
+    left: 8px;
+  }
+
+  .viewer__btn--next {
+    right: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gal__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 160px;
+    gap: 10px;
+  }
+
+  /* No hover on a phone: the caption stays out of the way until the viewer. */
+  .gal__cap {
+    display: none;
+  }
+
+  .org__tier--office,
+  .org__tier--divs {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0;
+  }
+
+  .org__tier--office::before,
+  .org__tier--office > li::before {
+    display: none;
+  }
+
+  .org__tier--divs .org-card__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .viewer__btn--close {
+    top: 8px;
+    right: 8px;
+  }
+
+  .viewer__btn--prev,
+  .viewer__btn--next {
+    top: auto;
+    bottom: 64px;
   }
 }

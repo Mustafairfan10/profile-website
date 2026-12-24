@@ -11,29 +11,31 @@ html {
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 16px);
   overflow-x: clip;
+  /* No rubber-band past the top or bottom: the bar and footer stay put. */
+  overscroll-behavior-y: none;
 }
 
 /* The scrollbar, in the house colours: a square signature-red rule on a
-   paper track, deepening under the hand. No arrow buttons, no rounding. */
+   deep navy track, deepening under the hand. No arrow buttons, no rounding. */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--white);
-  border-left: 1px solid var(--navy-ghost);
+  background: var(--navy-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--red);
-  border: 3px solid var(--white);
+  background: var(--red) padding-box;
+  /* A clear border keeps the rule slim, with the navy track around it. */
+  border: 3px solid transparent;
   border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:active {
-  background: var(--red-hover);
+  background: var(--red-hover) padding-box;
 }
 
 ::-webkit-scrollbar-button {
@@ -41,13 +43,13 @@ html {
 }
 
 ::-webkit-scrollbar-corner {
-  background: var(--white);
+  background: var(--navy-deep);
 }
 
 /* Firefox has only the standard pair. */
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: var(--red) var(--white);
+    scrollbar-color: var(--red) var(--navy-deep);
   }
 
   * {
@@ -60,11 +62,19 @@ html.modal-open {
   overflow: hidden;
 }
 
+/* The page is navy with white type (tokens.css, "Ink"). */
 body {
+  overscroll-behavior-y: none;
+  --ink: var(--head-on-dark);
+  --ink-body: var(--text-on-dark);
+  --ink-muted: var(--text-on-dark);
+  --ink-soft: var(--silver);
+  --ink-line: var(--on-dark-rule);
+  --ink-accent: var(--soft-white);
   margin: 0;
   min-height: 100vh;
-  background: var(--soft-white);
-  color: var(--charcoal);
+  background: var(--navy);
+  color: var(--ink-body);
   font-family: var(--sans);
   font-size: var(--fs-body);
   line-height: 1.65;
@@ -74,6 +84,58 @@ body {
   /* clip, not hidden: hidden turns body into a scroll container when html is
      locked (menu or dialog open), which breaks the sticky header. */
   overflow-x: clip;
+}
+
+/* Panels: white paper laid on the navy page (the header and footer, dialogs,
+   forms, cards, chips). Inside them type and rules take dark ink again. */
+.site-header,
+.site-footer,
+.mobile-menu,
+.mobile-bar,
+.to-top,
+.cookie,
+dialog,
+.btn--outline,
+.photo--mat,
+.photo--album,
+.dindex__frame,
+.dindex__num,
+.case-card__link,
+.offer,
+.cta-panel:not(.cta-panel--dark),
+.letter,
+.chip,
+.wall__card,
+.biz__num,
+.lead__panel,
+.quick__panel,
+.deck__link,
+.cat-chip,
+.product__peek,
+.wk-hero__label,
+.care__board,
+.pcard,
+.post__cta,
+.ab-plate__frame,
+.bcard--back,
+.ct-map__plate,
+.div-pick,
+.shelf__tag,
+.sindex__preview,
+.plate,
+.org-card__inner,
+.gal__cap,
+.ptile,
+.ptile__art,
+.pi__bg,
+.si__bg {
+  --ink: var(--navy);
+  --ink-body: var(--charcoal);
+  --ink-muted: var(--muted);
+  --ink-soft: var(--steel);
+  --ink-line: var(--line);
+  --ink-accent: var(--red);
+  color: var(--ink-body);
 }
 
 img,
@@ -157,7 +219,7 @@ h3,
 .serif {
   font-family: var(--serif);
   font-weight: 400;
-  color: var(--navy);
+  color: var(--ink);
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -185,7 +247,7 @@ h3,
 .lede {
   font-size: 1.12em;
   line-height: 1.6;
-  color: var(--muted);
+  color: var(--ink-muted);
   max-width: 58ch;
 }
 
@@ -213,7 +275,7 @@ em {
   font-size: 4.1em;
   line-height: 0.82;
   padding: 0.08em 0.12em 0 0;
-  color: var(--red);
+  color: var(--ink-accent);
 }
 
 /* ---------- Layout utilities ---------- */

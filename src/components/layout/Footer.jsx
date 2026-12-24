@@ -24,7 +24,7 @@ export default function Footer() {
             </h2>
             <div className="footer-cta__actions">
               <Button to="/contact" variant="primary" icon="arrow">Get in touch</Button>
-              <Button href={waLink()} variant="light" iconLeft="whatsapp" track="whatsapp">WhatsApp</Button>
+              <Button href={waLink()} variant="outline" iconLeft="whatsapp" track="whatsapp">WhatsApp</Button>
             </div>
           </div>
         )}
@@ -62,7 +62,7 @@ export default function Footer() {
             <h3 className="footer-h">Company</h3>
             <ul className="footer-links">
               <li><Link to="/about">About Profile</Link></li>
-              <li><Link to="/gallery">Our work</Link></li>
+              <li><Link to="/our-work">How we do</Link></li>
               <li><Link to="/products">Products</Link></li>
               <li><Link to="/contact">Get a quote</Link></li>
               {/* TODO (open item 5): Careers page or email */}

@@ -181,7 +181,7 @@ export default function Division() {
 
       <Hero d={d} crumbs={[{ label: 'Home', to: '/' }, { label: 'Divisions', to: '/#divisions' }, { label: d.name }]}>
         <Button href="#enquire" variant="primary" icon="arrow">{d.quoteLabel}</Button>
-        <Button to="/gallery" variant="outline">{d.workLabel}</Button>
+        <Button to="/our-work" variant="outline">{d.workLabel}</Button>
       </Hero>
 
       {vibe.index ? (

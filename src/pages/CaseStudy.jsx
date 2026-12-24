@@ -22,7 +22,7 @@ export default function CaseStudy() {
 
       <section className="case-hero">
         <div className="container">
-          <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Our work', to: '/gallery' }, { label: study.client }]} />
+          <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'How we do', to: '/our-work' }, { label: study.client }]} />
           <div className="case-hero__head">
             <div>
               <LineReveal as="h1" lines={[`${study.client}: ${study.title}`]} className="page-hero__title" />
