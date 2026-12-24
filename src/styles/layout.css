@@ -62,7 +62,7 @@
   position: relative;
   flex: none;
   display: block;
-  width: 72px;
+  width: 80px;
 }
 
 .site-header__mark {
@@ -103,20 +103,20 @@
   margin-right: -13px;
 }
 
-/* A plain red rule beside the logo, the same length on both sides. */
+/* A short red rule either side of the logo, in the footer's proportions
+   (44px by 3px beside its 136px logo), sitting 8px from the ink. */
 .nav__rule {
   flex: none;
-  width: clamp(28px, 5vw, 84px);
-  height: 3px;
-  margin: 0 -10px 0 auto;
+  width: 24px;
+  height: 2px;
+  margin: 0 -14px 0 auto;
   background: var(--red);
 }
 
-/* The logo's artwork leaves about 5px of air on its right (at its 114px
-   width), so the right rule sits that much closer: the two gaps to the ink
-   come out equal. */
+/* The logo's artwork leaves about 3.8px of air on its right at 80px, so the
+   right rule sits that much closer: the two gaps to the ink come out equal. */
 .nav__side--r .nav__rule {
-  margin: 0 auto 0 -15.4px;
+  margin: 0 auto 0 -17.8px;
 }
 
 .nav__link {
