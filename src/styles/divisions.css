@@ -1971,7 +1971,7 @@ button.ptile {
   min-height: min(calc(100svh - var(--header-h)), 760px);
   padding: 40px 0 0;
   overflow: hidden;
-  background: var(--charcoal);
+  background: var(--navy-deep);
   color: var(--silver);
 }
 
@@ -2005,46 +2005,106 @@ button.ptile {
   justify-content: center;
 }
 
+/* Kept to a title, one line and the buttons, so the film behind has room. */
 .stage__title {
-  font-size: clamp(46px, 7vw, 104px);
-  line-height: 1.02;
+  font-size: clamp(40px, 5.4vw, 78px);
+  line-height: 1.04;
   color: var(--soft-white);
+  text-shadow: 0 2px 24px rgba(4, 10, 20, 0.45);
 }
 
 .stage__title::after {
   content: '';
   display: block;
-  width: 72px;
+  width: 64px;
   height: 3px;
-  margin: 28px auto 0;
+  margin: 22px auto 0;
   background: var(--red);
 }
 
 .stage__sub {
-  max-width: 50ch;
-  margin-top: 24px;
-  font-size: 18.5px;
-  color: var(--text-on-dark);
+  max-width: 46ch;
+  margin-top: 18px;
+  font-size: 18px;
+  color: var(--soft-white);
+  text-shadow: 0 1px 12px rgba(4, 10, 20, 0.6);
+  text-wrap: balance;
 }
 
 .stage .dhero__actions {
   justify-content: center;
 }
 
-/* The running order: every kind of event, ticking past along the foot. */
-.stage__ticker {
+/* The background film: over the photo, under the scrim, faded in only once
+   it is playing (StageHero, .stage--film). */
+.stage__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85);
+  opacity: 0;
+  transition: opacity 900ms var(--ease);
+}
+
+.stage--film .stage__film {
+  opacity: 1;
+}
+
+/* With the film playing, a lighter scrim: it darkens the edges and the
+   middle only as much as the title needs. */
+.stage--film::before {
+  background: var(--stage-scrim-film);
+}
+
+/* The foot of the stage: the running order. */
+.stage__foot {
   position: relative;
   z-index: 2;
-  margin-top: 72px;
-  padding: 18px 0;
+  min-width: 0; /* a grid item: without this it grows to the track's full length */
+  margin-top: 64px;
+}
+
+/* The running order, as a theatre marquee: a navy band edged above and
+   below with a row of bulbs that glow in turn, every kind of event passing
+   between them in spaced capitals, a red star between each. */
+.stage__ticker {
+  position: relative;
+  padding: 22px 0;
   overflow: hidden;
-  border-top: 1px solid var(--on-dark-rule);
+  background: var(--navy);
+  box-shadow: inset 0 1px 0 var(--on-dark-rule), inset 0 -1px 0 var(--on-dark-rule);
+}
+
+.stage__ticker::before,
+.stage__ticker::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 10px;
+  background:
+    radial-gradient(circle, var(--soft-white) 0 1.6px, var(--on-dark-soft) 2.2px, transparent 4.2px) 0 50% / 26px 10px repeat-x;
+  opacity: 0.9;
+  animation: marquee-bulbs 2.4s ease-in-out infinite alternate;
+}
+
+.stage__ticker::before {
+  top: 3px;
+}
+
+.stage__ticker::after {
+  bottom: 3px;
+  background-position: 13px 50%;
+  animation-delay: -1.2s;
 }
 
 .stage__track {
   display: flex;
   width: max-content;
-  animation: marquee 42s linear infinite;
+  animation: marquee 48s linear infinite;
 }
 
 .stage__track ul {
@@ -2057,46 +2117,123 @@ button.ptile {
 .stage__track li {
   display: flex;
   align-items: center;
-  gap: 36px;
-  padding-right: 36px;
+  gap: 34px;
+  padding-right: 34px;
   font-family: var(--serif);
-  font-size: 22px;
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--soft-white);
   white-space: nowrap;
 }
 
 .stage__track li::after {
   content: '';
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
   background: var(--red);
-  rotate: 45deg;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
 }
 
-.vibe--events .offer {
-  background: var(--navy-deep);
-  border-color: var(--on-dark-rule);
+@keyframes marquee-bulbs {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
-.vibe--events .offer__title {
-  color: var(--soft-white);
+/* ---------- Events: the programme ----------
+   The services as cards from a printed event programme (ProgrammeCard,
+   Blocks.jsx): numbered like a running order, a small photo, the double
+   rule of an invitation. On the paper ground the other divisions use. */
+
+.programme {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.vibe--events .offer__text {
-  color: var(--text-on-dark);
+.pcard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 14px;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  outline: 1px solid var(--line);
+  outline-offset: -7px;
+  box-shadow: var(--shadow-print);
 }
 
-.vibe--events .offer .arrow-link {
-  color: var(--soft-white);
+/* Lift on hover: on the visible state only, so the reveal's own fade is left alone. */
+.js .pcard.reveal.is-visible {
+  transition:
+    opacity 560ms var(--ease-out) var(--d, 0ms),
+    translate 560ms var(--ease-out) var(--d, 0ms),
+    box-shadow 260ms var(--ease);
 }
 
-.vibe--events .offer .photo__img img {
+.pcard:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.pcard__photo .photo__img {
+  display: block;
+  overflow: hidden;
+}
+
+.pcard__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   filter: grayscale(1) contrast(1.05);
   transition: filter 500ms var(--ease);
 }
 
-.vibe--events .offer:hover .photo__img img {
+.pcard:hover .pcard__photo img {
   filter: none;
+}
+
+.pcard__body {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  padding-right: 8px;
+}
+
+.pcard__no {
+  font-family: var(--serif);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: var(--red);
+}
+
+.pcard__title {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.pcard__text {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.pcard .arrow-link {
+  margin-top: 4px;
+  font-size: 14px;
 }
 
 /* ---------- Motion off ---------- */
@@ -2131,10 +2268,19 @@ button.ptile {
     display: none;
   }
 
+  .stage__film {
+    transition: none;
+  }
+
+  .stage__ticker::before,
+  .stage__ticker::after {
+    animation: none;
+  }
+
   .sindex__name,
   .sindex__cta,
   .sindex__preview img,
-  .vibe--events .offer .photo__img img {
+  .pcard__photo img {
     transition: none;
   }
 
@@ -2250,7 +2396,611 @@ button.ptile {
     row-gap: 6px;
   }
 
-  .stage__ticker {
+  .stage__foot {
     margin-top: 48px;
+  }
+
+  .stage__track li {
+    font-size: 15px;
+  }
+
+  .programme {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .pcard {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .programme {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Architecture: the studio intro (StudioIntro.jsx) ----------
+   The first arrival at the architecture page in a visit. Three versions on
+   the studio hero's own drawing grid: draft (the drawing board), scaffold
+   and crane. Each scene is a 760-wide drawing; the times below are in
+   milliseconds and finish before FLY_AT in StudioIntro.jsx, when the logo
+   lifts off into the header while the scene and the grid clear. The page is
+   held by the home intro's lock (html.logo-intro-open, pages.css). */
+
+/* The hero's pipework (pipes, posts, valves, gauges) waits behind the intro,
+   then draws itself in. */
+html.logo-intro-open .studio .pipes * {
+  animation-play-state: paused;
+}
+
+.si {
+  --si-ease: cubic-bezier(0.45, 0, 0.3, 1);
+  --si-aspect: 1.5833; /* the scene's width over its height */
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  touch-action: none;
+  overscroll-behavior: contain;
+  /* Hides itself when its time is up, even if no script removes it. */
+  animation: si-life var(--si-life, 3400ms) linear both;
+}
+
+.si--crane {
+  --si-aspect: 1.3103;
+}
+
+.si.is-leaving {
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+
+/* The studio hero's ground: soft white under the drawing grid. */
+.si__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--studio-grid), var(--soft-white);
+  background-size: min(100%, var(--max)) 100%, auto;
+  background-position: center top;
+}
+
+.si__stage {
+  position: relative;
+  width: min(760px, 92vw, calc((100svh - 160px) * var(--si-aspect)));
+}
+
+.si__scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.si__scene text {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  fill: var(--steel);
+}
+
+.si__red {
+  fill: var(--logo-red);
+}
+
+.si__shadow {
+  fill: var(--logo-shadow);
+}
+
+/* The copy of the logo that flies, placed over the scene's when it lifts off. */
+.si__fly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.si__fly .logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The white logo, laid over the red one; it shows as the logo lands in the navy header. */
+.si__fly .si__fly-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+/* Small print (bubbles, title block, labels) is left out on a phone. */
+@media (max-width: 600px) {
+  .si__small {
+    display: none;
+  }
+}
+
+/* -- 1. The drawing board -- */
+
+.dr__cl {
+  fill: none;
+  stroke: var(--navy);
+  stroke-opacity: 0.3;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: si-draw 700ms var(--si-ease) var(--at) both;
+}
+
+/* The first line is ruled under the set square, at its pace. */
+.dr__cl--lead {
+  animation-duration: 900ms;
+}
+
+.dr__square {
+  animation: dr-square 900ms var(--si-ease) both;
+}
+
+.dr__square path {
+  fill: var(--white);
+  fill-opacity: 0.7;
+  fill-rule: evenodd;
+  stroke: var(--navy);
+  stroke-opacity: 0.6;
+  stroke-width: 1;
+}
+
+.dr__bubbles,
+.dr__dims,
+.dr__block {
+  animation: si-in 400ms var(--ease) var(--at) both;
+}
+
+.dr__bubbles circle {
+  fill: var(--soft-white);
+  stroke: var(--navy);
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+
+.dr__bubbles text {
+  font-size: 11px;
+  letter-spacing: 0;
+  text-anchor: middle;
+  fill: var(--navy);
+}
+
+.dr__dims path,
+.dr__block rect,
+.dr__block path {
+  fill: none;
+  stroke: var(--navy);
+  stroke-opacity: 0.7;
+  stroke-width: 1;
+}
+
+.dr__dims text {
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--navy);
+}
+
+.dr__block .dr__name {
+  font-family: var(--serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  fill: var(--navy);
+}
+
+/* The logo: drawn in outline, then inked; the outline lifts as the ink dries. */
+.dr__logo .si__outline path {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 18;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    si-draw 900ms var(--si-ease) 1100ms both,
+    dr-dry 300ms var(--ease) 2100ms both;
+}
+
+.dr__logo .si__solid {
+  animation: si-in 400ms var(--ease) 1850ms both;
+}
+
+@keyframes dr-square {
+  from {
+    transform: translateX(-260px);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(1020px);
+    opacity: 0;
+  }
+}
+
+@keyframes dr-dry {
+  to {
+    stroke-opacity: 0;
+  }
+}
+
+/* -- 2. Scaffolding -- */
+
+.sc__ground {
+  fill: none;
+  stroke: var(--navy);
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: si-draw 450ms var(--si-ease) both;
+}
+
+/* The logo's wireframe, dashed, until the logo is built up behind the scaffold. */
+.sc__logo .si__outline {
+  animation: sc-wire 1900ms linear both;
+}
+
+.sc__logo .si__outline path {
+  fill: none;
+  stroke: var(--steel);
+  stroke-width: 10;
+  stroke-dasharray: 40 30;
+}
+
+/* Built from the ground up, course by course. */
+.sc__logo .si__solid {
+  animation: sc-rise 600ms steps(8, end) 1150ms both;
+}
+
+/* Every piece: put on at --at, struck at --off, falling away with a turn. */
+.sc__piece {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sc-drop 460ms cubic-bezier(0.55, 0, 0.85, 0.35) var(--off) both;
+}
+
+.sc__piece path {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: si-draw 480ms var(--si-ease) var(--at) both;
+}
+
+/* Steel tube, shaded as the hero's pipework is. */
+.sc__rim {
+  stroke: #1f2d44;
+  stroke-width: 6;
+}
+
+.sc__body {
+  stroke: #8e99a9;
+  stroke-width: 4.2;
+}
+
+.sc__lit {
+  stroke: #d6dbe2;
+  stroke-width: 1.3;
+}
+
+.sc__fit > * {
+  animation: si-in 240ms var(--ease) var(--at) both;
+}
+
+.sc__board {
+  fill: #a8b0bc;
+  stroke: #1f2d44;
+  stroke-width: 0.8;
+}
+
+.sc__coupler,
+.sc__plate {
+  fill: #1f2d44;
+}
+
+@keyframes sc-wire {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  29%,
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sc-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sc-drop {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(380px) rotate(var(--rot, 0deg));
+    opacity: 0;
+  }
+}
+
+/* -- 3. The tower crane --
+   One clock for the load: the trolley runs in 800-1500ms, the logo is
+   lowered 1500-2175ms, let go at 2200ms, and the hook rises to 2565ms. */
+
+.si--crane {
+  --cr-t: 2700ms;
+}
+
+.cr__line {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.cr__lattice {
+  stroke-width: 0.8;
+  stroke-opacity: 0.75;
+}
+
+.cr__draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: si-draw 700ms var(--si-ease) var(--at) both;
+}
+
+.cr__ground {
+  fill: none;
+  stroke: var(--navy);
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+}
+
+.cr__base,
+.cr__parts,
+.cr__setout {
+  animation: si-in 400ms var(--ease) var(--at) both;
+}
+
+.cr__base,
+.cr__weight,
+.cr__block {
+  fill: var(--navy);
+}
+
+.cr__cab {
+  fill: var(--white);
+  stroke: var(--navy);
+  stroke-width: 1.2;
+}
+
+.cr__window {
+  fill: var(--navy);
+  fill-opacity: 0.25;
+}
+
+/* The set-out mark, in red, as a setting-out line is. */
+.cr__setout rect {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1;
+  stroke-dasharray: 6 5;
+}
+
+.cr__setout text {
+  fill: var(--red);
+}
+
+.cr__trolley {
+  fill: var(--navy);
+  animation: si-in 300ms var(--ease) 560ms both;
+}
+
+.cr__travel {
+  animation: cr-travel var(--cr-t) linear both;
+}
+
+/* The load swings from the trolley as it starts and stops. */
+.cr__sway {
+  transform-box: view-box;
+  transform-origin: 380px 4px;
+  animation: cr-sway var(--cr-t) ease-in-out both;
+}
+
+.cr__load {
+  animation: cr-load var(--cr-t) linear both;
+}
+
+.cr__cable {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 1;
+  transform-box: view-box;
+  transform-origin: 380px 4px;
+  animation: cr-cable var(--cr-t) linear both;
+}
+
+.cr__hook {
+  animation: cr-hook var(--cr-t) linear both;
+}
+
+.cr__low {
+  animation: cr-low var(--cr-t) linear both;
+}
+
+.cr__slings {
+  fill: none;
+  stroke: var(--navy);
+  stroke-opacity: 0.7;
+  stroke-width: 0.9;
+  animation: cr-slings var(--cr-t) linear both;
+}
+
+@keyframes cr-travel {
+  0%,
+  29.6% {
+    transform: translateX(270px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  55.6%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes cr-sway {
+  0%,
+  29.6% {
+    transform: none;
+  }
+  40% {
+    transform: rotate(-2.5deg);
+  }
+  55.6% {
+    transform: rotate(3deg);
+  }
+  63% {
+    transform: rotate(-1.6deg);
+  }
+  70% {
+    transform: rotate(0.8deg);
+  }
+  77%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes cr-load {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  28%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes cr-low {
+  0%,
+  55.6% {
+    transform: translateY(-70px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  77% {
+    transform: translateY(1.5px);
+  }
+  80.5%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes cr-hook {
+  0%,
+  55.6% {
+    transform: translateY(-70px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  77% {
+    transform: translateY(1.5px);
+  }
+  80.5%,
+  83% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  95%,
+  100% {
+    transform: translateY(-70px);
+  }
+}
+
+@keyframes cr-cable {
+  0%,
+  55.6% {
+    transform: scaleY(0.2045);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  77% {
+    transform: scaleY(1.017);
+  }
+  80.5%,
+  83% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  95%,
+  100% {
+    transform: scaleY(0.2045);
+  }
+}
+
+@keyframes cr-slings {
+  0%,
+  81% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* -- Shared -- */
+
+@keyframes si-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes si-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes si-life {
+  0%,
+  96% {
+    opacity: 1;
+    visibility: visible;
+  }
+  99.9% {
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
   }
 }
