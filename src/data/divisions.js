@@ -162,8 +162,38 @@ export const DIVISIONS = [
     seoTitle: 'Event Management in Islamabad',
     heroTitle: 'Moments people remember.',
     heroText:
-      'Conferences, launches, exhibitions and activations, planned, built and run end to end, with print and merchandise in-house.',
+      'Corporate events and private occasions, from conferences and launches to weddings and family celebrations, planned, built and run end to end, with print and merchandise in-house.',
     heroPlate: 'An event on the day',
+    // The hero's one line under the title, kept short so the film behind it
+    // shows (heroText, the longer version, is the page's description).
+    heroLine: 'Corporate and private events, planned and run end to end.',
+    /**
+     * The stage hero's background film (StageHero, DivisionHeroes.jsx): a
+     * short muted loop played behind the title. Put the files in
+     * public/videos/ and give their paths here, e.g. '/videos/events-hero.mp4'.
+     * Aim for 8-15 s, 1920x1080, H.264 MP4 under ~4 MB (WebM optional, it is
+     * tried first). Empty: the stage photo shows, as now.
+     * DRAFT: a stock clip (Mixkit #5224, "Sequence of a decorated wedding
+     * table", Mixkit Stock Video Free License) until the client's own event
+     * footage arrives.
+     */
+    heroVideo: { mp4: '/videos/events-hero.mp4', webm: '' },
+    /**
+     * The running order along the foot of the stage hero: every kind of event
+     * the team takes on, corporate and private. Shown instead of the offer
+     * names (which stay as the service cards below).
+     * DRAFT: confirm the private-events lines with the client.
+     */
+    ticker: [
+      'Corporate events',
+      'Conferences and seminars',
+      'Weddings and family events',
+      'Product launches',
+      'Exhibitions and stalls',
+      'Gala dinners',
+      'Brand activations',
+      'Full event management',
+    ],
     quoteLabel: 'Plan your event',
     workLabel: 'See event work',
     offerEyebrow: 'What we stage',
