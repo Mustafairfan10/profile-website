@@ -32,7 +32,7 @@ Each division has its own hero and character on top of the shared template (`pag
 
 - **Printing & Publishing** (`printing-publishing`): a press-pass intro. Ink rollers print the logo, which then flies into the header.
 - **Corporate Merchandise** (`corporate-merchandise`): a "stamp" logo intro, pencil sketches of branded goods in the hero (gift-shelf clusters) and in the page margins.
-- **Architecture & Interiors** (`architecture-interiors`): a pipework hero and the studio street (below).
+- **Architecture & Interiors** (`architecture-interiors`): an intro in three versions still to be chosen from (below), a pipework hero and the studio street.
 - **Facility Management** (`facility-management`), **Events & Activation** (`events-activation`).
 
 Each division's services show as category tiles that open the catalogue. "Book a free consultation", and any link to `#enquire`, open the division's enquiry form in a dialog.
@@ -50,6 +50,21 @@ The architecture page walks along a street of four studio buildings as you scrol
 
 To add a building: put the `.glb` in `assets/`, import it with `?url` in `StudioStreet.jsx`, add it to `MODELS`, and add a line to `street.models` in `divisions.js`.
 
+## Architecture intro (to be chosen)
+
+The architecture page now has an opening like the home, printing and merchandise pages: the division's trade is acted out, then the logo flies into the header. We made **three versions, and one of them needs to be chosen**. All three are in `src/components/sections/StudioIntro.jsx`, with their styles at the end of `src/styles/divisions.css`.
+
+| Version | What happens | Preview |
+| --- | --- | --- |
+| **Crane** (current default) | A tower crane, drawn as a line drawing, runs its trolley in with the logo swinging from the hook, lowers it onto a red set-out mark, lets go, and the hook goes back up. | `/divisions/architecture-interiors?intro=crane` |
+| **Drawing board** | Guide lines are ruled under a set square; grid circles, a "1988" dimension and a title block appear; the logo is drawn as an outline, then inked red. | `/divisions/architecture-interiors?intro=draft` |
+| **Scaffolding** | Steel scaffolding goes up around a dashed outline of the logo, the red logo is built up from the ground behind it, then the scaffolding is struck piece by piece. | `/divisions/architecture-interiors?intro=scaffold` |
+
+- **To compare:** run `npm run dev` and open the preview addresses above. With `?intro=` in the address the intro replays on every reload; without it, visitors see the default once per visit.
+- **All three behave like the other intros:** they play on the hero's own drawing grid, run about 3.5 seconds, can be skipped with Escape, are skipped for reduced motion, and show the page without the intro if anything fails. The logo turns white as it lands in the navy header, and the hero's pipework draws itself in once the logo has landed.
+- **The default** is set by `DEFAULT` near the top of `StudioIntro.jsx` (`'crane'`, `'draft'` or `'scaffold'`). It is the crane for now, while the three are reviewed.
+- **Once one is chosen:** set it as `DEFAULT`, then remove the other two scenes from `StudioIntro.jsx` and their styles from `divisions.css`, and update this section.
+
 ## Structure
 
 ```
@@ -65,7 +80,7 @@ src/
     layout/        Header, Footer, Layout (red thread, mobile bar, scroll, route progress),
                    CookieBanner
     forms/         LeadForm, PriceRequest dialog, ConsultDialog, QuickEnquiry, fields
-    sections/      division heroes, intros (LogoIntro, PressIntro), StudioStreet, PipeWork,
+    sections/      division heroes, intros (LogoIntro, PressIntro, StudioIntro), StudioStreet, PipeWork,
                    merchandise sketches (SketchParts, MerchDoodles, MerchClusters),
                    CategoryTiles, HeroReel, ProductTile, shared blocks
   pages/           Home, Division (template x5), Products, Gallery, CaseStudy, Blog, BlogPost,
