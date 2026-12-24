@@ -44,7 +44,7 @@ export default function Contact() {
       <Seo
         title="Contact and get a quote"
         path="/contact"
-        description="Get a quote from Profile in Islamabad for printing, facility management, interiors, corporate gifts or events. WhatsApp, call or send a request."
+        description="Get a quote from Profile in Islamabad for printing, corporate facility management, interiors, corporate gifts or events. WhatsApp, call or send a request."
       />
 
       {/* The opening is the studio's own card, laid on the desk: every line on it is a working link. */}

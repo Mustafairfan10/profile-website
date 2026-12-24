@@ -1,6 +1,6 @@
 import { useParams } from 'react-router'
 import { ArrowLink, Button, JsonLd, Photo, Reveal, Section, SectionHead, Seo } from '../components/ui/UI'
-import { CtaPanel, DivisionIndex, OfferCard, ProgrammeCard } from '../components/sections/Blocks'
+import { CtaPanel, OfferCard, ProgrammeCard } from '../components/sections/Blocks'
 import { CareHero, PressHero, ShelfHero, StageHero, StudioHero, StudioIndex } from '../components/sections/DivisionHeroes'
 import LeadForm from '../components/forms/LeadForm'
 import ConsultDialog from '../components/forms/ConsultDialog'
@@ -25,8 +25,7 @@ import NotFound from './NotFound'
  * Print and merch also lay out their services as category tiles into the
  * catalogue (tiles), show a short shop rail of hand-picked products
  * (shopPicks) instead of the first eight, take enquiries in a dialog rather
- * than a form section (enquiry: 'dialog'), leave out "Our other divisions"
- * for now (others: false), and show their case study as a short proof band
+ * than a form section (enquiry: 'dialog'), and show their case study as a short proof band
  * (caseBand: true). Architecture follows them in that, and leaves out the
  * "Not sure what you need?" band too (consultBand: false): its services
  * board ends on its own call to action. Facilities takes print and merch's
@@ -41,7 +40,6 @@ const VIBES = {
     tiles: true,
     shopPicks: ['std-cards', 'brochure', 'profile-book', 'paper-bags'],
     enquiry: 'dialog',
-    others: false, // "Our other divisions" hidden on this page for now: set true to bring it back
     caseBand: true,
     offersTone: 'paper',
     caseTone: 'navy',
@@ -49,13 +47,12 @@ const VIBES = {
   },
   // Facilities follows print and merch: its services as drawn tiles (with
   // services: they open a quote request, as it has no catalogue), enquiries
-  // in the dialog, its own case study as the short band, no other divisions.
+  // in the dialog, its own case study as the short band.
   facilities: {
     Hero: CareHero,
     tiles: true,
     services: true,
     enquiry: 'dialog',
-    others: false,
     caseBand: true,
     offersTone: 'paper',
     caseTone: 'navy',
@@ -67,7 +64,6 @@ const VIBES = {
     Intro: StudioIntro,
     index: true,
     enquiry: 'dialog',
-    others: false, // as on print and merch
     caseBand: true,
     consultBand: false,
     caseTone: 'navy', // the case band is styled for navy, as on print and merch
@@ -79,7 +75,6 @@ const VIBES = {
     tiles: true,
     shopPicks: ['gift-box', 'diary', 'pen-set', 'polo'],
     enquiry: 'dialog',
-    others: false, // as on print: set true to bring "Our other divisions" back
     caseBand: true,
     // Sketches round the sections (the hero draws its own). side and x: how
     // far in from that side; top/bottom: from the section's edge; show: from
@@ -120,14 +115,13 @@ const VIBES = {
   // below it: paper ground, its services as programme cards (programme:
   // ProgrammeCard, compact and numbered like a running order) with "Not sure
   // what you need?" under them, enquiries in the dialog (no "Tell us what you
-  // need" section), no other divisions, and its case study as the short band.
+  // need" section), and its case study as the short band.
   // DRAFT: the band shows the first case study tagged 'events' (UNDP's
   // report launch) until the client names the events case study to feature.
   events: {
     Hero: StageHero,
     programme: true,
     enquiry: 'dialog',
-    others: false,
     caseBand: true,
     consultBand: false,
     offersTone: 'paper',
@@ -148,7 +142,7 @@ export default function Division() {
   const vibe = VIBES[d.id] || VIBES.print
   const { Hero } = vibe
   // Only a division's own entry brings these, never the fallback above.
-  const { Intro, tiles, services, programme, shopPicks, enquiry, others = true, caseBand, consultBand = true, doodles } = VIBES[d.id] || {}
+  const { Intro, tiles, services, programme, shopPicks, enquiry, caseBand, consultBand = true, doodles } = VIBES[d.id] || {}
   // "Not sure what you need?": a band of its own, or (with tiles) the row under
   // the tiles, so it never sits alone between two sections.
   const consult = (
@@ -291,13 +285,6 @@ export default function Division() {
           whatsappText={d.whatsapp}
           division={d.id}
         />
-      )}
-
-      {others && (
-        <Section tone="white" className="divisions divisions--more">
-          <SectionHead title="Our other divisions" sub="One parent company, one point of contact. Bring in any of our teams when you need them." />
-          <DivisionIndex exclude={d.id} />
-        </Section>
       )}
     </div>
   )

@@ -680,14 +680,6 @@
   color: var(--soft-white);
 }
 
-.section--charcoal .split-head__title {
-  color: var(--soft-white);
-}
-
-.section--charcoal .split-head__sub {
-  color: var(--silver);
-}
-
 .section--paper {
   background: var(--pinstripe-soft), var(--navy);
 }
@@ -777,7 +769,7 @@
 /* The footer is white paper on every page, like the header. */
 .site-footer {
   position: relative;
-  padding: 56px 0 0;
+  padding: 36px 0 0;
   background: var(--grain), var(--white);
   color: var(--ink-body);
 }
@@ -816,6 +808,11 @@
   gap: 32px;
   padding: 40px 0 32px;
   text-align: left;
+}
+
+/* Home has no "work together" band, so the columns open the footer. */
+.footer-cols:first-child {
+  padding-top: 8px;
 }
 
 .footer-brand {
@@ -1177,7 +1174,7 @@
   }
 
   .site-footer {
-    padding: 48px 0 calc(86px + env(safe-area-inset-bottom));
+    padding: 28px 0 calc(86px + env(safe-area-inset-bottom));
   }
 
   .footer-cta {
@@ -1419,7 +1416,6 @@
    border, so content does not move. */
 .site-main + .site-footer {
   --tear: url('/images/torn-b.svg');
-  --tear-rim: url('/images/torn-b-rim.svg');
   --tear-h: 24px;
   position: relative;
   z-index: 1;

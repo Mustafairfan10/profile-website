@@ -65,26 +65,6 @@ export function useInView() {
   return [ref, visible]
 }
 
-/** Animated count-up once visible. */
-export function useCountUp(target, visible, duration = 1800, from = 0) {
-  const [value, setValue] = useState(from)
-  const [reduced] = useState(prefersReducedMotion)
-  useEffect(() => {
-    if (!visible || reduced) return
-    let raf
-    const start = performance.now()
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / duration)
-      const eased = 1 - Math.pow(1 - t, 4)
-      setValue(Math.round(from + (target - from) * eased))
-      if (t < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [visible, reduced, target, duration, from])
-  return reduced ? target : value
-}
-
 export function useScrolled(threshold = 12) {
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {

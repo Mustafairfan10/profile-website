@@ -33,7 +33,7 @@ Each division has its own hero and character on top of the shared template (`pag
 - **Printing & Publishing** (`printing-publishing`): a press-pass intro. Ink rollers print the logo, which then flies into the header.
 - **Corporate Merchandise** (`corporate-merchandise`): a "stamp" logo intro, pencil sketches of branded goods in the hero (gift-shelf clusters) and in the page margins.
 - **Architecture & Interiors** (`architecture-interiors`): an intro in three versions still to be chosen from (below), a pipework hero and the studio street.
-- **Facility Management** (`facility-management`), **Events & Activation** (`events-activation`).
+- **Corporate Facility Management** (`corporate-facility-management`), **Events & Activation** (`events-activation`).
 
 Each division's services show as category tiles that open the catalogue. "Book a free consultation", and any link to `#enquire`, open the division's enquiry form in a dialog.
 

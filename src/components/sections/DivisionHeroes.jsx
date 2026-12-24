@@ -267,7 +267,7 @@ export function StageHero({ d, crumbs, children }) {
         </video>
       )}
       <div className="container stage__inner">
-        <Breadcrumb items={crumbs} light />
+        <Breadcrumb items={crumbs} />
         <LineReveal as="h1" className="stage__title" lines={splitTitle(d.heroTitle)} label={d.heroTitle} />
         <Reveal as="p" delay={140} className="stage__sub">{d.heroLine || d.heroText}</Reveal>
         <Reveal delay={220} className="dhero__actions">{children}</Reveal>

@@ -39,14 +39,14 @@ export const DIVISIONS = [
   },
   {
     id: 'facilities', icon: 'building',
-    label: 'Facility management',
+    label: 'Corporate facilities',
     webImage: 'technician',
     image: 'cleaners',
-    slug: 'facility-management',
+    slug: 'corporate-facility-management',
     code: 'FACILITIES',
-    name: 'Facility Management',
+    name: 'Corporate Facility Management',
     short: 'Upkeep, maintenance and services for offices and buildings.',
-    seoTitle: 'Facility Management in Islamabad',
+    seoTitle: 'Corporate Facility Management in Islamabad',
     heroTitle: 'Buildings, quietly well kept.',
     heroText:
       'Housekeeping, maintenance and building services for offices and institutions, run by our own trained teams to one standard.',
@@ -58,7 +58,7 @@ export const DIVISIONS = [
     consultText:
       "Book a free site walk-through with our facilities team. We'll recommend the right staffing, schedule and scope.",
     formIntro: 'Tell us about the building, its size and the services you need.',
-    whatsapp: "Hi Profile, I'd like a quote for facility management.",
+    whatsapp: "Hi Profile, I'd like a quote for corporate facility management.",
     // art: the service's drawing on its tile (CategoryTiles.jsx); image: its photograph elsewhere.
     offers: [
       { name: 'Housekeeping and janitorial', art: 'housekeeping', image: 'window-clean', examples: 'Daily cleaning, deep cleans, washrooms' },

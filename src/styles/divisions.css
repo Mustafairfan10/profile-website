@@ -778,12 +778,6 @@ button.ptile {
   color: var(--red-hover);
 }
 
-.ptiles__cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 40px;
-}
-
 /* "Not sure what you need?" as the last row of the tiles: the same white
    stock, corner marks and shadow, one grid gap below them. */
 .ptiles__help {
@@ -860,10 +854,6 @@ button.ptile {
   .ptile__more {
     align-self: start;
     padding-top: 2px;
-  }
-
-  .ptiles__cta {
-    margin-top: 28px;
   }
 
   .ptiles__help {
@@ -1999,10 +1989,6 @@ button.ptile {
   justify-items: center;
   align-self: center;
   text-align: center;
-}
-
-.stage .breadcrumb ol {
-  justify-content: center;
 }
 
 /* Kept to a title, one line and the buttons, so the film behind has room. */

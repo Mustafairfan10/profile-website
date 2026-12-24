@@ -137,7 +137,7 @@ export default function OurWork() {
       <Seo
         title="Our work since 1988"
         path="/our-work"
-        description="Printing, interiors, facility management, merchandise and events work for organisations in Islamabad and Rawalpindi, since 1988."
+        description="Printing, interiors, corporate facility management, merchandise and events work for organisations in Islamabad and Rawalpindi, since 1988."
       />
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Our work' }]} />
 

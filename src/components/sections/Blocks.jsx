@@ -1,74 +1,9 @@
-import { useState } from 'react'
 import { Link } from 'react-router'
-import { Lockup, Seal } from '../brand/Brand'
+import { Seal } from '../brand/Brand'
 import Icon from '../ui/Icon'
 import { ArrowLink, Breadcrumb, LineReveal, Photo, Reveal } from '../ui/UI'
 import { usePriceRequest } from '../forms/priceContext'
-import { DIVISIONS, divisionById, divisionPath } from '../../data/divisions'
-import { imageSrc, imageSrcSet } from '../../lib/images'
-
-/* ---------- The divisions, as an index ---------- */
-
-const ROMAN = ['I', 'II', 'III', 'IV', 'V']
-
-/**
- * The divisions set like the contents page of a printed book: numbered rows
- * on a red thread, with a framed photograph that follows the row the reader
- * points at or tabs to. Every row is a plain link to its division.
- */
-export function DivisionIndex({ exclude }) {
-  const list = DIVISIONS.filter((d) => d.id !== exclude)
-  const [active, setActive] = useState(0)
-  const d = list[active]
-  return (
-    <div className="dindex" style={{ '--n': list.length }}>
-      <ol className="dindex__list">
-        {list.map((item, i) => {
-          const n = ROMAN[DIVISIONS.indexOf(item)]
-          return (
-            <li key={item.id} className={`dindex__item ${i === active ? 'is-on' : ''}`}>
-              <Link
-                to={divisionPath(item)}
-                className="dindex__link"
-                onMouseEnter={() => setActive(i)}
-                onFocus={() => setActive(i)}
-              >
-                <span className="dindex__num" aria-hidden="true">{n}</span>
-                <img className="dindex__thumb" src={imageSrc(item.image)} srcSet={imageSrcSet(item.image)} sizes="64px" alt="" loading="lazy" decoding="async" />
-                <span className="dindex__text">
-                  <span className="dindex__name">{item.name}</span>
-                  <span className="dindex__short">{item.short}</span>
-                </span>
-                <Icon name="arrow" size={18} className="dindex__go" />
-              </Link>
-            </li>
-          )
-        })}
-      </ol>
-
-      <div className="dindex__stage" aria-hidden="true">
-        <div className="dindex__frame">
-          {list.map((item, i) => (
-            <img
-              key={item.id}
-              className={`dindex__img ${i === active ? 'is-on' : ''}`}
-              src={imageSrc(item.image)}
-              srcSet={imageSrcSet(item.image)}
-              sizes="(max-width: 900px) 0px, 40vw"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
-        </div>
-        <div className="dindex__label">
-          <Lockup code={d.code} size="sm" />
-          <span className="dindex__plate">Plate {ROMAN[DIVISIONS.indexOf(d)]}</span>
-        </div>
-      </div>
-    </div>
-  )
-}
+import { divisionById } from '../../data/divisions'
 
 /* ---------- Case study card ---------- */
 

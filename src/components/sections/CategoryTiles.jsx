@@ -136,7 +136,7 @@ const ART = {
     </>
   ),
 
-  /* Facility management (services, not catalogue categories) */
+  /* Corporate facility management (services, not catalogue categories) */
   housekeeping: (
     <>
       <path className="l" d="M12 30c0-9 22-9 22 0" />
@@ -265,14 +265,6 @@ export default function CategoryTiles({ division, services, children }) {
         })}
       </ul>
       {children}
-      {/* Hidden for now: the shop row below already links to the same page
-          ("See all 15 products"). To restore, bring this back and add Button
-          to the import from '../ui/UI'.
-      <div className="ptiles__cta">
-        <Button to={`/products?d=${division}`} variant="primary" icon="arrow">
-          Browse all products
-        </Button>
-      </div> */}
     </>
   )
 }

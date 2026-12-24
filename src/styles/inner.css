@@ -1433,7 +1433,6 @@
   color: var(--ink-muted);
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   .bcard--front,
   .bcard__lines a,

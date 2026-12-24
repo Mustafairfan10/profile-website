@@ -92,7 +92,7 @@ export default function Gallery() {
       <Seo
         title="Gallery"
         path="/gallery"
-        description="Photographs of Profile's work across printing, facility management, interiors, merchandise and events in Islamabad and Rawalpindi."
+        description="Photographs of Profile's work across printing, corporate facility management, interiors, merchandise and events in Islamabad and Rawalpindi."
       />
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Gallery' }]} />
       <PageHero lines={['The gallery.']} sub={`${PHOTOS.length} photographs from our five divisions. Choose one to see it large.`} className="page-hero--compact" />

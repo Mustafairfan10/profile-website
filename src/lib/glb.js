@@ -33,7 +33,7 @@ export async function loadGlb(url) {
   return parseGlb(await res.arrayBuffer())
 }
 
-export function parseGlb(buffer) {
+function parseGlb(buffer) {
   const view = new DataView(buffer)
   if (view.getUint32(0, true) !== GLB_MAGIC) throw new Error('Not a GLB file')
 

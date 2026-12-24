@@ -9,7 +9,6 @@ Replace with Profile's own photography before launch.
 | press-bw.webp | https://www.pexels.com/photo/37394505/ |
 | press-vintage.webp | https://www.pexels.com/photo/4880048/ |
 | press-hands.webp | https://www.pexels.com/photo/6620997/ |
-| inks.webp | https://www.pexels.com/photo/1092050/ |
 | letterpress-drawer.webp | https://www.pexels.com/photo/4140925/ |
 | letterpress-blocks.webp | https://www.pexels.com/photo/4140919/ |
 | cards-premium.webp | https://www.pexels.com/photo/4466420/ |
@@ -17,7 +16,6 @@ Replace with Profile's own photography before launch.
 | folder.webp | https://www.pexels.com/photo/5706005/ |
 | brochure.webp | https://www.pexels.com/photo/36823601/ |
 | flyers.webp | https://www.pexels.com/photo/8293714/ |
-| magazines.webp | https://www.pexels.com/photo/4238492/ |
 | books-stack.webp | https://www.pexels.com/photo/4069089/ |
 | books-dark.webp | https://www.pexels.com/photo/11911071/ |
 | books-closeup.webp | https://www.pexels.com/photo/4069092/ |
@@ -52,7 +50,6 @@ Replace with Profile's own photography before launch.
 | cap.webp | https://www.pexels.com/photo/38655380/ |
 | tote.webp | https://www.pexels.com/photo/29359826/ |
 | mug.webp | https://www.pexels.com/photo/6312177/ |
-| embroidery.webp | https://www.pexels.com/photo/32641546/ |
 | conf-hall.webp | https://www.pexels.com/photo/35335992/ |
 | conf-crowd.webp | https://www.pexels.com/photo/22669860/ |
 | conf-speaker.webp | https://www.pexels.com/photo/1709003/ |

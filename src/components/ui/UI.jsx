@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import Icon from './Icon'
-import { useCountUp, useInView } from '../../lib/hooks'
+import { useInView } from '../../lib/hooks'
 import { logContactClick } from '../../lib/leads'
 import { imageSrc, imageSrcSet } from '../../lib/images'
 import { SITE } from '../../data/site'
@@ -215,24 +215,6 @@ export function FilmBlock({ url, caption, poster, ratio = '16 / 9', className = 
   )
 }
 
-/* ---------- Data display ---------- */
-
-export function Stat({ value, suffix = '', label, plain, delay = 0 }) {
-  const [ref, visible] = useInView()
-  const num = typeof value === 'number'
-  const from = plain && num ? value - 38 : 0
-  const shown = useCountUp(num ? value : 0, visible, plain ? 2200 : 1600, from)
-  return (
-    <div ref={ref} className={`stat reveal ${visible ? 'is-visible' : ''}`} style={{ '--d': `${delay}ms` }}>
-      <span className="stat__value">
-        {num ? shown : value}
-        {suffix && <span className="stat__suffix">{suffix}</span>}
-      </span>
-      <span className="stat__label">{label}</span>
-    </div>
-  )
-}
-
 export function Quote({ text, name, org, light = false }) {
   return (
     <Reveal as="figure" className={`quote ${light ? 'quote--light' : ''}`}>
@@ -249,40 +231,21 @@ export function Quote({ text, name, org, light = false }) {
   )
 }
 
-// `light` (the trail on dark heroes) is still passed by callers; unused while hidden.
+/** The page's path for search engines (BreadcrumbList data); nothing shows on the page. */
 export function Breadcrumb({ items }) {
-  /* Hidden for now: the visible "Home / Divisions / ..." trail is commented
-     out on every page. To bring it back, restore this <nav> and its <ol> and
-     remove the fragment, and add `light = false` back to the props. The
-     search-engine data below is kept: visitors never
-     see it, and it still gives search results the page's path.
-
   return (
-    <nav className={`breadcrumb ${light ? 'breadcrumb--light' : ''}`} aria-label="Breadcrumb">
-      <ol>
-        {items.map((it, i) => (
-          <li key={i}>
-            {it.to ? <Link to={it.to}>{it.label}</Link> : <span aria-current="page">{it.label}</span>}
-          </li>
-        ))}
-      </ol>
-      <JsonLd
-  */
-  return (
-    <>
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: items.map((it, i) => ({
-            '@type': 'ListItem',
-            position: i + 1,
-            name: it.label,
-            ...(it.to ? { item: SITE.url + it.to } : {}),
-          })),
-        }}
-      />
-    </>
+    <JsonLd
+      data={{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map((it, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: it.label,
+          ...(it.to ? { item: SITE.url + it.to } : {}),
+        })),
+      }}
+    />
   )
 }
 

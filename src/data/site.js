@@ -50,15 +50,6 @@ export const NAV = [
   { label: 'Contact', to: '/contact', side: 'r' },
 ]
 
-export const STATS = [
-  // TODO: replace with real figures (brief §9.1 III, open item 3)
-  { value: 1988, label: 'Serving Islamabad and Rawalpindi since', plain: true },
-  { value: 35, suffix: '+', label: 'Years of print, craft and delivery' },
-  { value: 5, label: 'Specialist divisions under one roof' },
-  { value: 2, label: 'Cities served, from one studio' },
-]
-
-/** Sectors shown beside UNDP in the "Trusted by" strip until logos are approved. */
 /**
  * Clients, for the home page's two logo rows (Home.jsx, Ticker; the first
  * half drifts in the top row, the rest in the bottom row). To show a logo,
@@ -73,21 +64,6 @@ export const CLIENT_STRIP = [
   { name: 'Telecom', src: '' },
   { name: 'Education', src: '' },
   { name: 'Public institutions', src: '' },
-]
-
-export const TESTIMONIAL = {
-  // TODO: real testimonial (1–3 from client)
-  quote:
-    'Profile has been the one call we make when something needs to look right and arrive on time. Print, events or a full office fit-out, it is the same team and the same care.',
-  name: 'Programme lead',
-  org: 'Development-sector client',
-}
-
-export const PROCESS = [
-  { n: '01', title: 'Consult', text: 'A free conversation to understand what you need and your budget.' },
-  { n: '02', title: 'Design', text: 'Concepts and proofs from our in-house designers.' },
-  { n: '03', title: 'Deliver', text: 'Printed, built or delivered by our own teams.' },
-  { n: '04', title: 'Support', text: 'We stay with you after delivery, for the longer run.' },
 ]
 
 export const VALUES = [
@@ -148,7 +124,7 @@ export const TIMELINE = [
   },
   {
     year: null,
-    title: 'Facility management, merchandise and events',
+    title: 'Corporate facilities, merchandise and events',
     text: 'Long-standing clients trusted us with more: keeping their buildings running, branding their gifts and staging their biggest days.',
     image: 'team',
     plate: 'Archive photo',

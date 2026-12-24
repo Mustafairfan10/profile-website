@@ -34,10 +34,8 @@
   --line-soft: #e4e4e1;
   --red-tint: #f6e8e9; /* error wash only */
   --head-on-dark: #f5f5f2; /* headings on navy: the soft white */
-  --shadow-ink: rgba(20, 36, 58, 0.22);
   --scrim: rgba(12, 23, 38, 0.62);
   --on-dark-rule: rgba(192, 192, 192, 0.22); /* silver hairline on navy */
-  --on-dark-ghost: rgba(245, 245, 242, 0.08);
   --on-dark-edge: rgba(245, 245, 242, 0.45);
   --on-dark-soft: rgba(245, 245, 242, 0.5);
   --scrim-soft: rgba(12, 23, 38, 0.35);
@@ -46,9 +44,6 @@
   --navy-ghost: rgba(20, 36, 58, 0.12);
   --logo-red: #ed3237; /* the client's logo file, used only by the logo */
   --logo-shadow: #373435;
-  --wa-green: #4fd38a; /* WhatsApp glyph only */
-  --nail-light: #f4f4f4;
-  --nail-dark: #8e9196;
   --photo-corner: #2b2620;
 
   /* ---- Ink: the colours type and rules take from where they sit ----
@@ -99,7 +94,6 @@
   --ink: #101d31;
   --ink-wet: 0 0 1.1px rgba(16, 29, 49, 0.6), 0 0 0.3px rgba(16, 29, 49, 0.9), 0 1px 1.6px rgba(37, 39, 42, 0.16);
   --ink-dry: 0 0 0.4px rgba(16, 29, 49, 0.55), 0.2px 0.3px 0.2px rgba(16, 29, 49, 0.3);
-  --shadow-nail: 0 1px 2px rgba(0, 0, 0, 0.28);
   --shadow-bar: 0 8px 22px -14px rgba(20, 30, 45, 0.35);
   --shadow-bar-up: 0 -8px 20px -14px rgba(20, 30, 45, 0.35);
   --shadow-deep: 0 30px 60px -20px rgba(4, 10, 20, 0.6);
