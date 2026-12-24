@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { prefersReducedMotion } from '../../lib/hooks'
 import { Breadcrumb, LineReveal, Photo, Reveal, Section } from '../ui/UI'
 import Icon from '../ui/Icon'
 import { usePriceRequest } from '../forms/priceContext'
@@ -202,10 +203,43 @@ export function ShelfHero({ d, crumbs, children }) {
 
 /* ---------- Events: the stage ---------- */
 
+/*
+ * The stage's background film (d.heroVideo: { mp4, webm? }, files in
+ * public/videos/). The photo stays underneath and the film fades in over it
+ * once it is actually playing, so a slow or failed load never shows a gap.
+ * Left out for visitors who prefer less motion or ask to save data, and
+ * paused while the hero is off screen.
+ */
+function useStageFilm(film) {
+  const ref = useRef(null)
+  const [on] = useState(
+    () =>
+      Boolean(film?.mp4 || film?.webm) &&
+      typeof window !== 'undefined' &&
+      !prefersReducedMotion() &&
+      !navigator.connection?.saveData,
+  )
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!on || !el) return
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) el.pause()
+      else el.play().catch(() => {})
+    })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [on])
+
+  return { on, ref, playing, setPlaying }
+}
+
 export function StageHero({ d, crumbs, children }) {
-  const names = d.offers.map((o) => o.name)
+  const names = d.ticker || d.offers.map((o) => o.name)
+  const film = useStageFilm(d.heroVideo)
   return (
-    <section className="dhero stage">
+    <section className={`dhero stage${film.playing ? ' stage--film' : ''}`}>
       <img
         className="stage__img"
         src={imageSrc('stage-lights')}
@@ -215,20 +249,39 @@ export function StageHero({ d, crumbs, children }) {
         fetchPriority="high"
         decoding="async"
       />
+      {film.on && (
+        <video
+          ref={film.ref}
+          className="stage__film"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+          onPlaying={() => film.setPlaying(true)}
+        >
+          {d.heroVideo.webm && <source src={d.heroVideo.webm} type="video/webm" />}
+          {d.heroVideo.mp4 && <source src={d.heroVideo.mp4} type="video/mp4" />}
+        </video>
+      )}
       <div className="container stage__inner">
         <Breadcrumb items={crumbs} light />
         <LineReveal as="h1" className="stage__title" lines={splitTitle(d.heroTitle)} label={d.heroTitle} />
-        <Reveal as="p" delay={140} className="stage__sub">{d.heroText}</Reveal>
+        <Reveal as="p" delay={140} className="stage__sub">{d.heroLine || d.heroText}</Reveal>
         <Reveal delay={220} className="dhero__actions">{children}</Reveal>
       </div>
-      <div className="stage__ticker">
-        <div className="stage__track">
-          <ul>
-            {names.map((n) => <li key={n}>{n}</li>)}
-          </ul>
-          <ul aria-hidden="true">
-            {names.map((n) => <li key={n}>{n}</li>)}
-          </ul>
+      <div className="stage__foot">
+        <div className="stage__ticker">
+          <div className="stage__track">
+            <ul aria-label="Events we run">
+              {names.map((n) => <li key={n}>{n}</li>)}
+            </ul>
+            <ul aria-hidden="true">
+              {names.map((n) => <li key={n}>{n}</li>)}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
