@@ -4,6 +4,7 @@ import Header from './Header'
 import Footer from './Footer'
 import CookieBanner from './CookieBanner'
 import Icon from '../ui/Icon'
+import { Logo } from '../brand/Brand'
 import { PriceRequestProvider } from '../forms/PriceRequest'
 import { telLink, waLink } from '../../lib/contact'
 import { logContactClick } from '../../lib/leads'
@@ -152,10 +153,19 @@ function PageTurn() {
   return <TornPage key={turn.id} shot={turn.shot} onDone={() => setTurn(null)} />
 }
 
-/** Shown while a page's code is on its way: the brand's thread, filling. */
+/**
+ * Shown while a page's code is on its way (rarely: App.jsx fetches the pages
+ * ahead). The first-visit loader in small: the logo between red rules on a
+ * soft white band, then the brand's thread.
+ */
 function PageLoader() {
   return (
     <div className="page-loader" role="status" aria-live="polite">
+      <span className="page-loader__band" aria-hidden="true">
+        <span className="page-loader__rule" />
+        <Logo className="page-loader__logo" />
+        <span className="page-loader__rule" />
+      </span>
       <span className="page-loader__thread" aria-hidden="true"><span /></span>
       <span className="page-loader__text">Loading the page&hellip;</span>
     </div>

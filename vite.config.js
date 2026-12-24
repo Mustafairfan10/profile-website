@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
@@ -56,8 +57,24 @@ function csp(mode) {
   }
 }
 
+/**
+ * The loader script (public/boot.js) keeps its plain name, so the built page
+ * asks for it with a hash of its contents: a browser holding an old copy
+ * fetches the new one the moment it changes.
+ */
+function bootVersion() {
+  return {
+    name: 'profile-boot-version',
+    apply: 'build',
+    transformIndexHtml(html) {
+      const hash = createHash('sha256').update(readFileSync(resolve('public/boot.js'))).digest('hex').slice(0, 10)
+      return html.replace('src="/boot.js"', `src="/boot.js?v=${hash}"`)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), csp(mode)],
+  plugins: [react(), csp(mode), bootVersion()],
   build: { sourcemap: false },
 }))
