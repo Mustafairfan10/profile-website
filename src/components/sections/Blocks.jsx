@@ -116,6 +116,27 @@ export function OfferCard({ name, examples, image, division, delay = 0 }) {
   )
 }
 
+/**
+ * Events: a service as a card from a printed event programme. Numbered like
+ * a running order, a small photo, the name, what it covers, and a price
+ * request; framed with the double rule of an invitation. Compact, so all six
+ * sit in two rows (styles in divisions.css, "Events: the programme").
+ */
+export function ProgrammeCard({ no, name, examples, image, division, delay = 0 }) {
+  const requestPrice = usePriceRequest()
+  return (
+    <Reveal as="li" delay={delay} className="pcard">
+      <Photo name={image} ratio="1 / 1" className="pcard__photo" sizes="120px" />
+      <div className="pcard__body">
+        <span className="pcard__no">No. {String(no).padStart(2, '0')}</span>
+        <h3 className="pcard__title">{name}</h3>
+        <p className="pcard__text">{examples}</p>
+        <ArrowLink onClick={() => requestPrice({ product: name, division })}>Request a price</ArrowLink>
+      </div>
+    </Reveal>
+  )
+}
+
 /* ---------- Inner page hero ---------- */
 
 export function PageHero({ eyebrow, lines, label, sub, image, imageAlt = '', breadcrumb, seal = false, aside, children, className = '' }) {
